@@ -17,13 +17,6 @@ export const mascot = {
       'Click me again any time for another tip.',
     ],
   },
-  electrical: {
-    readout: '230 V',
-    lines: [
-      'This is where Edgar comes from. Every photo here is his own work.',
-      'Click a photo to see it full size.',
-    ],
-  },
   whatIBring: {
     readout: 'OK',
     lines: [
