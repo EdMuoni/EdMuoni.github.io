@@ -25,11 +25,14 @@ function decide() {
 onMounted(decide)
 watch(motionOn, decide)
 
-const credit = computed(() =>
-  playVideo.value && props.photo.video
-    ? { kind: 'Video', author: props.photo.video.author, url: props.photo.video.url, site: 'Pexels', home: 'https://www.pexels.com/' }
-    : { kind: 'Photo', author: props.photo.author, url: withReferral(props.photo.url), site: 'Unsplash', home: withReferral('https://unsplash.com/') },
-)
+const credit = computed(() => {
+  if (playVideo.value && props.photo.video) {
+    const { author, url } = props.photo.video
+    return { kind: 'Video', author, url, site: 'Pexels', home: 'https://www.pexels.com/' }
+  }
+  if (!props.photo.url) return null
+  return { kind: 'Photo', author: props.photo.author, url: withReferral(props.photo.url), site: 'Unsplash', home: withReferral('https://unsplash.com/') }
+})
 </script>
 
 <template>
@@ -59,7 +62,7 @@ const credit = computed(() =>
     ></video>
     <span class="backdrop-shade"></span>
   </div>
-  <p class="photo-credit">
+  <p v-if="credit" class="photo-credit">
     {{ credit.kind }}:
     <a :href="credit.url">{{ credit.author }}</a>
     /
