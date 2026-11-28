@@ -10,8 +10,8 @@ export interface HeaderPhoto {
   /** What the photo shows, for the credits. */
   subject: string
   author: string
-  /** The photo's own page on Unsplash. */
-  url: string
+  /** The photo's own page on Unsplash. Left out for my own photos, which need no credit line. */
+  url?: string
   /** A short muted loop (Pexels License) that plays over the photo on wide screens. */
   video?: { file: string; author: string; url: string }
 }
@@ -74,6 +74,13 @@ export const headerPhotos = {
       author: 'kaboompics',
       url: 'https://www.pexels.com/video/woman-typing-codes-6346228/',
     },
+  },
+  electrical: {
+    name: 'workbench',
+    width: 1280,
+    height: 960,
+    subject: 'My workbench with cables, tools and connectors',
+    author: 'Edgar Muoni',
   },
   school: {
     name: 'keyboard',
