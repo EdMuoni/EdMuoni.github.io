@@ -41,6 +41,8 @@ const picks = ['voltvibe', 'bicycle-website', 'candy-crush', 'space-invaders']
 <style scoped>
 /* Deep green in both themes, white text and a gold label on it. */
 .panel {
+  /* The bright gold, so the focus ring stands out on the deep green in both themes. */
+  --accent: var(--gold-bright);
   display: grid;
   gap: 28px;
   padding: 28px 20px 32px;

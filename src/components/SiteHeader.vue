@@ -50,6 +50,8 @@ const pages = [
 <style scoped>
 /* A thin deep green line above the header, the same in both themes. It scrolls away; the header stays. */
 .info-bar {
+  /* The bright gold, so the focus ring stands out on the deep green in both themes. */
+  --accent: var(--gold-bright);
   background: var(--deep);
   color: #efe7d2;
   font-size: 0.8rem;

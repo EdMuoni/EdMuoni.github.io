@@ -32,8 +32,8 @@ const pitch =
           <template v-for="(r, i) in profile.roles" :key="r.name">
             <template v-if="i"> · </template><span :class="`hue-${r.hue}`">{{ r.name }}</span>
           </template>
-          <span class="place">{{ profile.location }}</span>
         </p>
+        <p class="place">{{ profile.location }}</p>
         <TypeText as="h1" :text="profile.name" :speed="55" :delay="300" />
         <TypeText as="p" class="pitch" :text="pitch" :speed="9" :delay="900" />
         <HeroRotator
@@ -112,8 +112,8 @@ const pitch =
 }
 
 /* Small spaced capitals, like the labels on a watch maker's site. Each role in its colour. */
-.hero-roles {
-  margin: 0 0 12px;
+.hero-roles,
+.place {
   font-size: 0.85rem;
   font-weight: 600;
   letter-spacing: 0.1em;
@@ -126,9 +126,12 @@ const pitch =
   white-space: nowrap;
 }
 
+.hero-roles {
+  margin: 0;
+}
+
 .place {
-  display: block;
-  margin-top: 4px;
+  margin: 4px 0 12px;
   font-weight: 500;
   letter-spacing: 0.06em;
 }
