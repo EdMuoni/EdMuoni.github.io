@@ -80,7 +80,7 @@ const timed = lines.reduce<{ line: Line; text: string; delay: number; speed: num
 }
 
 .light:first-child {
-  background: #ff5100;
+  background: #d4af5f;
 }
 
 .title {
@@ -100,7 +100,7 @@ const timed = lines.reduce<{ line: Line; text: string; delay: number; speed: num
 }
 
 .command {
-  color: #fed7aa;
+  color: #ecd9a8;
 }
 
 .fail {

@@ -97,11 +97,11 @@ export const sidePhoto = {
 
 /** The strip of photos above the footer (Unsplash License, which needs no credit; listed here). */
 export const stripPhotos = [
-  { file: '/img/photos/strip-multimeter.jpg', hue: 'orange', author: 'Nekhil R', url: 'https://unsplash.com/photos/black-and-red-digital-device-g8Pr-LbVbjU' },
-  { file: '/img/photos/strip-server-fans.jpg', hue: 'violet', author: 'Winston Chen', url: 'https://unsplash.com/photos/close-up-of-server-cooling-fans-in-a-vibrant-data-center-iZe21DzHnUg' },
-  { file: '/img/photos/strip-green-board.jpg', hue: 'green', author: 'Akshat Sharma', url: 'https://unsplash.com/photos/close-up-of-a-green-circuit-board-with-components-mrTVz_fosMY' },
-  { file: '/img/photos/strip-network-switch.jpg', hue: 'blue', author: 'Albert Stoynov', url: 'https://unsplash.com/photos/a-close-up-of-a-network-with-wires-connected-to-it-dyUp7WPu5q4' },
-  { file: '/img/photos/strip-fiber.jpg', hue: 'yellow', author: 'Ronald Crow', url: 'https://unsplash.com/photos/a-bunch-of-yellow-and-green-wires-and-wires-8oR7XykOjk4' },
+  { file: '/img/photos/strip-multimeter.jpg', hue: 'gold', author: 'Nekhil R', url: 'https://unsplash.com/photos/black-and-red-digital-device-g8Pr-LbVbjU' },
+  { file: '/img/photos/strip-server-fans.jpg', hue: 'green', author: 'Winston Chen', url: 'https://unsplash.com/photos/close-up-of-server-cooling-fans-in-a-vibrant-data-center-iZe21DzHnUg' },
+  { file: '/img/photos/strip-green-board.jpg', hue: 'gold', author: 'Akshat Sharma', url: 'https://unsplash.com/photos/close-up-of-a-green-circuit-board-with-components-mrTVz_fosMY' },
+  { file: '/img/photos/strip-network-switch.jpg', hue: 'green', author: 'Albert Stoynov', url: 'https://unsplash.com/photos/a-close-up-of-a-network-with-wires-connected-to-it-dyUp7WPu5q4' },
+  { file: '/img/photos/strip-fiber.jpg', hue: 'gold', author: 'Ronald Crow', url: 'https://unsplash.com/photos/a-bunch-of-yellow-and-green-wires-and-wires-8oR7XykOjk4' },
 ]
 
 /** Unsplash asks that links back to it say where they come from. */

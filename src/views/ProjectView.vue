@@ -29,14 +29,14 @@ const problemParts = computed(() => {
 </script>
 
 <template>
-  <!-- With a problem band below, the header's wave is drawn in navy so it flows into the band. -->
+  <!-- With a problem band below, the header's wave is drawn in deep green so it flows into the band. -->
   <PageIntro
     :kicker="kicker"
     :title="project.title"
     :lead="project.summary"
     :back="{ to: overview.to, label: overview.label }"
     :mascot="ohm"
-    :style="project.problem ? { '--page-bg': 'var(--navy)' } : undefined"
+    :style="project.problem ? { '--page-bg': 'var(--deep)' } : undefined"
   >
     <p v-if="project.context" class="context">{{ project.context }}</p>
     <div v-if="project.live || project.code" class="btn-row">
