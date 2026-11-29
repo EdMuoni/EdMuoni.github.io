@@ -92,14 +92,14 @@ img {
 }
 
 /* Small upper-case label above headings, set in the monospace font. */
-/* A centred deep green band with one phrase marked: How I work on Home, The problem on project pages.
-   Inside a .hue-* block the kicker and the mark take that colour, otherwise gold. */
+/* A centred navy band with one phrase marked: How I work on Home, The problem on project pages.
+   Inside a .hue-* block the kicker and the mark take that colour, otherwise orange. */
 .section.statement {
-  --shade-rgb: 0 77 51;
+  --shade-rgb: 11 21 48;
   position: relative;
   overflow: hidden;
   border-top: 0;
-  background: var(--deep);
+  background: var(--navy);
   text-align: center;
 }
 
@@ -112,7 +112,7 @@ img {
 }
 
 .statement .kicker {
-  color: var(--hue-bright, var(--gold-bright));
+  color: var(--hue-bright, var(--orange-bright));
 }
 
 .statement-text {
@@ -186,15 +186,14 @@ a.offset-pic:hover::before {
   color: var(--muted);
 }
 
-/* Buttons are links styled as buttons: every one of them goes somewhere. Round ends, like the
-   buttons on luxury shop sites. */
+/* Buttons are links styled as buttons: every one of them goes somewhere. */
 .btn {
   display: inline-flex;
   align-items: center;
   gap: 8px;
   min-height: 44px;
-  padding: 10px 22px;
-  border-radius: 999px;
+  padding: 10px 18px;
+  border-radius: var(--radius);
   border: 1px solid var(--border);
   background: var(--surface-raised);
   color: var(--ink);
@@ -207,8 +206,7 @@ a.offset-pic:hover::before {
   border-color: var(--ink);
 }
 
-/* The text colour, not the gold: white text on the light-theme gold is too faint to pass contrast
-   checks. So the main button is green on light pages and gold on dark ones. */
+/* The darker orange, not #FF5100: white text on #FF5100 is too faint to pass contrast checks. */
 .btn-primary {
   background: var(--accent-text);
   border-color: var(--accent-text);
@@ -259,7 +257,7 @@ a.offset-pic:hover::before {
 
 /* Reduced motion is handled in motion.css. */
 
-/* A list with ticks instead of bullets, in the colour of the block it is in (the accent by default). */
+/* A list with ticks instead of bullets, in the colour of the block it is in (orange by default). */
 .ticks {
   list-style: none;
   padding: 0;

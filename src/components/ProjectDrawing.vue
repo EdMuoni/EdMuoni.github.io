@@ -39,7 +39,7 @@ svg {
 }
 
 .ok {
-  stroke: var(--hue-bright, var(--gold-bright));
+  stroke: var(--hue-bright, #fb923c);
 }
 
 .no {

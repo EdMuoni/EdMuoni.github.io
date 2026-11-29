@@ -27,11 +27,7 @@ const pages = [
     <div class="container bar">
       <RouterLink to="/" class="brand">
         {{ profile.name }}
-        <span class="brand-role">
-          <template v-for="(r, i) in profile.roles" :key="r.name">
-            <template v-if="i"> · </template><span :class="`hue-${r.hue}`">{{ r.name }}</span>
-          </template>
-        </span>
+        <span class="brand-role">{{ profile.role }}</span>
       </RouterLink>
       <div class="tools">
         <MotionToggle />
@@ -48,12 +44,10 @@ const pages = [
 </template>
 
 <style scoped>
-/* A thin deep green line above the header, the same in both themes. It scrolls away; the header stays. */
+/* A thin navy line above the header, the same in both themes. It scrolls away; the header stays. */
 .info-bar {
-  /* The bright gold, so the focus ring stands out on the deep green in both themes. */
-  --accent: var(--gold-bright);
-  background: var(--deep);
-  color: #efe7d2;
+  background: var(--navy);
+  color: #dbe4ff;
   font-size: 0.8rem;
 }
 
@@ -78,7 +72,7 @@ const pages = [
 
 .info-mail {
   display: none;
-  color: var(--gold-bright);
+  color: var(--orange-bright);
 }
 
 @media (min-width: 720px) {
@@ -127,20 +121,13 @@ const pages = [
   text-decoration: none;
 }
 
-/* Each role in its own colour, the dots between them muted. */
 .brand-role {
-  font-family: var(--font-sans);
-  font-size: 0.68rem;
-  font-weight: 600;
-  letter-spacing: 0.08em;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
   text-transform: uppercase;
-  color: var(--muted);
-}
-
-/* A role never breaks in the middle; the line breaks at a dot. */
-.brand-role [class^='hue-'] {
-  color: var(--hue-text);
-  white-space: nowrap;
+  color: var(--accent-text);
 }
 
 /* Phones: links in two rows (3 + 2) on a six-column grid. */

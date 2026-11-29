@@ -1,46 +1,54 @@
-// What Ohm, the site's puppy, says on each page. A click on Ohm shows the next line.
+// What Ohm says on each page. A click on Ohm shows the next line.
+// `readout` is the short text on Ohm's chest.
 
 import type { Project } from './projects'
 
 export interface MascotScript {
   lines: string[]
+  readout: string
 }
 
 export const mascot = {
   home: {
+    readout: '230 V',
     lines: [
-      'Hi, I’m Ohm. Named after the unit, like any electrician’s dog should be.',
+      'Hi, I’m Ohm. I run on 230 volts.',
       'The menu at the top has everything. “What I bring” is a good place to start.',
-      'Click me again any time. I like it.',
+      'Click me again any time for another tip.',
     ],
   },
   whatIBring: {
+    readout: 'OK',
     lines: [
-      'His skills are a bit further down, and his work history is near the bottom.',
+      'His skills are a bit further down, and his work history is at the bottom.',
       'Each point here comes from a real project. Ask him about any of them.',
     ],
   },
   nowBuilding: {
+    readout: 'WIP',
     lines: [
       'Careful, these are still being built.',
       'VoltVibe turns a building’s data into a priced parts list. My kind of project.',
     ],
   },
   work: {
+    readout: 'DONE',
     lines: [
       'These are his bigger projects. Pick one and I’ll show you around.',
       'Click a picture for the full story.',
     ],
   },
   school: {
+    readout: '101',
     lines: [
-      'His school projects, sorted by course.',
+      'His school projects, one colour per course.',
       'Some of these run in your browser. Look for “Open it”.',
     ],
   },
   notFound: {
+    readout: '404',
     lines: [
-      'I sniffed everywhere. This page doesn’t exist.',
+      'No current on this line. This page doesn’t exist.',
       'Try the menu at the top, or go back to the start page.',
     ],
   },
@@ -57,5 +65,5 @@ export function mascotForProject(project: Project): MascotScript {
       : builtWith
   const lines = [project.mascotLine ?? tryIt, 'Use “Previous” and “Next” at the bottom to see the others.']
   if (project.mascotLine) lines.splice(1, 0, tryIt)
-  return { lines }
+  return { readout: '</>', lines }
 }
