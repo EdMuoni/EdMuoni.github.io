@@ -1,23 +1,28 @@
-/* Colours and fonts, in the style of a luxury watch maker: deep green and gold on white, cream and
-   dark green. Gold (--accent) is for lines, shapes and highlights. Text and buttons use
-   --accent-text: green on light pages, gold on dark ones, so both pass contrast checks. */
+/* Colours and fonts. #FF5100 is only used for lines and shapes, text uses the darker
+   --accent-text for contrast. */
 :root {
   /* The page colour itself. Headers on a photo switch --bg to dark, this stays the page's. */
   --page-bg: var(--bg);
   --bg: #ffffff;
-  --surface: #f8f6f0;
+  --surface: #f5faf7;
   --surface-raised: #ffffff;
-  --tint: #f6efdf;
-  --border: #e4dfd1;
+  --tint: #fff3ec;
+  --border: #dce7e1;
   --ink: #0f2a1f;
   --muted: #46594f;
-  --accent: #a8823a;
-  --accent-text: #0b6b45;
+  --accent: #ff5100;
+  --accent-text: #c2410c;
   --on-accent: #ffffff;
   --shadow: 0 1px 2px rgb(24 24 27 / 0.06), 0 4px 16px rgb(24 24 27 / 0.06);
 
+  /* Ohm, the mascot (OhmMascot.vue). */
+  --ohm-body: #ffffff;
+  --ohm-line: #0f2a1f;
+  --ohm-screen: #0f2a1f;
+  --ohm-glow: #ff5100;
+
   /* Moving backgrounds (CircuitBackground.vue, the dot grid in motion.css). */
-  --circuit: rgb(168 130 58 / 0.3);
+  --circuit: rgb(194 65 12 / 0.28);
   --dot: rgb(15 42 31 / 0.1);
 
   --font-serif: 'Source Serif 4', Georgia, serif;
@@ -49,11 +54,15 @@
     --border: var(--forest-700);
     --ink: #effaf5;
     --muted: #a9c5b9;
-    --accent: #d4af5f;
-    --accent-text: #e3c278;
+    --accent: #ff5100;
+    --accent-text: #fb923c;
     --on-accent: var(--forest-950);
     --shadow: none;
-    --circuit: rgb(212 175 95 / 0.26);
+    --ohm-body: #1b3a2f;
+    --ohm-line: #e4e4e7;
+    --ohm-screen: var(--forest-950);
+    --ohm-glow: #ff7a3d;
+    --circuit: rgb(251 146 60 / 0.26);
     --dot: rgb(239 250 245 / 0.07);
   }
 }
@@ -67,11 +76,15 @@
   --border: var(--forest-700);
   --ink: #effaf5;
   --muted: #a9c5b9;
-  --accent: #d4af5f;
-  --accent-text: #e3c278;
+  --accent: #ff5100;
+  --accent-text: #fb923c;
   --on-accent: var(--forest-950);
   --shadow: none;
-  --circuit: rgb(212 175 95 / 0.26);
+  --ohm-body: #1b3a2f;
+  --ohm-line: #e4e4e7;
+  --ohm-screen: var(--forest-950);
+  --ohm-glow: #ff7a3d;
+  --circuit: rgb(251 146 60 / 0.26);
   --dot: rgb(239 250 245 / 0.07);
 }
 
@@ -81,31 +94,50 @@
   }
 }
 
-/* The two brand colours. Each has four shades: the plain one for lines and shapes, -text for text
-   on the page, -bright for text on dark surfaces in both themes, -tint for soft backgrounds.
-   --deep is the deep green of the dark bands (How I work, The problem, the top bar). */
+/* The palette. Orange is the brand colour for buttons and links; the others mark roles, projects
+   and courses. Each colour has four shades: the plain one for lines and shapes, -text for text on
+   the page, -bright for text on dark surfaces in both themes, -tint for soft backgrounds. */
 :root {
-  --deep: #004d33;
-  --gold: #a8823a; --gold-text: #7d6020; --gold-bright: #e3c278; --gold-tint: #f8f2e4;
-  --green: #0f7a50; --green-text: #0b6b45; --green-bright: #6fd3a5; --green-tint: #ecf5f0;
+  --navy: #0b1530;
+  --navy-2: #1a2b5c;
+  --orange-bright: #fb923c;
+  --blue: #2563eb; --blue-text: #1d4ed8; --blue-bright: #60a5fa; --blue-tint: #eff6ff;
+  --teal: #0d9488; --teal-text: #0f766e; --teal-bright: #2dd4bf; --teal-tint: #f0fdfa;
+  --green: #16a34a; --green-text: #15803d; --green-bright: #4ade80; --green-tint: #f0fdf4;
+  --violet: #7c3aed; --violet-text: #6d28d9; --violet-bright: #a78bfa; --violet-tint: #f5f3ff;
+  --pink: #db2777; --pink-text: #be185d; --pink-bright: #f472b6; --pink-tint: #fdf2f8;
+  --yellow: #eab308; --yellow-text: #a16207; --yellow-bright: #facc15; --yellow-tint: #fefce8;
 }
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme='light']) {
-    --gold-text: #e3c278; --gold-tint: #2b2315;
-    --green-text: #6fd3a5; --green-tint: #113a2c;
+    --blue-text: #60a5fa; --blue-tint: #111a2e;
+    --teal-text: #2dd4bf; --teal-tint: #0c1f1d;
+    --green-text: #4ade80; --green-tint: #0f1f15;
+    --violet-text: #a78bfa; --violet-tint: #1b1530;
+    --pink-text: #f472b6; --pink-tint: #26121d;
+    --yellow-text: #facc15; --yellow-tint: #231e0b;
   }
 }
 
 :root[data-theme='dark'] {
-  --gold-text: #e3c278; --gold-tint: #2b2315;
-  --green-text: #6fd3a5; --green-tint: #113a2c;
+  --blue-text: #60a5fa; --blue-tint: #111a2e;
+  --teal-text: #2dd4bf; --teal-tint: #0c1f1d;
+  --green-text: #4ade80; --green-tint: #0f1f15;
+  --violet-text: #a78bfa; --violet-tint: #1b1530;
+  --pink-text: #f472b6; --pink-tint: #26121d;
+  --yellow-text: #facc15; --yellow-tint: #231e0b;
 }
 
-/* Give a block one of the two colours: class="hue-gold" or "hue-green". Components use --hue,
-   --hue-text, --hue-bright and --hue-tint, which fall back to the accent outside such a block. */
-.hue-gold { --hue: var(--gold); --hue-text: var(--gold-text); --hue-bright: var(--gold-bright); --hue-tint: var(--gold-tint); }
+/* Give a block one colour of the palette: class="hue-blue" and so on. Components use --hue,
+   --hue-text, --hue-bright and --hue-tint, which fall back to orange outside such a block. */
+.hue-orange { --hue: var(--accent); --hue-text: var(--accent-text); --hue-bright: var(--orange-bright); --hue-tint: var(--tint); }
+.hue-blue { --hue: var(--blue); --hue-text: var(--blue-text); --hue-bright: var(--blue-bright); --hue-tint: var(--blue-tint); }
+.hue-teal { --hue: var(--teal); --hue-text: var(--teal-text); --hue-bright: var(--teal-bright); --hue-tint: var(--teal-tint); }
 .hue-green { --hue: var(--green); --hue-text: var(--green-text); --hue-bright: var(--green-bright); --hue-tint: var(--green-tint); }
+.hue-violet { --hue: var(--violet); --hue-text: var(--violet-text); --hue-bright: var(--violet-bright); --hue-tint: var(--violet-tint); }
+.hue-pink { --hue: var(--pink); --hue-text: var(--pink-text); --hue-bright: var(--pink-bright); --hue-tint: var(--pink-tint); }
+.hue-yellow { --hue: var(--yellow); --hue-text: var(--yellow-text); --hue-bright: var(--yellow-bright); --hue-tint: var(--yellow-tint); }
 
 /* Headers with a photo use the dark colours in both themes. */
 .on-photo {
@@ -116,11 +148,15 @@
   --border: #2d5546;
   --ink: #effaf5;
   --muted: #cfe3da;
-  --accent: #d4af5f;
-  --accent-text: #e3c278;
+  --accent: #ff5100;
+  --accent-text: #fb923c;
   --on-accent: var(--forest-950);
   --shadow: none;
-  --circuit: rgb(212 175 95 / 0.3);
+  --ohm-body: #1b3a2f;
+  --ohm-line: #e4e4e7;
+  --ohm-screen: var(--forest-950);
+  --ohm-glow: #ff7a3d;
+  --circuit: rgb(251 146 60 / 0.3);
   color: var(--ink);
   background: var(--bg);
 }

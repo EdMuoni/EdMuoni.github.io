@@ -23,7 +23,7 @@ export interface Screenshot {
 export type ProjectGroup = 'now' | 'finished' | 'school'
 
 /** A colour from the palette in tokens.css (used as the class hue-<name>). */
-export type Hue = 'gold' | 'green'
+export type Hue = 'orange' | 'blue' | 'teal' | 'green' | 'violet' | 'pink' | 'yellow'
 
 /**
  * One project. Only `slug`, `title`, `group`, `summary` and `stack` are required; a small project
@@ -71,7 +71,7 @@ export const projects: Project[] = [
   // ---------------------------------------------------------------- Now building
   {
     slug: 'voltvibe',
-    hue: 'gold',
+    hue: 'orange',
     mascotLine: 'This is the big one: his diploma thesis, growing into a real web shop.',
     title: 'VoltVibe',
     group: 'now',
@@ -141,7 +141,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'bill-watcher',
-    hue: 'green',
+    hue: 'violet',
     title: 'Bill Watcher',
     group: 'now',
     highlights: [
@@ -172,7 +172,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'portfolio-website',
-    hue: 'gold',
+    hue: 'teal',
     mascotLine: 'You’re looking at it right now.',
     title: 'This website',
     group: 'now',
@@ -202,7 +202,7 @@ export const projects: Project[] = [
   // ---------------------------------------------------------------- Finished work
   {
     slug: 'panel-calculator-thesis',
-    hue: 'green',
+    hue: 'blue',
     mascotLine: 'This is where VoltVibe started.',
     title: 'Electrical Panel and Supplies Component Calculator',
     group: 'finished',
@@ -289,7 +289,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'achiral-nurse-assistant',
-    hue: 'gold',
+    hue: 'pink',
     mascotLine: 'An AI assistant for nurses, built during his Erasmus+ internship in Sicily.',
     title: 'aChiral Nurse Assistant',
     group: 'finished',
@@ -635,13 +635,13 @@ export const courses = [
 export type Course = (typeof courses)[number]
 
 const courseHues: Record<Course, Hue> = {
-  'Web development': 'green',
-  'Agile software development': 'gold',
+  'Web development': 'blue',
+  'Agile software development': 'teal',
   'Software testing': 'green',
-  'Programming basics': 'gold',
-  'Mobile apps': 'green',
-  Databases: 'gold',
-  'JavaScript practice': 'green',
+  'Programming basics': 'violet',
+  'Mobile apps': 'pink',
+  Databases: 'yellow',
+  'JavaScript practice': 'orange',
 }
 
 /** The icon of each course on the School page (see CourseIcon.vue). */
@@ -664,7 +664,7 @@ export const courseHue = (course: Course): Hue => courseHues[course]
 
 /** The colour of a project: its own, or its course's. */
 export const hueOf = (project: Project): Hue =>
-  project.hue ?? (project.course ? courseHues[project.course] : 'gold')
+  project.hue ?? (project.course ? courseHues[project.course] : 'orange')
 
 /** Where each group's projects are listed, for headings and "back" links. */
 export const groups: Record<ProjectGroup, { label: string; to: string }> = {
