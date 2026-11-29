@@ -9,23 +9,23 @@ const roles = [
     to: '/projects/voltvibe',
     link: 'See VoltVibe',
     icon: 'stack',
-    hue: 'blue',
+    hue: 'gold',
   },
   {
-    title: 'AI Engineer',
+    title: 'AI Integrator',
     text: 'An AI reads a bill. My code checks that it adds up.',
     to: '/projects/bill-watcher',
     link: 'See Bill Watcher',
     icon: 'chip',
-    hue: 'violet',
+    hue: 'green',
   },
   {
-    title: 'QA | Software Tester',
+    title: 'QA Tester',
     text: 'My tests type letters into a number field. The app must refuse.',
     to: '/projects/selenium-tests',
     link: 'See my browser tests',
     icon: 'check',
-    hue: 'green',
+    hue: 'gold',
   },
 ]
 </script>

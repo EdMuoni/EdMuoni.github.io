@@ -36,7 +36,7 @@ defineProps<{
         <TypeText v-if="lead" as="p" class="lead" :text="lead" :speed="9" :delay="600" />
         <slot />
       </div>
-      <OhmMascot v-if="mascot" class="intro-mascot" :lines="mascot.lines" :readout="mascot.readout" />
+      <OhmMascot v-if="mascot" class="intro-mascot" :lines="mascot.lines" />
     </div>
     <WaveEdge />
   </section>

@@ -2,13 +2,11 @@
 import { computed, ref } from 'vue'
 import TypeText from './TypeText.vue'
 
-// Ohm, the mascot: an SVG robot animated with CSS. A click shows his next line.
+// Ohm, the mascot: a happy SVG puppy animated with CSS. A click shows his next line.
 // The bubble is sized for the longest line, so nothing moves when the text changes.
 const props = defineProps<{
   /** What Ohm says, first line first. */
   lines: string[]
-  /** The few characters on Ohm's chest display, e.g. '230 V'. */
-  readout: string
 }>()
 
 const index = ref(0)
@@ -27,7 +25,7 @@ function next() {
 </script>
 
 <template>
-  <aside class="mascot" aria-label="Ohm, the site’s mascot">
+  <aside class="mascot" aria-label="Ohm, the site’s puppy">
     <div class="bubble" :class="{ 'bubble-hidden': bubbleHidden }">
       <!-- Every line sits invisibly in the same spot, so the bubble fits the longest one. -->
       <span v-for="ghost in lines" :key="ghost" class="ghost" aria-hidden="true">{{ ghost }}</span>
@@ -45,51 +43,64 @@ function next() {
 
     <button
       type="button"
-      class="ohm-button"
+      class="pup-button"
       :class="pressClass"
       :aria-label="bubbleHidden ? 'Show Ohm’s message' : 'Ohm: say something else'"
       @click="next"
     >
-      <svg class="ohm" viewBox="0 0 140 172" aria-hidden="true">
-        <!-- Shadow on the floor; shrinks as Ohm floats up. -->
-        <ellipse class="ohm-shadow" cx="70" cy="164" rx="30" ry="5" />
+      <svg class="pup" viewBox="0 0 140 172" aria-hidden="true">
+        <!-- Shadow on the floor; shrinks as Ohm hops. -->
+        <ellipse class="pup-shadow" cx="70" cy="165" rx="34" ry="5" />
 
-        <g class="ohm-float">
-          <!-- Cable tail ending in a plug, with "current" running along it. -->
-          <path class="ohm-cable" d="M32 118 C 8 124, 4 146, 22 156" />
-          <path class="ohm-current" d="M32 118 C 8 124, 4 146, 22 156" />
-          <g class="ohm-plug" transform="translate(24 157) rotate(40)">
-            <rect x="-8" y="-6" width="16" height="11" rx="3.5" />
-            <line x1="-3.5" y1="5" x2="-3.5" y2="11" />
-            <line x1="3.5" y1="5" x2="3.5" y2="11" />
+        <g class="pup-bounce">
+          <!-- The tail, behind the body. It turns at its base. -->
+          <g class="pup-tail">
+            <path class="pup-tail-line" d="M100 136 C 120 134, 128 116, 120 102" />
+            <path class="pup-tail-fur" d="M100 136 C 120 134, 128 116, 120 102" />
           </g>
 
-          <!-- Antenna with a glowing bulb and a spark. -->
-          <line class="ohm-stroke" x1="70" y1="42" x2="70" y2="24" />
-          <circle class="ohm-glow" cx="70" cy="18" r="11" />
-          <circle class="ohm-bulb" cx="70" cy="18" r="6" />
-          <path class="ohm-spark" d="M84 8 l-5 6 h5 l-5 6 M56 8 l5 6 h-5 l5 6" />
+          <!-- Back legs, body, belly and front paws. -->
+          <ellipse class="pup-fur" cx="44" cy="152" rx="14" ry="9" />
+          <ellipse class="pup-fur" cx="96" cy="152" rx="14" ry="9" />
+          <ellipse class="pup-fur" cx="70" cy="128" rx="33" ry="30" />
+          <ellipse class="pup-light" cx="70" cy="134" rx="17" ry="19" />
+          <ellipse class="pup-fur pup-paw" cx="58" cy="157" rx="10" ry="7" />
+          <ellipse class="pup-fur pup-paw" cx="82" cy="157" rx="10" ry="7" />
+          <path class="pup-thin" d="M55 154v5M61 154v5M79 154v5M85 154v5" />
 
-          <!-- Arms (behind the body). The right one waves. -->
-          <rect class="ohm-part ohm-arm-left" x="17" y="92" width="14" height="32" rx="7" />
-          <rect class="ohm-part ohm-arm-right" x="109" y="92" width="14" height="32" rx="7" />
+          <!-- Green collar with a gold tag. -->
+          <rect class="pup-collar" x="46" y="97" width="48" height="9" rx="4.5" />
+          <circle class="pup-tag" cx="70" cy="110" r="7.5" />
+          <text class="pup-tag-text" x="70" y="113.6" text-anchor="middle">Ω</text>
 
-          <!-- Body, with screws at the sides. -->
-          <rect class="ohm-part" x="28" y="40" width="84" height="98" rx="30" />
-          <circle class="ohm-screw" cx="35" cy="74" r="2.4" />
-          <circle class="ohm-screw" cx="105" cy="74" r="2.4" />
+          <!-- The head tilts now and then, turning at the neck. -->
+          <g class="pup-head">
+            <circle class="pup-fur" cx="70" cy="60" r="37" />
+            <path class="pup-thin" d="M64 25 q4 -8 8 -2 q3 -6 6 1" />
+            <ellipse class="pup-light" cx="70" cy="76" rx="21" ry="15" />
+            <circle class="pup-cheek" cx="43" cy="74" r="6" />
+            <circle class="pup-cheek" cx="97" cy="74" r="6" />
 
-          <!-- Face screen: LED eyes that blink, and a smile. -->
-          <rect class="ohm-screen" x="40" y="54" width="60" height="38" rx="12" />
-          <g class="ohm-eyes">
-            <rect x="54" y="63" width="9" height="15" rx="4.5" />
-            <rect x="77" y="63" width="9" height="15" rx="4.5" />
+            <g class="pup-eyes">
+              <ellipse class="pup-dark" cx="55" cy="58" rx="5.5" ry="7" />
+              <ellipse class="pup-dark" cx="85" cy="58" rx="5.5" ry="7" />
+              <circle class="pup-shine" cx="57" cy="55" r="2" />
+              <circle class="pup-shine" cx="87" cy="55" r="2" />
+            </g>
+
+            <path class="pup-dark" d="M63 68 q7 -5 14 0 q-1 6 -7 8 q-6 -2 -7 -8Z" />
+            <path class="pup-tongue" d="M65 82 h10 v4 a5 5 0 0 1 -10 0Z" />
+            <path class="pup-mouth" d="M70 75v4M60 79q5 5 10 0q5 5 10 0" />
+
+            <!-- Floppy ears, hanging from the top of the head. -->
+            <path class="pup-ear pup-ear-left" d="M40 34 C 24 36, 18 62, 26 76 C 32 84, 42 76, 46 60 C 48 48, 46 38, 40 34Z" />
+            <path class="pup-ear pup-ear-right" d="M100 34 C 116 36, 122 62, 114 76 C 108 84, 98 76, 94 60 C 92 48, 94 38, 100 34Z" />
           </g>
-          <path class="ohm-smile" d="M62 83 q8 5 16 0" />
 
-          <!-- Chest display, like a multimeter's. -->
-          <rect class="ohm-screen" x="44" y="101" width="52" height="22" rx="5" />
-          <text class="ohm-readout" x="70" y="116.5" text-anchor="middle">{{ readout }}</text>
+          <!-- A heart that floats up when the page opens and when Ohm is pressed. -->
+          <g transform="translate(102 2)">
+            <path class="pup-heart" d="M8 14 C 0 9, 0 2, 4 1 C 6 0.5, 7.5 2, 8 3.5 C 8.5 2, 10 0.5, 12 1 C 16 2, 16 9, 8 14Z" />
+          </g>
         </g>
       </svg>
     </button>
@@ -167,7 +178,7 @@ function next() {
   background: var(--tint);
 }
 
-.ohm-button {
+.pup-button {
   order: 1;
   display: block;
   padding: 0;
@@ -177,7 +188,7 @@ function next() {
   border-radius: 12px;
 }
 
-.ohm {
+.pup {
   display: block;
   width: 92px;
   height: auto;
@@ -205,174 +216,258 @@ function next() {
     transform: rotate(45deg);
   }
 
-  .ohm-button {
+  .pup-button {
     order: 2;
   }
 
-  .ohm {
+  .pup {
     width: 128px;
   }
 }
 
-/* ---------------------------------------------------------------- Drawing */
+/* ---------------------------------------------------------------- Drawing
+   A golden puppy. His colours are his own, the same in both themes. */
 
-.ohm-part {
-  fill: var(--ohm-body);
-  stroke: var(--ohm-line);
-  stroke-width: 3;
+.pup {
+  --fur: #eeb35f;
+  --fur-light: #fde7c4;
+  --fur-dark: #b9732e;
+  --line: #4a2c17;
+  --eye: #2a1810;
 }
 
-.ohm-stroke,
-.ohm-cable,
-.ohm-plug line {
+.pup-fur,
+.pup-ear {
+  stroke: var(--line);
+  stroke-width: 3;
+  stroke-linejoin: round;
+}
+
+.pup-fur {
+  fill: var(--fur);
+}
+
+.pup-ear {
+  fill: var(--fur-dark);
+}
+
+.pup-light,
+.pup-paw {
+  fill: var(--fur-light);
+}
+
+.pup-dark {
+  fill: var(--eye);
+}
+
+.pup-shine {
+  fill: #fff;
+}
+
+.pup-cheek {
+  fill: #f59aa8;
+  opacity: 0.55;
+}
+
+.pup-thin,
+.pup-mouth {
   fill: none;
-  stroke: var(--ohm-line);
-  stroke-width: 3;
-  stroke-linecap: round;
-}
-
-.ohm-plug rect {
-  fill: var(--ohm-body);
-  stroke: var(--ohm-line);
-  stroke-width: 3;
-}
-
-.ohm-current {
-  fill: none;
-  stroke: var(--ohm-glow);
-  stroke-width: 3;
-  stroke-linecap: round;
-  stroke-dasharray: 2 12;
-}
-
-.ohm-screw {
-  fill: var(--ohm-line);
-}
-
-.ohm-screen {
-  fill: var(--ohm-screen);
-}
-
-.ohm-eyes rect {
-  fill: var(--ohm-glow);
-}
-
-.ohm-smile {
-  fill: none;
-  stroke: var(--ohm-glow);
+  stroke: var(--line);
   stroke-width: 2.5;
   stroke-linecap: round;
 }
 
-.ohm-bulb {
-  fill: var(--ohm-glow);
-  stroke: var(--ohm-line);
-  stroke-width: 3;
+.pup-tongue {
+  fill: #f0727f;
+  stroke: var(--line);
+  stroke-width: 2;
 }
 
-.ohm-glow {
-  fill: var(--ohm-glow);
-  opacity: 0.22;
-}
-
-.ohm-spark {
+.pup-tail-line,
+.pup-tail-fur {
   fill: none;
-  stroke: var(--ohm-glow);
-  stroke-width: 2.2;
   stroke-linecap: round;
-  stroke-linejoin: round;
 }
 
-.ohm-readout {
-  fill: var(--ohm-glow);
-  font-family: var(--font-mono);
-  font-size: 11.5px;
-  font-weight: 500;
+.pup-tail-line {
+  stroke: var(--line);
+  stroke-width: 14;
+}
+
+.pup-tail-fur {
+  stroke: var(--fur);
+  stroke-width: 8;
+}
+
+.pup-collar {
+  fill: #0b6b45;
+  stroke: var(--line);
+  stroke-width: 2.5;
+}
+
+.pup-tag {
+  fill: #e3c278;
+  stroke: var(--line);
+  stroke-width: 2;
+}
+
+.pup-tag-text {
+  fill: var(--line);
+  font-family: var(--font-serif);
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.pup-shadow {
+  fill: var(--ink);
+  opacity: 0.12;
+}
+
+/* Hidden until it floats up. */
+.pup-heart {
+  fill: #f0727f;
+  opacity: 0;
 }
 
 /* ---------------------------------------------------------------- Motion
-   Each element's normal style above is its resting look; these only play the way there and back,
-   so with animations off (motion.css) Ohm simply stands still. */
+   Each part's normal style above is its resting look; these only play the way there and back,
+   so with animations off (motion.css) Ohm simply sits still and the heart stays hidden. */
 
 /* SVG parts turn around their own centre unless told otherwise. */
-.ohm * {
+.pup * {
   transform-box: fill-box;
   transform-origin: center;
 }
 
-/* Except the plug, which is placed with its own transform attribute. */
-.ohm .ohm-plug {
-  transform-box: view-box;
-  transform-origin: 0 0;
+/* A happy hop: squash, jump, land, squash. The shadow shrinks while he is up. */
+.pup-bounce {
+  transform-origin: 50% 100%;
+  animation: pup-bounce 2.4s ease-in-out infinite;
 }
 
-.ohm-float {
-  animation: ohm-float 3.2s ease-in-out infinite;
+.pup-shadow {
+  animation: pup-shadow 2.4s ease-in-out infinite;
 }
 
-.ohm-shadow {
-  fill: var(--ohm-line);
-  opacity: 0.12;
-  animation: ohm-shadow 3.2s ease-in-out infinite;
+/* The tail wags from its base, faster when Ohm is pointed at. */
+.pup-tail {
+  transform-origin: 0% 100%;
+  animation: pup-wag 0.42s ease-in-out infinite alternate;
 }
 
-.ohm-eyes rect {
-  animation: ohm-blink 5s infinite;
+.pup-button:hover .pup-tail,
+.pup-button:focus-visible .pup-tail {
+  animation-duration: 0.2s;
 }
 
-.ohm-glow {
-  animation: ohm-glow 1.6s ease-in-out infinite;
+.pup-ear-left {
+  transform-origin: 70% 5%;
+  animation: pup-ear-left 2.4s ease-in-out infinite;
 }
 
-.ohm-spark {
-  animation: ohm-spark 2.4s steps(1) infinite;
+.pup-ear-right {
+  transform-origin: 30% 5%;
+  animation: pup-ear-right 2.4s ease-in-out infinite;
 }
 
-.ohm-current {
-  animation: ohm-current 0.9s linear infinite;
+.pup-head {
+  transform-origin: 50% 95%;
+  animation: pup-tilt 6s ease-in-out infinite;
 }
 
-/* A wave as the page opens, and again when Ohm is pressed. The arm turns at the shoulder. */
-.ohm-arm-right {
-  transform-origin: 50% 8%;
-  animation: ohm-wave 1.6s ease-in-out 0.5s 1;
+.pup-eyes {
+  animation: pup-blink 4.5s infinite;
 }
 
-.press-a .ohm-arm-right {
-  animation: ohm-wave-a 1.6s ease-in-out 1;
+.pup-tongue {
+  transform-origin: 50% 0%;
+  animation: pup-pant 0.6s ease-in-out infinite alternate;
 }
 
-.press-b .ohm-arm-right {
-  animation: ohm-wave-b 1.6s ease-in-out 1;
+.pup-heart {
+  animation: pup-heart 1.2s ease-out 0.6s 1;
 }
 
-.press-a .ohm {
-  animation: ohm-jump-a 0.5s ease-out 1;
+.press-a .pup {
+  animation: pup-jump-a 0.5s ease-out 1;
 }
 
-.press-b .ohm {
-  animation: ohm-jump-b 0.5s ease-out 1;
+.press-b .pup {
+  animation: pup-jump-b 0.5s ease-out 1;
 }
 
-.ohm-button:hover .ohm-glow,
-.ohm-button:focus-visible .ohm-glow {
-  opacity: 0.45;
+.press-a .pup-heart {
+  animation: pup-heart-a 1.2s ease-out 1;
 }
 
-@keyframes ohm-float {
-  50% {
-    transform: translateY(-6px);
+.press-b .pup-heart {
+  animation: pup-heart-b 1.2s ease-out 1;
+}
+
+@keyframes pup-bounce {
+  0%,
+  74%,
+  100% {
+    transform: translateY(0) scale(1, 1);
+  }
+  12% {
+    transform: translateY(0) scale(1.04, 0.96);
+  }
+  40% {
+    transform: translateY(-8px) scale(0.98, 1.03);
+  }
+  62% {
+    transform: translateY(0) scale(1.03, 0.97);
   }
 }
 
-@keyframes ohm-shadow {
-  50% {
-    transform: scaleX(0.82);
+@keyframes pup-shadow {
+  40% {
+    transform: scaleX(0.8);
     opacity: 0.07;
   }
 }
 
-@keyframes ohm-blink {
+@keyframes pup-wag {
+  from {
+    transform: rotate(-16deg);
+  }
+  to {
+    transform: rotate(20deg);
+  }
+}
+
+@keyframes pup-ear-left {
+  40% {
+    transform: rotate(-7deg);
+  }
+  62% {
+    transform: rotate(8deg);
+  }
+}
+
+@keyframes pup-ear-right {
+  40% {
+    transform: rotate(7deg);
+  }
+  62% {
+    transform: rotate(-8deg);
+  }
+}
+
+@keyframes pup-tilt {
+  0%,
+  55%,
+  100% {
+    transform: rotate(0deg);
+  }
+  65%,
+  82% {
+    transform: rotate(-8deg);
+  }
+}
+
+@keyframes pup-blink {
   0%,
   92%,
   100% {
@@ -383,92 +478,67 @@ function next() {
   }
 }
 
-@keyframes ohm-glow {
-  50% {
-    transform: scale(1.35);
-    opacity: 0.08;
-  }
-}
-
-@keyframes ohm-spark {
-  0%,
-  40% {
-    opacity: 0;
-  }
-  45%,
-  55% {
-    opacity: 1;
-  }
-  60%,
-  100% {
-    opacity: 0;
-  }
-}
-
-@keyframes ohm-current {
+@keyframes pup-pant {
   to {
-    stroke-dashoffset: -14;
+    transform: scaleY(1.2);
   }
 }
 
-@keyframes ohm-wave {
-  0%,
+@keyframes pup-heart {
+  0% {
+    opacity: 0;
+    transform: translateY(6px) scale(0.4);
+  }
+  25% {
+    opacity: 1;
+    transform: translateY(0) scale(1.15);
+  }
   100% {
-    transform: rotate(0deg);
-  }
-  20%,
-  50%,
-  80% {
-    transform: rotate(-150deg);
-  }
-  35%,
-  65% {
-    transform: rotate(-120deg);
+    opacity: 0;
+    transform: translateY(-22px) scale(1);
   }
 }
 
-/* Copies of the wave and jump under other names, so each press starts them over. */
-@keyframes ohm-wave-a {
-  0%,
+/* Copies of the heart and the jump under other names, so each press starts them over. */
+@keyframes pup-heart-a {
+  0% {
+    opacity: 0;
+    transform: translateY(6px) scale(0.4);
+  }
+  25% {
+    opacity: 1;
+    transform: translateY(0) scale(1.15);
+  }
   100% {
-    transform: rotate(0deg);
-  }
-  20%,
-  50%,
-  80% {
-    transform: rotate(-150deg);
-  }
-  35%,
-  65% {
-    transform: rotate(-120deg);
+    opacity: 0;
+    transform: translateY(-22px) scale(1);
   }
 }
 
-@keyframes ohm-wave-b {
-  0%,
+@keyframes pup-heart-b {
+  0% {
+    opacity: 0;
+    transform: translateY(6px) scale(0.4);
+  }
+  25% {
+    opacity: 1;
+    transform: translateY(0) scale(1.15);
+  }
   100% {
-    transform: rotate(0deg);
-  }
-  20%,
-  50%,
-  80% {
-    transform: rotate(-150deg);
-  }
-  35%,
-  65% {
-    transform: rotate(-120deg);
+    opacity: 0;
+    transform: translateY(-22px) scale(1);
   }
 }
 
-@keyframes ohm-jump-a {
+@keyframes pup-jump-a {
   40% {
-    transform: translateY(-10px);
+    transform: translateY(-12px) rotate(-4deg);
   }
 }
 
-@keyframes ohm-jump-b {
+@keyframes pup-jump-b {
   40% {
-    transform: translateY(-10px);
+    transform: translateY(-12px) rotate(4deg);
   }
 }
 </style>

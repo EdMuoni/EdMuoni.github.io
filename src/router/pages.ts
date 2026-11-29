@@ -10,9 +10,9 @@ export interface PageInfo {
 export const pages = {
   home: {
     path: '/',
-    title: 'Edgar Muoni · Full-Stack Developer + AI Engineer | QA | Software Tester',
+    title: 'Edgar Muoni · Full-Stack Developer · AI Integrator · QA Tester',
     description:
-      'Edgar Muoni, full-stack developer, AI engineer and software tester in Tallinn, and a former electrician. Vue 3, TypeScript, C# / .NET and Rust.',
+      'Edgar Muoni, full-stack developer, AI integrator and QA tester in Tallinn, and a former electrician. Vue 3, TypeScript, C# / .NET and Rust.',
   },
   whatIBring: {
     path: '/what-i-bring',

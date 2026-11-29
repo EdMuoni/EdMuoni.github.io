@@ -1,5 +1,7 @@
 // Name, role and contact links.
 
+import type { Hue } from './projects'
+
 export interface ContactLink {
   label: string
   href: string
@@ -7,11 +9,18 @@ export interface ContactLink {
   detail: string
 }
 
+/** The three roles of the title. The header and the home page show each one in its own colour. */
+const roles: { name: string; hue: Hue }[] = [
+  { name: 'Full-Stack Developer', hue: 'gold' },
+  { name: 'AI Integrator', hue: 'green' },
+  { name: 'QA Tester', hue: 'gold' },
+]
+
 export const profile = {
   name: 'Edgar Muoni',
-  role: 'Full-Stack Developer + AI Engineer | QA | Software Tester',
+  roles,
+  role: roles.map((r) => r.name).join(' · '),
   location: 'Tallinn, Estonia',
-  stack: ['Vue 3', 'TypeScript', 'Rust', 'C# / .NET', 'Automated testing'],
   email: 'edgar.muoni@gmail.com',
 }
 
