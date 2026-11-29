@@ -55,14 +55,14 @@ const badge = computed(() => {
 <style scoped>
 /* Dark in both themes, like a code editor. */
 .cover {
-  --circuit: color-mix(in srgb, var(--hue-bright, #fb923c) 40%, transparent);
+  --circuit: color-mix(in srgb, var(--hue-bright, var(--gold-bright)) 40%, transparent);
   --circuit-pad: var(--forest-950);
   position: relative;
   overflow: hidden;
   aspect-ratio: 16 / 6;
   border-radius: calc(var(--radius) - 3px);
   background:
-    radial-gradient(circle at 85% 30%, color-mix(in srgb, var(--hue, #ff5100) 22%, transparent), transparent 60%),
+    radial-gradient(circle at 85% 30%, color-mix(in srgb, var(--hue, var(--gold)) 22%, transparent), transparent 60%),
     var(--forest-950);
   border: 1px solid #1f3d32;
 }
@@ -92,7 +92,7 @@ const badge = computed(() => {
 }
 
 .light:first-child {
-  background: var(--hue, #ff5100);
+  background: var(--hue, var(--gold));
 }
 
 .file {
@@ -113,7 +113,7 @@ const badge = computed(() => {
   font-weight: 500;
   font-size: clamp(1.6rem, 5vw, 2.2rem);
   line-height: 1;
-  color: var(--hue-bright, #fb923c);
+  color: var(--hue-bright, var(--gold-bright));
 }
 
 /* A school project's course icon, faint on the right of its drawn cover. */
@@ -124,7 +124,7 @@ const badge = computed(() => {
   height: 62%;
   width: auto;
   transform: translateY(-40%);
-  color: var(--hue-bright, #fb923c);
+  color: var(--hue-bright, var(--gold-bright));
   opacity: 0.3;
 }
 

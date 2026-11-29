@@ -32,7 +32,7 @@ defineProps<{ entries: TimelineEntry[] }>()
   padding: 0 0 24px 20px;
 }
 
-/* The orange dot on the line. */
+/* The gold dot on the line. */
 .timeline li::before {
   content: '';
   position: absolute;

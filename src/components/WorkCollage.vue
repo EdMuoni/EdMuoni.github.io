@@ -4,16 +4,15 @@ import { findProject, hueOf, projectPath } from '@/data/projects'
 import SectionHeading from './SectionHeading.vue'
 import ThemedImage from './ThemedImage.vue'
 
-// Six pictures of my own work on one coloured panel. Each opens its project.
-// Short names, so the label fits on a phone-sized picture.
-const short: Record<string, string> = { 'panel-calculator-thesis': 'Thesis calculator', 'achiral-nurse-assistant': 'aChiral' }
-const picks = ['voltvibe', 'panel-calculator-thesis', 'achiral-nurse-assistant', 'bicycle-website', 'candy-crush', 'space-invaders']
+// Four screenshots of my own work on a deep green panel. Each opens its project.
+// Only projects whose first picture is a screen: a diagram's text is too small to read here.
+const picks = ['voltvibe', 'bicycle-website', 'candy-crush', 'space-invaders']
   .map((slug) => findProject(slug)!)
   // The title under the picture names the link, so the picture itself stays silent.
   .map((project) => ({
     project,
     shot: { ...project.screenshots[0]!, alt: '' },
-    label: short[project.slug] ?? project.title,
+    label: project.title,
   }))
 </script>
 
@@ -40,18 +39,20 @@ const picks = ['voltvibe', 'panel-calculator-thesis', 'achiral-nurse-assistant',
 </template>
 
 <style scoped>
-/* Blue to violet in both themes, white text on it. */
+/* Deep green in both themes, white text and a gold label on it. */
 .panel {
+  /* The bright gold, so the focus ring stands out on the deep green in both themes. */
+  --accent: var(--gold-bright);
   display: grid;
   gap: 28px;
   padding: 28px 20px 32px;
   border-radius: 18px;
-  background: linear-gradient(135deg, var(--blue), var(--violet));
+  background: linear-gradient(135deg, var(--deep), var(--forest-950));
   color: #fff;
 }
 
 .intro {
-  --hue-text: #fde68a;
+  --hue-text: var(--gold-bright);
   align-self: center;
 }
 
@@ -69,29 +70,28 @@ const picks = ['voltvibe', 'panel-calculator-thesis', 'achiral-nurse-assistant',
   gap: 14px;
 }
 
-/* Slightly tilted, like prints on a board; straight again when pointed at. */
+/* Straight, with a thin gold edge; rises a little when pointed at. */
 .tile {
   position: relative;
   display: block;
   overflow: hidden;
-  border-radius: 8px;
-  box-shadow: 0 8px 22px rgb(11 21 48 / 0.35);
-  transform: rotate(-1.5deg);
-  transition: transform 0.3s ease-out;
-}
-
-li:nth-child(even) .tile {
-  transform: rotate(1.5deg);
+  border: 1px solid rgb(227 194 120 / 0.35);
+  border-radius: 10px;
+  box-shadow: 0 10px 26px rgb(4 20 15 / 0.45);
+  transition:
+    transform 0.25s ease-out,
+    border-color 0.25s ease-out;
 }
 
 .tile:hover,
 .tile:focus-visible {
-  transform: rotate(0) scale(1.03);
+  transform: translateY(-4px);
+  border-color: var(--gold-bright);
 }
 
 .tile :deep(img) {
   width: 100%;
-  aspect-ratio: 4 / 3;
+  aspect-ratio: 16 / 10;
   object-fit: cover;
   object-position: top;
   background: #fff;
@@ -107,7 +107,7 @@ li:nth-child(even) .tile {
   max-width: calc(100% - 16px);
   padding: 3px 10px 3px 8px;
   border-radius: 999px;
-  background: rgb(11 21 48 / 0.88);
+  background: rgb(4 20 15 / 0.88);
   color: #fff;
   font-size: 0.72rem;
   font-weight: 600;
@@ -130,11 +130,11 @@ li:nth-child(even) .tile {
   }
 
   .collage {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
   }
 
   .label {
-    font-size: 0.8rem;
+    font-size: 0.85rem;
   }
 }
 </style>
