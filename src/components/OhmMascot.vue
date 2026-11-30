@@ -142,44 +142,47 @@ onBeforeUnmount(() => {
             <circle class="ohm-badge" cx="80" cy="146" r="9" />
             <text class="ohm-badge-text" x="80" y="150.5" text-anchor="middle">Ω</text>
 
-            <!-- The head turns at the neck. -->
+            <!-- The head turns at the neck: moves turn the outer group, the resting tilt the inner
+                 one, so a move never snaps the head straight from a tilt. -->
             <g class="ohm-head">
-              <circle class="ohm-fur" cx="80" cy="78" r="36" />
-              <path class="ohm-thin" d="M74 43 q4 -8 8 -2 q3 -6 6 1" />
-              <ellipse class="ohm-light" cx="80" cy="94" rx="20" ry="14" />
-              <circle class="ohm-cheek" cx="54" cy="92" r="6" />
-              <circle class="ohm-cheek" cx="106" cy="92" r="6" />
-              <path class="ohm-thin ohm-brows" d="M59 64 q6 -4 12 0 M89 64 q6 -4 12 0" />
+              <g class="ohm-tilt">
+                <circle class="ohm-fur" cx="80" cy="78" r="36" />
+                <path class="ohm-thin" d="M74 43 q4 -8 8 -2 q3 -6 6 1" />
+                <ellipse class="ohm-light" cx="80" cy="94" rx="20" ry="14" />
+                <circle class="ohm-cheek" cx="54" cy="92" r="6" />
+                <circle class="ohm-cheek" cx="106" cy="92" r="6" />
+                <path class="ohm-thin ohm-brows" d="M59 64 q6 -4 12 0 M89 64 q6 -4 12 0" />
 
-              <g class="ohm-look">
-                <g class="ohm-eyes">
-                  <g class="ohm-eye">
-                    <ellipse class="ohm-dark" cx="65" cy="76" rx="5.5" ry="7" />
-                    <circle class="ohm-shine" cx="67" cy="73" r="2" />
-                  </g>
-                  <g class="ohm-eye ohm-eye-right">
-                    <ellipse class="ohm-dark" cx="95" cy="76" rx="5.5" ry="7" />
-                    <circle class="ohm-shine" cx="97" cy="73" r="2" />
+                <g class="ohm-look">
+                  <g class="ohm-eyes">
+                    <g class="ohm-eye">
+                      <ellipse class="ohm-dark" cx="65" cy="76" rx="5.5" ry="7" />
+                      <circle class="ohm-shine" cx="67" cy="73" r="2" />
+                    </g>
+                    <g class="ohm-eye ohm-eye-right">
+                      <ellipse class="ohm-dark" cx="95" cy="76" rx="5.5" ry="7" />
+                      <circle class="ohm-shine" cx="97" cy="73" r="2" />
+                    </g>
                   </g>
                 </g>
-              </g>
-              <!-- Happy closed eyes, for laughing and dancing. -->
-              <path class="ohm-thin ohm-happy" d="M59 78 q6 -8 12 0 M89 78 q6 -8 12 0" />
+                <!-- Happy closed eyes, for laughing and dancing. -->
+                <path class="ohm-thin ohm-happy" d="M59 78 q6 -8 12 0 M89 78 q6 -8 12 0" />
 
-              <path class="ohm-dark" d="M73 86 q7 -5 14 0 q-1 6 -7 8 q-6 -2 -7 -8Z" />
-              <g class="ohm-smile">
-                <path class="ohm-tongue" d="M75 100 h10 v4 a5 5 0 0 1 -10 0Z" />
-                <path class="ohm-thin" d="M80 93v4M70 97q5 5 10 0q5 5 10 0" />
-              </g>
-              <!-- An open mouth, for laughing, yawning and jumping. -->
-              <g class="ohm-open">
-                <ellipse class="ohm-dark" cx="80" cy="101" rx="7" ry="6.5" />
-                <ellipse class="ohm-tongue-fill" cx="80" cy="104.5" rx="4.5" ry="2.5" />
-              </g>
+                <path class="ohm-dark" d="M73 86 q7 -5 14 0 q-1 6 -7 8 q-6 -2 -7 -8Z" />
+                <g class="ohm-smile">
+                  <path class="ohm-tongue" d="M75 100 h10 v4 a5 5 0 0 1 -10 0Z" />
+                  <path class="ohm-thin" d="M80 93v4M70 97q5 5 10 0q5 5 10 0" />
+                </g>
+                <!-- An open mouth, for laughing, yawning and jumping. -->
+                <g class="ohm-open">
+                  <ellipse class="ohm-dark" cx="80" cy="101" rx="7" ry="6.5" />
+                  <ellipse class="ohm-tongue-fill" cx="80" cy="104.5" rx="4.5" ry="2.5" />
+                </g>
 
-              <!-- Floppy ears, hanging from the top of the head. -->
-              <path class="ohm-ear ohm-ear-left" d="M50 52 C 34 54, 28 80, 36 94 C 42 102, 52 94, 56 78 C 58 66, 56 56, 50 52Z" />
-              <path class="ohm-ear ohm-ear-right" d="M110 52 C 126 54, 132 80, 124 94 C 118 102, 108 94, 104 78 C 102 66, 104 56, 110 52Z" />
+                <!-- Floppy ears, hanging from the top of the head. -->
+                <path class="ohm-ear ohm-ear-left" d="M50 52 C 34 54, 28 80, 36 94 C 42 102, 52 94, 56 78 C 58 66, 56 56, 50 52Z" />
+                <path class="ohm-ear ohm-ear-right" d="M110 52 C 126 54, 132 80, 124 94 C 118 102, 108 94, 104 78 C 102 66, 104 56, 110 52Z" />
+              </g>
             </g>
 
             <!-- A laptop, only there while Ohm types. -->
@@ -349,8 +352,10 @@ onBeforeUnmount(() => {
     transform: rotate(45deg);
   }
 
+  /* Positioned, so Ohm paints over the bubble when he jumps up into it. */
   .ohm-button {
     order: 2;
+    position: relative;
   }
 
   .ohm {
@@ -573,6 +578,7 @@ onBeforeUnmount(() => {
 .ohm-move,
 .ohm-breathe,
 .ohm-head,
+.ohm-tilt,
 .ohm-arm,
 .ohm-leg,
 .ohm-tail {
@@ -584,8 +590,12 @@ onBeforeUnmount(() => {
   transform-origin: 80px 214px;
 }
 
-.ohm-head {
+.ohm-head,
+.ohm-tilt {
   transform-origin: 80px 112px;
+}
+
+.ohm-tilt {
   animation: ohm-tilt 6s ease-in-out infinite;
 }
 
