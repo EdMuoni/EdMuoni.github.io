@@ -46,10 +46,10 @@ during the build there is no browser. Put that kind of code in `onMounted`.
 
 ## Animations
 
-Text types itself, Ohm the robot says hello, circuit lines draw themselves and cards slide in when
-you scroll. If someone has reduced motion turned on in their system, or presses the motion button in
-the header, everything is shown right away without movement. With JavaScript off the full text is
-still there.
+Text types itself, circuit lines draw themselves and cards slide in when you scroll. Ohm the puppy
+waves, dances and does a new trick each time you click him. If someone has reduced motion turned on
+in their system, or presses the motion button in the header, everything is shown right away without
+movement. With JavaScript off the full text is still there.
 
 ## Credits
 

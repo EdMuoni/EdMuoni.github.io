@@ -33,7 +33,7 @@ withDefaults(defineProps<{ heading?: string }>(), {
   position: relative;
   overflow: hidden;
   border-top: 0;
-  background: radial-gradient(circle at 80% 30%, rgb(255 81 0 / 0.16), transparent 55%), var(--forest-900);
+  background: radial-gradient(circle at 80% 30%, rgb(212 175 95 / 0.16), transparent 55%), var(--forest-900);
 }
 
 .ohm {
@@ -43,7 +43,7 @@ withDefaults(defineProps<{ heading?: string }>(), {
   font-family: var(--font-serif);
   font-size: clamp(14rem, 42vw, 28rem);
   line-height: 1;
-  color: var(--orange-bright);
+  color: var(--gold-bright);
   opacity: 0.08;
   pointer-events: none;
   user-select: none;
