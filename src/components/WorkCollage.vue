@@ -5,14 +5,20 @@ import SectionHeading from './SectionHeading.vue'
 import ThemedImage from './ThemedImage.vue'
 
 // Four screenshots of my own work on a deep green panel. Each opens its project.
-// Only projects whose first picture is a screen: a diagram's text is too small to read here.
-const picks = ['voltvibe', 'bicycle-website', 'candy-crush', 'space-invaders']
-  .map((slug) => findProject(slug)!)
-  // The title under the picture names the link, so the picture itself stays silent.
-  .map((project) => ({
+// Only screens: a diagram's text is too small to read here, so `shot` picks a screen when the
+// first picture is a diagram, and `label` is a short name when the title would not fit a tile.
+const picks = [
+  { slug: 'voltvibe' },
+  { slug: 'panel-calculator-thesis', shot: 1, label: 'Thesis calculator' },
+  { slug: 'bicycle-website' },
+  { slug: 'space-invaders' },
+]
+  .map((pick) => ({ ...pick, project: findProject(pick.slug)! }))
+  // The label on the picture names the link, so the picture itself stays silent.
+  .map(({ project, shot = 0, label = project.title }) => ({
     project,
-    shot: { ...project.screenshots[0]!, alt: '' },
-    label: project.title,
+    shot: { ...project.screenshots[shot]!, alt: '' },
+    label,
   }))
 </script>
 
