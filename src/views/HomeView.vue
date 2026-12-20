@@ -40,9 +40,14 @@ const pitch =
           :lines="[
             'I build web apps from the database up to the buttons.',
             'I work in Estonian, English or Russian, your pick.',
-            'Ask me about the race condition I tracked down.',
           ]"
         />
+        <p class="latest">
+          <RouterLink to="/projects/defence-forces-internship">
+            Latest job: full-stack intern at the Estonian Defence Forces,
+            <span class="nowrap">June–September 2026 <span aria-hidden="true">→</span></span>
+          </RouterLink>
+        </p>
         <div class="hero-actions">
           <RouterLink to="/what-i-bring" class="btn btn-primary btn-big">
             What I bring <span aria-hidden="true">→</span>
@@ -145,6 +150,18 @@ const pitch =
   font-size: clamp(1.15rem, 2.4vw, 1.4rem);
   max-width: 40ch;
   line-height: 1.5;
+}
+
+/* The newest real job, one click from the first screen. Weight 500 is preloaded, so the line
+   wraps the same before and after the font arrives and nothing below it jumps. */
+.latest {
+  margin: 16px 0 0;
+  max-width: 44ch;
+  font-weight: 500;
+}
+
+.nowrap {
+  white-space: nowrap;
 }
 
 .hero-actions {
