@@ -91,7 +91,7 @@ export const projects: Project[] = [
       'that works it out for you.',
     built: [
       'You enter the building type, how many rooms, sockets and lights it has, and whether there’s an electric cooker. Out comes a priced parts list from a real product catalogue.',
-      'Every line shows the circuit type and the cable cross-section, so an electrician can check the numbers.',
+      'Every line shows the circuit type and the cable cross-section, so an electrician can check the numbers. The cable length is an estimate, not a calculation.',
       'After the thesis I rebuilt the interface in Tailwind CSS 4 and TypeScript. It now speaks Estonian, English, Finnish, Swedish and Norwegian, and an order reserves its stock.',
       'The plan is a wholesale web shop for electrical parts in the Nordic countries, with the calculator at the centre.',
     ],
