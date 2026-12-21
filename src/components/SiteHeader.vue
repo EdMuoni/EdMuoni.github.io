@@ -10,7 +10,7 @@ const pages = [
   { to: '/what-i-bring', label: 'What I bring' },
   { to: '/now-building', label: 'Now building' },
   { to: '/work', label: 'Finished work' },
-  { to: '/school', label: 'School' },
+  { to: '/school', label: 'School projects' },
 ]
 </script>
 
