@@ -49,9 +49,12 @@ const pitch =
           </RouterLink>
         </p>
         <div class="hero-actions">
-          <RouterLink to="/what-i-bring" class="btn btn-primary btn-big">
-            What I bring <span aria-hidden="true">→</span>
-          </RouterLink>
+          <div class="hero-buttons">
+            <RouterLink to="/work" class="btn btn-primary btn-big">
+              See my work <span aria-hidden="true">→</span>
+            </RouterLink>
+            <RouterLink to="/what-i-bring" class="hero-more">What I bring</RouterLink>
+          </div>
           <p class="hero-links">
             <template v-for="(link, i) in contactLinks" :key="link.label">
               <a :href="link.href">{{ link.label }}</a
@@ -195,6 +198,19 @@ const pitch =
 .hero-links a {
   display: inline-block;
   padding: 8px 0;
+}
+
+.hero-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 24px;
+}
+
+/* Weight 500: it's in the first screen, and only 400 and 500 are preloaded. */
+.hero-more {
+  padding: 10px 0;
+  font-weight: 500;
 }
 
 @media (max-width: 560px) {
