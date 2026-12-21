@@ -89,8 +89,9 @@ onBeforeUnmount(() => {
 <template>
   <aside ref="box" class="mascot" aria-label="Ohm, the site’s puppy">
     <div class="bubble" :class="{ 'bubble-hidden': bubbleHidden }">
-      <!-- Every line sits invisibly in the same spot, so the bubble fits the longest one. -->
-      <span v-for="(ghost, i) in script" :key="i" class="ghost" aria-hidden="true">{{ ghost.line }}</span>
+      <!-- Every line sits invisibly in the same spot, so the bubble fits the longest one. CSS draws
+           them from data-line, so they take space but aren't part of the page's text. -->
+      <span v-for="(ghost, i) in script" :key="i" class="ghost" :data-line="ghost.line" aria-hidden="true"></span>
       <TypeText as="p" class="said" :text="line" :speed="16" :delay="1100" aria-hidden="true" />
       <!-- Screen readers get each new line once, whole, instead of the typing. -->
       <p class="sr-only" aria-live="polite">{{ line }}</p>
@@ -287,6 +288,10 @@ onBeforeUnmount(() => {
 
 .ghost {
   visibility: hidden;
+}
+
+.ghost::before {
+  content: attr(data-line);
 }
 
 /* Short lines sit in the middle of the bubble instead of at the top. */
