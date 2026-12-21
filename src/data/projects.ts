@@ -222,7 +222,7 @@ export const projects: Project[] = [
       'product catalogue.',
     built: [
       'A web app that groups the building’s loads into circuits the way designers usually do, and picks the cheapest suitable breaker and cable that is in stock.',
-      'The result is a priced bill of materials: breakers, cable quantity, residual-current device and panel enclosure.',
+      'The result is a priced bill of materials: breakers, residual-current device, panel enclosure and cable. The cable length is an estimate, not a calculation.',
       'A product catalogue with stock, an admin login and a shopping basket around the calculator.',
     ],
     proof: [

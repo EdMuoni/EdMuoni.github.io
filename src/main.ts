@@ -19,5 +19,6 @@ const { app, router } = createApp(container.hasAttribute('data-prerendered'))
 
 router.isReady().then(() => {
   app.mount(container)
-  document.documentElement.classList.add('app-ready')
+  // 'js' again too: on a slow start the 4-second fallback in index.html has already removed it.
+  document.documentElement.classList.add('js', 'app-ready')
 })

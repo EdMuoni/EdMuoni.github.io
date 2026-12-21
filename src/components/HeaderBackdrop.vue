@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, onMounted, ref, watch } from 'vue'
+import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { motionAllowed, useMotion } from '@/composables/useMotion'
 import { photoWidths, withReferral, type HeaderPhoto } from '@/data/photos'
 
@@ -12,17 +12,36 @@ const file = (width: number) => `/img/headers/${props.photo.name}-${width}.jpg`
 const srcset = computed(() => photoWidths.map((width) => `${file(width)} ${width}w`).join(', '))
 
 // The video only starts in the browser, on wide screens, with animations on and no data saver.
-// Everyone else (and the pre-rendered page) keeps the photo.
+// Everyone else (and the pre-rendered page) keeps the photo. A backdrop further down waits until
+// it comes near the screen, so its video doesn't download for someone who never scrolls there.
 const playVideo = ref(false)
 const ready = ref(false)
+const box = ref<HTMLElement | null>(null)
+let near = !props.below
+let observer: IntersectionObserver | undefined
 const { motionOn } = useMotion()
 function decide() {
   const saveData = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData
   ready.value = false
   playVideo.value =
-    !!props.photo.video && motionAllowed() && !saveData && window.matchMedia('(min-width: 900px)').matches
+    near && !!props.photo.video && motionAllowed() && !saveData && window.matchMedia('(min-width: 900px)').matches
 }
-onMounted(decide)
+onMounted(() => {
+  if (!near && box.value && 'IntersectionObserver' in window) {
+    observer = new IntersectionObserver(
+      (entries) => {
+        if (!entries.some((entry) => entry.isIntersecting)) return
+        near = true
+        observer?.disconnect()
+        decide()
+      },
+      { rootMargin: '400px' },
+    )
+    observer.observe(box.value)
+  } else near = true
+  decide()
+})
+onBeforeUnmount(() => observer?.disconnect())
 watch(motionOn, decide)
 
 const credit = computed(() =>
@@ -33,7 +52,7 @@ const credit = computed(() =>
 </script>
 
 <template>
-  <div class="backdrop" :class="{ 'has-video': ready }" aria-hidden="true">
+  <div ref="box" class="backdrop" :class="{ 'has-video': ready }" aria-hidden="true">
     <img
       class="backdrop-photo"
       :src="file(1280)"

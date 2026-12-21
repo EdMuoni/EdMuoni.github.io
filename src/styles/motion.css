@@ -1,24 +1,17 @@
 /* Animations. html.js and html[data-motion] are set in index.html. An element's normal style is its
    end state, so turning motion off shows the finished page. */
 
-/* The calm version: nothing moves, everything is shown at once. */
+/* The calm version: nothing moves, everything is shown at once. Without JavaScript there is no
+   pause button, so the page is always calm (WCAG 2.2.2). */
 :root[data-motion='reduced'] *,
 :root[data-motion='reduced'] *::before,
-:root[data-motion='reduced'] *::after {
+:root[data-motion='reduced'] *::after,
+:root:not(.js) *,
+:root:not(.js) *::before,
+:root:not(.js) *::after {
   animation: none !important;
   transition: none !important;
   scroll-behavior: auto !important;
-}
-
-/* Same thing without JavaScript. */
-@media (prefers-reduced-motion: reduce) {
-  :root:not([data-motion='on']) *,
-  :root:not([data-motion='on']) *::before,
-  :root:not([data-motion='on']) *::after {
-    animation: none !important;
-    transition: none !important;
-    scroll-behavior: auto !important;
-  }
 }
 
 /* Typed text stays hidden until the app starts, so it doesn't flash before typing. */
