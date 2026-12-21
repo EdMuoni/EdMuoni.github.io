@@ -1,8 +1,9 @@
 <script setup lang="ts">
 import type { Screenshot } from '@/data/projects'
 
-// Screenshot that follows the theme. CSS shows the light or dark image, and the browser only
-// downloads the one it shows.
+// Screenshot that follows the theme. CSS shows the light or dark image. With JavaScript on, the
+// browser only downloads the one it shows, but only if both are lazy: an eager image downloads even
+// while hidden, so a light/dark pair stays lazy whatever `loading` says.
 defineProps<{ shot: Screenshot; loading?: 'lazy' | 'eager' }>()
 </script>
 
@@ -12,7 +13,7 @@ defineProps<{ shot: Screenshot; loading?: 'lazy' | 'eager' }>()
     :alt="shot.alt"
     :width="shot.width"
     :height="shot.height"
-    :loading="loading ?? 'lazy'"
+    :loading="shot.srcDark ? 'lazy' : (loading ?? 'lazy')"
     decoding="async"
     :class="{ 'only-light': shot.srcDark }"
   />
@@ -22,7 +23,7 @@ defineProps<{ shot: Screenshot; loading?: 'lazy' | 'eager' }>()
     :alt="shot.alt"
     :width="shot.width"
     :height="shot.height"
-    :loading="loading ?? 'lazy'"
+    loading="lazy"
     decoding="async"
     class="only-dark"
   />

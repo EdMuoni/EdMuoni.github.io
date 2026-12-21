@@ -20,8 +20,9 @@
     <meta name="twitter:card" content="summary_large_image">
 
     <!-- Set theme and motion before the first paint so nothing flashes.
-         "js" lets the CSS hide text until it is typed in. If the app never starts, it is removed
-         after 4 seconds so the text shows anyway. -->
+         "js" lets the CSS hide text until it is typed in, and also turns on the animations and the
+         theme and motion buttons (motion.css). If the app hasn't started after 4 seconds it is removed,
+         so the text shows and nothing moves without a pause button; main.ts adds it back on start. -->
     <script>
       ;(function () {
         var root = document.documentElement
