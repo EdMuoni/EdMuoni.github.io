@@ -1,6 +1,5 @@
 <script setup lang="ts">
 import { contactLinks } from '@/data/profile'
-import TypeText from './TypeText.vue'
 
 // The closing block on a page: one sentence and the ways to reach me.
 withDefaults(defineProps<{ heading?: string }>(), {
@@ -12,7 +11,7 @@ withDefaults(defineProps<{ heading?: string }>(), {
   <section class="section contact-cta on-photo">
     <span class="ohm" aria-hidden="true">Ω</span>
     <div class="container">
-      <TypeText as="h2" :text="heading" :speed="40" when-visible />
+      <h2>{{ heading }}</h2>
       <p class="lead">
         I’m looking for a developer job in Estonia, elsewhere in the EU or anywhere in the world.
         Email is the quickest way to reach me.

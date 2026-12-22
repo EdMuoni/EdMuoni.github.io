@@ -3,7 +3,6 @@ import { computed } from 'vue'
 import type { Project } from '@/data/projects'
 import ProjectCover from './ProjectCover.vue'
 import ThemedImage from './ThemedImage.vue'
-import TypeText from './TypeText.vue'
 
 // The main part of a project page: the first picture next to what I built, then what comes next,
 // the work behind it as icon tiles and the other pictures. "The problem" is the band above this
@@ -36,7 +35,7 @@ const iconFor = (item: string) => icons.find(([match]) => match.test(item))?.[1]
 
       <div class="built-text">
         <template v-if="project.built?.length">
-          <TypeText as="h2" :text="project.problem ? 'What I built' : 'What it does'" :speed="26" when-visible />
+          <h2>{{ project.problem ? 'What I built' : 'What it does' }}</h2>
           <ul class="ticks">
             <li v-for="item in project.built" :key="item">{{ item }}</li>
           </ul>
@@ -57,7 +56,7 @@ const iconFor = (item: string) => icons.find(([match]) => match.test(item))?.[1]
     </div>
 
     <div v-if="project.next?.length" v-reveal class="cs-next">
-      <TypeText as="h2" text="What I’d do next" :speed="26" when-visible />
+      <h2>What I’d do next</h2>
       <ul class="ticks">
         <li v-for="item in project.next" :key="item">{{ item }}</li>
       </ul>

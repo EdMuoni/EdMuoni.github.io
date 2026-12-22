@@ -2,12 +2,10 @@
 import { RouterLink } from 'vue-router'
 import CircuitBackground from '@/components/CircuitBackground.vue'
 import ContactCta from '@/components/ContactCta.vue'
-import HeroRotator from '@/components/HeroRotator.vue'
 import OhmMascot from '@/components/OhmMascot.vue'
 import RoleCards from '@/components/RoleCards.vue'
 import SectionHeading from '@/components/SectionHeading.vue'
 import TerminalWindow from '@/components/TerminalWindow.vue'
-import TypeText from '@/components/TypeText.vue'
 import WaveEdge from '@/components/WaveEdge.vue'
 import WorkCollage from '@/components/WorkCollage.vue'
 import HeaderBackdrop from '@/components/HeaderBackdrop.vue'
@@ -34,14 +32,12 @@ const pitch =
           </template>
         </p>
         <p class="place">{{ profile.location }}</p>
-        <TypeText as="h1" :text="profile.name" :speed="55" :delay="300" />
-        <TypeText as="p" class="pitch" :text="pitch" :speed="9" :delay="900" />
-        <HeroRotator
-          :lines="[
-            'I build web apps from the database up to the buttons.',
-            'I work in Estonian, English or Russian, your pick.',
-          ]"
-        />
+        <h1>{{ profile.name }}</h1>
+        <p class="pitch">{{ pitch }}</p>
+        <p class="hero-lines">
+          I build web apps from the database up to the buttons. I work in Estonian, English or Russian, your
+          pick.
+        </p>
         <p class="latest">
           <RouterLink to="/projects/defence-forces-internship">
             Latest job: full-stack intern at the Estonian Defence Forces,
@@ -147,6 +143,11 @@ const pitch =
 .hero h1 {
   font-size: clamp(2.6rem, 9vw, 4.6rem);
   margin-bottom: 16px;
+}
+
+.hero-lines {
+  max-width: 46ch;
+  color: var(--muted);
 }
 
 .pitch {
