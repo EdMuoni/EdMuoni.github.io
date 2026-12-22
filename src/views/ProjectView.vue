@@ -4,7 +4,6 @@ import { RouterLink, useRoute } from 'vue-router'
 import CaseStudy from '@/components/CaseStudy.vue'
 import ContactCta from '@/components/ContactCta.vue'
 import PageIntro from '@/components/PageIntro.vue'
-import { mascotForProject } from '@/data/mascot'
 import { findProject, groups, hueOf, neighbours, projectPath } from '@/data/projects'
 
 // One project's own page, e.g. /projects/voltvibe. Everything on it comes from src/data/projects.ts.
@@ -14,7 +13,6 @@ const route = useRoute()
 const project = computed(() => findProject(String(route.params.slug))!)
 const overview = computed(() => groups[project.value.group])
 const around = computed(() => neighbours(project.value))
-const ohm = computed(() => mascotForProject(project.value))
 const kicker = computed(() =>
   project.value.course ? `${overview.value.label} · ${project.value.course}` : overview.value.label,
 )
@@ -35,7 +33,6 @@ const problemParts = computed(() => {
     :title="project.title"
     :lead="project.summary"
     :back="{ to: overview.to, label: overview.label }"
-    :mascot="ohm"
     :style="project.problem ? { '--page-bg': 'var(--deep)' } : undefined"
   >
     <p v-if="project.context" class="context">{{ project.context }}</p>

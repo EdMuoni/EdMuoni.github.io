@@ -4,7 +4,6 @@ import CourseIcon from '@/components/CourseIcon.vue'
 import PageIntro from '@/components/PageIntro.vue'
 import ProjectCard from '@/components/ProjectCard.vue'
 import SectionHeading from '@/components/SectionHeading.vue'
-import { mascot } from '@/data/mascot'
 import { headerPhotos } from '@/data/photos'
 import { courseHue, courseIcon, courses, projectsIn } from '@/data/projects'
 
@@ -27,7 +26,6 @@ const byCourse = courses
     kicker="School projects"
     title="What I built while studying"
     lead="From Tetris to browser tests, sorted by course. The ones with “Open it” run right in your browser."
-    :mascot="mascot.school"
     :photo="headerPhotos.school"
   />
 

@@ -1,20 +1,17 @@
 <script setup lang="ts">
 import { RouterLink } from 'vue-router'
-import type { MascotScript } from '@/data/mascot'
 import type { HeaderPhoto } from '@/data/photos'
 import CircuitBackground from './CircuitBackground.vue'
 import HeaderBackdrop from './HeaderBackdrop.vue'
 import WaveEdge from './WaveEdge.vue'
-import OhmMascot from './OhmMascot.vue'
 
-// Top of every page: label, heading and lead, typed in that order.
-// Optional: a back link, Ohm with a line for the page, and a header photo.
+// Top of every page: label, heading and lead.
+// Optional: a back link and a header photo.
 defineProps<{
   kicker: string
   title: string
   lead?: string
   back?: { to: string; label: string }
-  mascot?: MascotScript
   photo?: HeaderPhoto
 }>()
 </script>
@@ -35,7 +32,6 @@ defineProps<{
         <p v-if="lead" class="lead">{{ lead }}</p>
         <slot />
       </div>
-      <OhmMascot v-if="mascot" class="intro-mascot" :lines="mascot.lines" />
     </div>
     <WaveEdge />
   </section>
@@ -58,15 +54,6 @@ defineProps<{
   position: relative;
   display: grid;
   gap: 28px;
-}
-
-/* Text and Ohm side by side; Ohm stands at the bottom of the block. */
-@media (min-width: 900px) {
-  .intro-grid {
-    grid-template-columns: minmax(0, 1fr) 260px;
-    align-items: end;
-    gap: 40px;
-  }
 }
 
 .back {

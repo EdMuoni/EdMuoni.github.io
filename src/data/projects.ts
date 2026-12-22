@@ -67,8 +67,6 @@ export interface Project {
   screenshots: Screenshot[]
   /** A stock photo for the card and page when there is no screenshot. Never my own work. */
   photo?: StockPhoto
-  /** What Ohm, the mascot, says first on this project's page (see src/data/mascot.ts). */
-  mascotLine?: string
 }
 
 export const projects: Project[] = [
@@ -76,7 +74,6 @@ export const projects: Project[] = [
   {
     slug: 'voltvibe',
     hue: 'gold',
-    mascotLine: 'This is the big one: his diploma thesis, growing into a real web shop.',
     title: 'VoltVibe',
     group: 'now',
     highlights: [
@@ -173,12 +170,10 @@ export const projects: Project[] = [
     codeNote: 'The code is private while the product is being built.',
     photo: { file: '/img/projects/photo-bill-watcher.jpg', author: 'Tara Winstead', url: 'https://www.pexels.com/photo/black-calculator-beside-white-papers-7111490/', site: 'Pexels' },
     screenshots: [],
-    mascotLine: 'His next product. The AI reads the bill and his code checks the sums.',
   },
   {
     slug: 'portfolio-website',
     hue: 'gold',
-    mascotLine: 'You’re looking at it right now.',
     title: 'This website',
     group: 'now',
     summary:
@@ -208,7 +203,6 @@ export const projects: Project[] = [
   {
     slug: 'panel-calculator-thesis',
     hue: 'green',
-    mascotLine: 'This is where VoltVibe started.',
     title: 'Electrical Panel and Supplies Component Calculator',
     group: 'finished',
     highlights: [
@@ -295,7 +289,6 @@ export const projects: Project[] = [
   {
     slug: 'achiral-nurse-assistant',
     hue: 'gold',
-    mascotLine: 'An AI assistant for nurses, built during his Erasmus+ internship in Sicily.',
     title: 'aChiral Nurse Assistant',
     group: 'finished',
     highlights: [
@@ -341,7 +334,6 @@ export const projects: Project[] = [
   {
     slug: 'defence-forces-internship',
     hue: 'green',
-    mascotLine: 'Internal project, so no code or screenshots. Ask him about the race condition.',
     title: 'Messaging app for military personnel (KOLT-chat)',
     group: 'finished',
     highlights: [
