@@ -1,6 +1,8 @@
 // All projects on the site. Each one shows up as a card on its overview page and gets its own
 // page at /projects/<slug>.
 
+import type { StockPhoto } from './photos'
+
 export interface Link {
   label: string
   href: string
@@ -63,6 +65,8 @@ export interface Project {
   /** Why there is no code link, when there isn't one. */
   codeNote?: string
   screenshots: Screenshot[]
+  /** A stock photo for the card and page when there is no screenshot. Never my own work. */
+  photo?: StockPhoto
   /** What Ohm, the mascot, says first on this project's page (see src/data/mascot.ts). */
   mascotLine?: string
 }
@@ -167,6 +171,7 @@ export const projects: Project[] = [
     ],
     stack: ['Rust', 'actix-web', 'SQLite', 'Vue 3', 'Quasar', 'TypeScript', 'Gemini', 'Mistral', 'GitHub Actions', 'Docker'],
     codeNote: 'The code is private while the product is being built.',
+    photo: { file: '/img/projects/photo-bill-watcher.jpg', author: 'Tara Winstead', url: 'https://www.pexels.com/photo/black-calculator-beside-white-papers-7111490/', site: 'Pexels' },
     screenshots: [],
     mascotLine: 'His next product. The AI reads the bill and his code checks the sums.',
   },
@@ -362,6 +367,7 @@ export const projects: Project[] = [
     ],
     stack: ['Vue 3', 'TypeScript', 'Pinia', 'Quasar', 'Rust', 'Actix-web', 'SQLite', 'Playwright', 'Azure DevOps'],
     codeNote: 'Internal project: no code, screenshots or internal details are published.',
+    photo: { file: '/img/projects/photo-defence-forces-internship.jpg', author: 'Ries Bosch', url: 'https://unsplash.com/photos/a-couple-of-military-radio-equipment-sitting-on-top-of-a-wooden-table-1aVtUe5E5aw', site: 'Unsplash' },
     screenshots: [],
   },
 
@@ -385,6 +391,7 @@ export const projects: Project[] = [
     ],
     stack: ['C#', 'ASP.NET Core 9 MVC', 'EF Core 9', 'SQL Server', 'xUnit'],
     code: 'https://github.com/EdMuoni/ShopTARge24/tree/Kindergarten',
+    photo: { file: '/img/projects/photo-shop-targe24.jpg', author: 'Jason Leung', url: 'https://unsplash.com/photos/a-basket-filled-with-colorful-wooden-building-blocks-DJSJVSTOHp0', site: 'Unsplash' },
     screenshots: [],
   },
   {
@@ -403,6 +410,7 @@ export const projects: Project[] = [
     next: ['Adding, editing and deleting schools.'],
     stack: ['React 19', 'TypeScript', 'Vite', 'ASP.NET Core 9 Web API', 'EF Core 9', 'SQL Server'],
     code: 'https://github.com/EdMuoni/ReactCRUD',
+    photo: { file: '/img/projects/photo-react-school-list.jpg', author: 'Allen Y (@yanahd)', url: 'https://unsplash.com/photos/an-empty-classroom-with-tables-and-chairs-0rPuGQ5Wu7A', site: 'Unsplash' },
     screenshots: [],
   },
   {
@@ -459,6 +467,7 @@ export const projects: Project[] = [
     ],
     stack: ['HTML', 'JavaScript'],
     code: 'https://github.com/EdMuoni/SalaryCalculator',
+    photo: { file: '/img/projects/photo-salary-calculator.jpg', author: 'olia danilevich', url: 'https://www.pexels.com/photo/black-and-silver-calculator-beside-silver-coins-5466793/', site: 'Pexels' },
     screenshots: [],
   },
   {
@@ -485,6 +494,7 @@ export const projects: Project[] = [
     ],
     stack: ['Node.js', 'Express 5', 'Sequelize', 'MariaDB', 'bcrypt', 'Swagger', 'Vue 3', 'Pinia', 'Vue Router'],
     code: 'https://github.com/EdMuoni/KokteilideretseptuuriNimekiri-API',
+    photo: { file: '/img/projects/photo-cocktail-recipes.jpg', author: 'Adam Jaime (@arobj)', url: 'https://unsplash.com/photos/amber-cocktail-pouring-over-ice-dmkmrNptMpw', site: 'Unsplash' },
     screenshots: [],
   },
   {
@@ -503,6 +513,7 @@ export const projects: Project[] = [
     next: ['Page objects, proper waits in place of fixed pauses, and closing the browser after each test.'],
     stack: ['C#', 'NUnit', 'Selenium WebDriver', 'Firefox'],
     code: 'https://github.com/EdMuoni/SeleniumTester',
+    photo: { file: '/img/projects/photo-selenium-tests.jpg', author: 'Jakub Żerdzicki', url: 'https://unsplash.com/photos/someone-is-checking-items-off-a-checklist-weJ7qyjHYwk', site: 'Unsplash' },
     screenshots: [],
   },
   {
@@ -518,6 +529,7 @@ export const projects: Project[] = [
     ],
     stack: ['Python', 'Tkinter', 'Pygame'],
     code: 'https://github.com/EdMuoni/Projects/tree/main/tetris-projekt',
+    photo: { file: '/img/projects/photo-tetris.jpg', author: 'Michael Dziedzic', url: 'https://unsplash.com/photos/a-close-up-of-a-multicolored-wall-made-of-wood-9CBdHCIWq_c', site: 'Unsplash' },
     screenshots: [],
   },
   {
@@ -532,6 +544,7 @@ export const projects: Project[] = [
     ],
     stack: ['Python', 'Pygame'],
     code: 'https://github.com/EdMuoni/GroupProject',
+    photo: { file: '/img/projects/photo-tic-tac-toe.jpg', author: 'Dave Meckler', url: 'https://unsplash.com/photos/a-chalk-drawn-tic-tac-toe-game-on-a-dark-surface-hPxiskSAM4A', site: 'Unsplash' },
     screenshots: [],
   },
   {
@@ -547,6 +560,7 @@ export const projects: Project[] = [
     ],
     stack: ['C#', '.NET MAUI', 'MVVM Toolkit', 'SQLite'],
     code: 'https://github.com/EdMuoni/TARge24MobileApps',
+    photo: { file: '/img/projects/photo-mobile-apps.jpg', author: 'David Menidrey', url: 'https://unsplash.com/photos/assorted-planet-decor-zpUsOQzByFg', site: 'Unsplash' },
     screenshots: [],
   },
   {
@@ -562,6 +576,7 @@ export const projects: Project[] = [
     ],
     stack: ['C#', '.NET MAUI', 'SQLite', 'ClosedXML'],
     code: 'https://github.com/EdMuoni/Projects/tree/main/ConcertJournal',
+    photo: { file: '/img/projects/photo-concert-journal.jpg', author: 'ActionVance', url: 'https://unsplash.com/photos/crowd-facing-lighted-stage-eXVd7gDPO9A', site: 'Unsplash' },
     screenshots: [],
   },
   {
@@ -576,6 +591,7 @@ export const projects: Project[] = [
     ],
     stack: ['SQL Server', 'T-SQL'],
     code: 'https://github.com/EdMuoni/TARge24SQL',
+    photo: { file: '/img/projects/photo-sql-coursework.jpg', author: 'Daniel', url: 'https://unsplash.com/photos/vintage-wooden-card-catalog-drawers-with-labels-kAQo6CJCPN4', site: 'Unsplash' },
     screenshots: [],
   },
   {

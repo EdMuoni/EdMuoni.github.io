@@ -6,8 +6,8 @@ import CourseIcon from './CourseIcon.vue'
 import ProjectDrawing from './ProjectDrawing.vue'
 import ThemedImage from './ThemedImage.vue'
 
-// Top of a project card: the screenshot if there is one, a line drawing for the projects that
-// have one, otherwise a drawn code window with the project's main technology. Decoration only.
+// Top of a project card: the screenshot if there is one, then a stock photo, a line drawing for the
+// projects that have one, otherwise a drawn code window with the project's main technology. Decoration only.
 const props = defineProps<{ project: Project }>()
 
 const drawn = ['bill-watcher', 'defence-forces-internship']
@@ -37,6 +37,9 @@ const badge = computed(() => {
 <template>
   <div v-if="project.screenshots[0]" class="cover shot" aria-hidden="true">
     <ThemedImage :shot="project.screenshots[0]" />
+  </div>
+  <div v-else-if="project.photo" class="cover shot photo" aria-hidden="true">
+    <img :src="project.photo.file" width="960" height="600" alt="" loading="lazy" decoding="async" />
   </div>
   <div v-else-if="drawn.includes(project.slug)" class="cover" aria-hidden="true">
     <ProjectDrawing :slug="project.slug" />
@@ -72,6 +75,11 @@ const badge = computed(() => {
   height: 100%;
   object-fit: cover;
   object-position: top left;
+}
+
+/* A photo is cropped around its middle, a screenshot from its top left corner. */
+.cover.photo img {
+  object-position: center;
 }
 
 .cover-bar {

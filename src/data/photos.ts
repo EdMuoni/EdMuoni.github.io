@@ -95,15 +95,35 @@ export const sidePhoto = {
   url: 'https://unsplash.com/photos/electrician-testing-electrical-panel-with-multimeter-PkHf7BUWbtk',
 }
 
-/** The strip above the footer: my own photos from electrical work. */
-export const stripPhotos = [
-  { file: '/img/photos/strip-board-wired.jpg', hue: 'gold' },
+/** A free stock photo (Unsplash or Pexels License), credited where it is shown. */
+export interface StockPhoto {
+  file: string
+  author: string
+  /** The photo's own page. */
+  url: string
+  site: 'Unsplash' | 'Pexels'
+}
+
+/** The strip above the footer: my own electrical work photos mixed with stock photos of the
+ * shipyard, building and factory work I have no photos of. The stock ones are credited under it. */
+export const stripPhotos: ({ file: string; hue: 'gold' | 'green' } & Partial<StockPhoto>)[] = [
+  { file: '/img/photos/strip-ship-switchboard.jpg', hue: 'gold', author: 'Dmitrijs Safrans', url: 'https://unsplash.com/photos/a-control-room-filled-with-lots-of-electronic-equipment-2CakbXfm_gM', site: 'Unsplash' },
+  { file: '/img/photos/strip-board-wired.jpg', hue: 'green' },
+  { file: '/img/photos/strip-cable-trays.jpg', hue: 'gold', author: 'Valentin Lacoste', url: 'https://unsplash.com/photos/concrete-ceiling-with-red-pipes-and-cable-trays-KsLbHArxEuU', site: 'Unsplash' },
   { file: '/img/photos/strip-distribution-board.jpg', hue: 'green' },
-  { file: '/img/photos/strip-five-pole-plug.jpg', hue: 'gold' },
-  { file: '/img/photos/strip-junction-box.jpg', hue: 'green' },
+  { file: '/img/photos/strip-control-cabinet.jpg', hue: 'gold', author: 'Raymond Sime', url: 'https://unsplash.com/photos/open-industrial-electrical-control-panel-with-wires-and-modules-NAchd3UmxXo', site: 'Unsplash' },
+  { file: '/img/photos/strip-five-pole-plug.jpg', hue: 'green' },
+  { file: '/img/photos/strip-junction-box.jpg', hue: 'gold' },
+  { file: '/img/photos/strip-ship-dry-dock.jpg', hue: 'green', author: 'Thomas Lohmann', url: 'https://unsplash.com/photos/a-large-red-and-black-boat-being-worked-on-h8m5XN7D_ac', site: 'Unsplash' },
   { file: '/img/photos/strip-relay-rig.jpg', hue: 'gold' },
-  { file: '/img/photos/strip-sockets-switches.jpg', hue: 'green' },
+  { file: '/img/photos/strip-socket-wiring.jpg', hue: 'green', author: 'Ksenia Chernaya', url: 'https://www.pexels.com/photo/an-electrician-using-pliers-to-repair-the-ac-power-plugs-and-sockets-5691588/', site: 'Pexels' },
+  { file: '/img/photos/strip-sockets-switches.jpg', hue: 'gold' },
+  { file: '/img/photos/strip-clamp-meter.jpg', hue: 'green', author: 'Hobi industri', url: 'https://unsplash.com/photos/black-and-yellow-clamp-meter-NLBJ2I0lNr4', site: 'Unsplash' },
 ]
 
 /** Unsplash asks that links back to it say where they come from. */
 export const withReferral = (url: string) => `${url}?utm_source=edmuoni_portfolio&utm_medium=referral`
+
+/** Where a stock photo's credit links to: Unsplash asks for the referral, Pexels doesn't. */
+export const creditUrl = (photo: StockPhoto) =>
+  photo.site === 'Unsplash' ? withReferral(photo.url) : photo.url
