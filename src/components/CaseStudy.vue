@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed } from 'vue'
+import { creditUrl } from '@/data/photos'
 import type { Project } from '@/data/projects'
 import ProjectCover from './ProjectCover.vue'
 import ThemedImage from './ThemedImage.vue'
@@ -31,6 +32,9 @@ const iconFor = (item: string) => icons.find(([match]) => match.test(item))?.[1]
         <a v-if="first" :href="first.src" class="zoom offset-pic"><ThemedImage :shot="first" loading="eager" /></a>
         <div v-else class="offset-pic"><ProjectCover :project="project" /></div>
         <figcaption v-if="first?.caption">{{ first.caption }}</figcaption>
+        <figcaption v-else-if="!first && project.photo">
+          Photo: <a :href="creditUrl(project.photo)">{{ project.photo.author }}</a> / {{ project.photo.site }}
+        </figcaption>
       </figure>
 
       <div class="built-text">
