@@ -6,7 +6,6 @@ import CircuitBackground from './CircuitBackground.vue'
 import HeaderBackdrop from './HeaderBackdrop.vue'
 import WaveEdge from './WaveEdge.vue'
 import OhmMascot from './OhmMascot.vue'
-import TypeText from './TypeText.vue'
 
 // Top of every page: label, heading and lead, typed in that order.
 // Optional: a back link, Ohm with a line for the page, and a header photo.
@@ -31,9 +30,9 @@ defineProps<{
         <RouterLink v-if="back" :to="back.to" class="back">
           <span aria-hidden="true">←</span> {{ back.label }}
         </RouterLink>
-        <TypeText as="span" class="kicker" :text="kicker" :speed="22" />
-        <TypeText as="h1" :text="title" :speed="24" :delay="220" />
-        <TypeText v-if="lead" as="p" class="lead" :text="lead" :speed="9" :delay="600" />
+        <span class="kicker">{{ kicker }}</span>
+        <h1>{{ title }}</h1>
+        <p v-if="lead" class="lead">{{ lead }}</p>
         <slot />
       </div>
       <OhmMascot v-if="mascot" class="intro-mascot" :lines="mascot.lines" />
