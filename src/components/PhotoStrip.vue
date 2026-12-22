@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { stripPhotos } from '@/data/photos'
 
-// A row of photos above the footer on every page, each with a line in one colour of the palette.
+// My own electrical work photos above the footer on every page, each with a line in one colour.
 // Decoration only, so screen readers skip it.
 </script>
 
@@ -24,7 +24,7 @@ import { stripPhotos } from '@/data/photos'
 <style scoped>
 .photo-strip {
   display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
+  grid-template-columns: repeat(6, minmax(0, 1fr));
   background: var(--forest-950);
 }
 
