@@ -5,7 +5,6 @@ import PageIntro from '@/components/PageIntro.vue'
 import ProjectCard from '@/components/ProjectCard.vue'
 import SectionHeading from '@/components/SectionHeading.vue'
 import ProjectRow from '@/components/ProjectRow.vue'
-import { mascot } from '@/data/mascot'
 import { headerPhotos } from '@/data/photos'
 import { findProject, isCaseStudy, projectsIn } from '@/data/projects'
 
@@ -20,7 +19,6 @@ const playable = ['space-invaders', 'candy-crush', 'bicycle-website'].map((slug)
     kicker="Finished work"
     title="Work I have finished"
     lead="My thesis, an AI assistant for nurses and my Defence Forces internship."
-    :mascot="mascot.work"
     :photo="headerPhotos.work"
   />
 

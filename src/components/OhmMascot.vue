@@ -1,12 +1,11 @@
 <script setup lang="ts">
-import { computed, nextTick, onBeforeUnmount, onMounted, ref } from 'vue'
-import TypeText from './TypeText.vue'
+import { computed, nextTick, onBeforeUnmount, ref } from 'vue'
 import { motionAllowed, usePauseOffscreen } from '@/composables/useMotion'
-import { idleMoves, tricks, type Move } from '@/data/mascot'
+import { tricks, type Move } from '@/data/mascot'
 
 // Ohm, the mascot: a golden puppy who stands like a person, drawn in SVG and moved with CSS.
-// A click shows his next line and plays the move that goes with it. Now and then he does a
-// small move by himself. The bubble is sized for the longest line, so nothing jumps.
+// He only moves when clicked: a click shows his next line and plays the move that goes with it.
+// The bubble is sized for the longest line, so nothing jumps.
 const props = defineProps<{
   /** What Ohm says on this page, first line first. His tricks come after these. */
   lines: string[]
@@ -44,7 +43,6 @@ usePauseOffscreen(box)
 
 const move = ref<Move | null>(null)
 let moveTimer: number | undefined
-let idleTimer: number | undefined
 
 async function play(name: Move) {
   move.value = null
@@ -59,30 +57,14 @@ function nextIndex(current: number, count: number): number {
   return (current + 1) % count
 }
 
-// A small move by himself every few seconds, unless he is busy, off screen or motion is off.
-function startIdle() {
-  window.clearInterval(idleTimer)
-  idleTimer = window.setInterval(() => {
-    if (move.value || document.hidden || !motionAllowed() || box.value?.classList.contains('offscreen')) return
-    play(idleMoves[Math.floor(Math.random() * idleMoves.length)]!)
-  }, 9000)
-}
-
 function next() {
   if (bubbleHidden.value) bubbleHidden.value = false
   else index.value = nextIndex(index.value, script.value.length)
-  play(script.value[index.value]!.move)
-  startIdle()
+  if (motionAllowed()) play(script.value[index.value]!.move)
 }
-
-onMounted(() => {
-  if (motionAllowed()) play('wave')
-  startIdle()
-})
 
 onBeforeUnmount(() => {
   window.clearTimeout(moveTimer)
-  window.clearInterval(idleTimer)
 })
 </script>
 
@@ -92,7 +74,7 @@ onBeforeUnmount(() => {
       <!-- Every line sits invisibly in the same spot, so the bubble fits the longest one. CSS draws
            them from data-line, so they take space but aren't part of the page's text. -->
       <span v-for="(ghost, i) in script" :key="i" class="ghost" :data-line="ghost.line" aria-hidden="true"></span>
-      <TypeText as="p" class="said" :text="line" :speed="16" :delay="1100" aria-hidden="true" />
+      <p class="said" aria-hidden="true">{{ line }}</p>
       <!-- Screen readers get each new line once, whole, instead of the typing. -->
       <p class="sr-only" aria-live="polite">{{ line }}</p>
       <button

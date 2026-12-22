@@ -4,7 +4,6 @@ import PageIntro from '@/components/PageIntro.vue'
 import SectionHeading from '@/components/SectionHeading.vue'
 import ProjectCard from '@/components/ProjectCard.vue'
 import ProjectRow from '@/components/ProjectRow.vue'
-import { mascot } from '@/data/mascot'
 import { headerPhotos } from '@/data/photos'
 import { projectsIn } from '@/data/projects'
 
@@ -19,7 +18,6 @@ const cards = current.filter((project) => !project.highlights)
     kicker="Now building"
     title="What I am working on now"
     lead="I am growing my thesis into VoltVibe, a web shop for electrical parts. Bill Watcher is my next product."
-    :mascot="mascot.nowBuilding"
     :photo="headerPhotos.nowBuilding"
   />
 

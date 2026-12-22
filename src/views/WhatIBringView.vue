@@ -5,7 +5,6 @@ import PageIntro from '@/components/PageIntro.vue'
 import SectionHeading from '@/components/SectionHeading.vue'
 import TimelineList from '@/components/TimelineList.vue'
 import { education, experience, languages, outcomes, skillGroups, strengths } from '@/data/career'
-import { mascot } from '@/data/mascot'
 import { headerPhotos, sidePhoto, withReferral } from '@/data/photos'
 
 // Three steps from electrician to developer, each a badge with its own icon and colour.
@@ -48,7 +47,6 @@ const hobbies = [
     kicker="What I bring"
     title="What your team gets"
     lead="What I can do for your team, where I learned it and the tools I have used."
-    :mascot="mascot.whatIBring"
     :photo="headerPhotos.whatIBring"
   />
 
