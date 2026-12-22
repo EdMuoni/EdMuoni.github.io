@@ -82,7 +82,7 @@ export const projects: Project[] = [
     ],
     summary:
       'A web shop for electrical parts, with a calculator that turns a building’s details into a priced parts list.',
-    context: 'My diploma thesis, grown into a product · since 2026 · solo developer',
+    context: 'My diploma thesis, grown into a product · not online yet · solo developer',
     problemMark: 'works it out for you',
     problem:
       'An electrician can’t quote a job until someone works out the breakers, how much cable, the ' +
@@ -150,8 +150,8 @@ export const projects: Project[] = [
       'Grades each AI model on test bills',
     ],
     summary:
-      'A service that reads household and small-business bills and will warn you when they change.',
-    context: 'My next product · in development · solo developer',
+      'A service I’m building that reads household and small-business bills and will warn you when they change.',
+    context: 'My next product · no customer screens yet · solo developer',
     problemMark: 'easy to miss',
     problem: 'Bills change quietly. A new fee or a higher price is easy to miss when nobody reads the small print.',
     built: [

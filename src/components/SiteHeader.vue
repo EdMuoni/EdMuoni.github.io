@@ -19,7 +19,7 @@ const pages = [
     <p class="container info">
       <span><span class="dot" aria-hidden="true"></span>Open to a developer job</span>
       <span>{{ profile.location }}</span>
-      <span>EU or remote</span>
+      <span>Anywhere or remote</span>
       <a :href="`mailto:${profile.email}`" class="info-mail">{{ profile.email }}</a>
     </p>
   </div>
