@@ -14,9 +14,10 @@
   scroll-behavior: auto !important;
 }
 
-/* Buttons that only work with JavaScript (theme, motion) are hidden without it. */
+/* Buttons that only work with JavaScript (theme, motion) are hidden without it. They keep their space,
+   so the header doesn't jump when the app starts later than the 4 seconds in index.html. */
 :root:not(.js) .needs-js {
-  display: none !important;
+  visibility: hidden !important;
 }
 
 /* Changing pages: the old page fades out quickly, the new one fades and rises in (App.vue). */
