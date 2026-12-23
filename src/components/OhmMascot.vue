@@ -28,6 +28,7 @@ const moves: AnimationItem[] = []
 function stop() {
   playing.value = false
   moves.splice(0).forEach((move) => move.destroy())
+  stage.value?.replaceChildren()
 }
 
 function next() {
@@ -39,13 +40,16 @@ async function play() {
   const { default: lottie } = await import('lottie-web/build/player/lottie_light')
   // He may have gone on, or off screen, while the player was loading.
   if (!stage.value || !active.value || index.value !== turn) return
-  const move = lottie.loadAnimation({ container: stage.value, path: `/img/ohm/${script[turn]!.move}.json` })
+  // A box of its own: the player empties the whole box when a move is destroyed.
+  const box = document.createElement('div')
+  const move = lottie.loadAnimation({ container: box, path: `/img/ohm/${script[turn]!.move}.json` })
   moves.push(move)
   let start = 0
   // The move before this one, or the still picture, stays until this one is ready to draw.
   move.addEventListener('DOMLoaded', () => {
     start = performance.now()
     moves.splice(0, moves.indexOf(move)).forEach((old) => old.destroy())
+    stage.value?.replaceChildren(...box.childNodes)
     playing.value = true
   })
   move.addEventListener('loopComplete', () => {
@@ -199,7 +203,6 @@ onBeforeUnmount(() => {
 
 /* The still picture and the moves share one square, so nothing shifts. */
 .ohm {
-  position: relative;
   display: grid;
   width: 120px;
   aspect-ratio: 1;
@@ -214,11 +217,6 @@ onBeforeUnmount(() => {
 .ohm img {
   width: 100%;
   height: 100%;
-}
-
-.ohm :deep(svg) {
-  position: absolute;
-  inset: 0;
 }
 
 .playing img {
