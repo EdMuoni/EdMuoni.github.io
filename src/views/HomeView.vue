@@ -8,7 +8,6 @@ import TerminalWindow from '@/components/TerminalWindow.vue'
 import WaveEdge from '@/components/WaveEdge.vue'
 import WorkCollage from '@/components/WorkCollage.vue'
 import HeaderBackdrop from '@/components/HeaderBackdrop.vue'
-import { helloLines } from '@/data/mascot'
 import { headerPhotos } from '@/data/photos'
 import { contactLinks, profile } from '@/data/profile'
 
@@ -58,7 +57,7 @@ const pitch =
           </p>
         </div>
       </div>
-      <OhmMascot :lines="helloLines" />
+      <OhmMascot />
     </div>
     <WaveEdge />
   </section>

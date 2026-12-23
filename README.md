@@ -46,8 +46,8 @@ during the build there is no browser. Put that kind of code in `onMounted`.
 
 ## Animations
 
-Text types itself, circuit lines draw themselves and cards slide in when you scroll. Ohm the puppy
-waves, dances and does a new trick each time you click him. If someone has reduced motion turned on
+Circuit lines draw themselves and cards slide in when you scroll. Ohm, the dog on the home page, sits
+still until you click him, then does a new trick each time. If someone has reduced motion turned on
 in their system, or presses the motion button in the header, everything is shown right away without
 movement. With JavaScript off the full text is still there.
 
@@ -55,3 +55,6 @@ movement. With JavaScript off the full text is still there.
 
 The header photos are from Unsplash. Each one is credited under the photo, on the page that shows
 it.
+
+Ohm is made from animations by Margarita Ivanchikova, WestActon.2D and Jodie Wu on LottieFiles. Links
+and licence are in `public/img/ohm/LICENSE.txt`.
