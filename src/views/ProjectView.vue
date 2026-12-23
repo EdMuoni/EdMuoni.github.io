@@ -13,9 +13,6 @@ const route = useRoute()
 const project = computed(() => findProject(String(route.params.slug))!)
 const overview = computed(() => groups[project.value.group])
 const around = computed(() => neighbours(project.value))
-const kicker = computed(() =>
-  project.value.course ? `${overview.value.label} · ${project.value.course}` : overview.value.label,
-)
 
 // The problem in three parts: before, the marked words, after. Null when nothing is marked.
 const problemParts = computed(() => {
@@ -29,7 +26,7 @@ const problemParts = computed(() => {
 <template>
   <!-- With a problem band below, the header's wave is drawn in deep green so it flows into the band. -->
   <PageIntro
-    :kicker="kicker"
+    :kicker="project.course"
     :title="project.title"
     :lead="project.summary"
     :back="{ to: overview.to, label: overview.label }"

@@ -5,10 +5,10 @@ import CircuitBackground from './CircuitBackground.vue'
 import HeaderBackdrop from './HeaderBackdrop.vue'
 import WaveEdge from './WaveEdge.vue'
 
-// Top of every page: label, heading and lead.
-// Optional: a back link and a header photo.
+// Top of every page: heading and lead.
+// Optional: a small label (a school project's course), a back link and a header photo.
 defineProps<{
-  kicker: string
+  kicker?: string
   title: string
   lead?: string
   back?: { to: string; label: string }
@@ -27,7 +27,7 @@ defineProps<{
         <RouterLink v-if="back" :to="back.to" class="back">
           <span aria-hidden="true">←</span> {{ back.label }}
         </RouterLink>
-        <span class="kicker">{{ kicker }}</span>
+        <span v-if="kicker" class="kicker">{{ kicker }}</span>
         <h1>{{ title }}</h1>
         <p v-if="lead" class="lead">{{ lead }}</p>
         <slot />

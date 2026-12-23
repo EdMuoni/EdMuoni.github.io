@@ -2,9 +2,8 @@
 import { RouterLink } from 'vue-router'
 import ContactCta from '@/components/ContactCta.vue'
 import PageIntro from '@/components/PageIntro.vue'
-import SectionHeading from '@/components/SectionHeading.vue'
 import TimelineList from '@/components/TimelineList.vue'
-import { education, experience, languages, outcomes, skillGroups, strengths } from '@/data/career'
+import { education, experience, languages, skillGroups, strengths } from '@/data/career'
 import { headerPhotos, sidePhoto, withReferral } from '@/data/photos'
 
 // Three steps from electrician to developer, each a badge with its own icon and colour.
@@ -44,27 +43,13 @@ const hobbies = [
 
 <template>
   <PageIntro
-    kicker="What I bring"
-    title="What your team gets"
-    lead="What I can do for your team, where I learned it and the tools I have used."
+    title="What I bring"
     :photo="headerPhotos.whatIBring"
   />
 
   <section class="section">
     <div class="container">
-      <h2 class="sr-only">In short</h2>
-      <ul class="outcomes">
-        <li v-for="(item, i) in outcomes" :key="item.title" v-reveal="i" :class="i % 2 ? 'hue-gold' : 'hue-green'">
-          <h3 class="outcome-title">{{ item.title }}</h3>
-          <p class="outcome-text">{{ item.text }}</p>
-        </li>
-      </ul>
-    </div>
-  </section>
-
-  <section class="section path-band">
-    <div class="container">
-      <SectionHeading kicker="My path" title="From electrician to developer" />
+      <h2>From electrician to developer</h2>
       <ol class="path">
         <li v-for="(step, i) in path" :key="step.period" v-reveal="i" :class="`hue-${step.hue}`">
           <svg class="badge" viewBox="0 0 48 48" aria-hidden="true">
@@ -88,7 +73,7 @@ const hobbies = [
 
   <section class="section">
     <div class="container">
-      <SectionHeading kicker="Strengths" title="What I am good at" />
+      <h2>Strengths</h2>
       <div class="strengths-wrap">
         <ol class="strengths">
           <li v-for="(item, i) in strengths" :key="item.title" v-reveal>
@@ -124,7 +109,7 @@ const hobbies = [
 
   <section class="section">
     <div class="container">
-      <SectionHeading kicker="Skills" title="What I have used in real projects" />
+      <h2>Skills</h2>
       <p class="muted intro">
         You can find all of these in my projects under
         <RouterLink to="/now-building">Now building</RouterLink> and
@@ -146,11 +131,11 @@ const hobbies = [
   <section class="section">
     <div class="container columns">
       <div>
-        <SectionHeading kicker="Experience" title="Where I have worked" />
+        <h2>Work history</h2>
         <TimelineList :entries="experience" />
       </div>
       <div>
-        <SectionHeading kicker="Education" title="What I have learned" />
+        <h2>Education</h2>
         <TimelineList :entries="education" />
         <p><strong>Languages:</strong> {{ languages }}</p>
       </div>
@@ -159,7 +144,7 @@ const hobbies = [
 
   <section class="section">
     <div class="container outside">
-      <SectionHeading kicker="Outside work" title="Off the keyboard" />
+      <h2>Outside work</h2>
       <p v-reveal>I volunteer with older people through Seltsilised.</p>
       <ul class="hobbies" aria-label="Hobbies">
         <li v-for="(hobby, i) in hobbies" :key="hobby.label" v-reveal="i" :class="i % 2 ? 'hue-gold' : 'hue-green'">
@@ -195,39 +180,6 @@ const hobbies = [
 </template>
 
 <style scoped>
-/* One column on phones, three in a row on wider screens. */
-.outcomes {
-  list-style: none;
-  padding: 0;
-  margin: 0;
-  display: grid;
-  gap: 12px;
-}
-
-.outcomes li {
-  padding: 20px;
-  border-radius: var(--radius);
-  border-top: 4px solid var(--hue);
-  background: var(--hue-tint);
-}
-
-.outcome-title {
-  font-size: 1.2rem;
-  margin: 0 0 8px;
-}
-
-.outcome-text {
-  margin: 0;
-  font-size: 0.97rem;
-  color: var(--muted);
-}
-
-@media (min-width: 800px) {
-  .outcomes {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-}
-
 .strengths {
   list-style: none;
   padding: 0;
@@ -359,11 +311,7 @@ const hobbies = [
   }
 }
 
-/* My path: a band of three round badges joined by a line. */
-.path-band {
-  background: var(--surface);
-}
-
+/* From electrician to developer: three round badges joined by a line. */
 .path {
   position: relative;
   list-style: none;

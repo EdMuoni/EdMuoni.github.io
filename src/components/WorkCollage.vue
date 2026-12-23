@@ -1,7 +1,6 @@
 <script setup lang="ts">
 import { RouterLink } from 'vue-router'
 import { findProject, hueOf, projectPath } from '@/data/projects'
-import SectionHeading from './SectionHeading.vue'
 import ThemedImage from './ThemedImage.vue'
 
 // Four screenshots of my own work on a deep green panel. Each opens its project.
@@ -27,8 +26,7 @@ const picks = [
     <div class="container">
       <div class="panel">
         <div class="intro">
-          <SectionHeading kicker="My work" title="Things I have built" />
-          <p>From a web shop for electrical parts to games you can play in the browser.</p>
+          <h2>My work</h2>
           <RouterLink to="/work" class="btn">See finished work <span aria-hidden="true">→</span></RouterLink>
         </div>
         <ul class="collage">
@@ -58,13 +56,7 @@ const picks = [
 }
 
 .intro {
-  --hue-text: var(--gold-bright);
   align-self: center;
-}
-
-.intro p {
-  margin: 0 0 20px;
-  max-width: 34ch;
 }
 
 .collage {

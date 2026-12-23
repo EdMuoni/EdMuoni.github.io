@@ -7,11 +7,6 @@ export interface Strength {
   evidence: string
 }
 
-export interface Outcome {
-  title: string
-  text: string
-}
-
 export interface SkillGroup {
   name: string
   skills: string[]
@@ -46,21 +41,6 @@ export const strengths: Strength[] = [
     text: 'When a file gets messy, I split it into parts that make sense and write down how they fit.',
     evidence:
       'aChiral Nurse Assistant: one big file became modules, with a workflow diagram and an access matrix for the next developer.',
-  },
-]
-
-export const outcomes: Outcome[] = [
-  {
-    title: 'Tests with every fix',
-    text: 'Every fix comes with a test that runs on every change.',
-  },
-  {
-    title: 'Unclear tasks are fine',
-    text: 'I split the problem, pick an approach and show something running early.',
-  },
-  {
-    title: 'Fewer surprises',
-    text: 'Small reviewed changes, input checks and short docs.',
   },
 ]
 

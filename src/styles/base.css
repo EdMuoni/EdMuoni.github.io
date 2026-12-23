@@ -91,7 +91,6 @@ img {
   border-top: 1px solid var(--border);
 }
 
-/* Small upper-case label above headings, set in the monospace font. */
 /* A centred deep green band with one phrase marked: How I work on Home, The problem on project pages.
    Inside a .hue-* block the kicker and the mark take that colour, otherwise gold. */
 .section.statement {
@@ -165,13 +164,12 @@ a.offset-pic:hover::before {
   transform: translate(6px, 6px);
 }
 
+/* Small label: a school project's course, and the heading of the deep green bands. */
 .kicker {
   display: inline-block;
-  font-family: var(--font-mono);
-  font-size: 0.78rem;
-  font-weight: 500;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
+  font-family: var(--font-sans);
+  font-size: 0.95rem;
+  font-weight: 600;
   color: var(--hue-text, var(--accent-text));
   margin-bottom: 10px;
 }

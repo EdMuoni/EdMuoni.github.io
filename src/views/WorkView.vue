@@ -3,7 +3,6 @@ import { RouterLink } from 'vue-router'
 import ContactCta from '@/components/ContactCta.vue'
 import PageIntro from '@/components/PageIntro.vue'
 import ProjectCard from '@/components/ProjectCard.vue'
-import SectionHeading from '@/components/SectionHeading.vue'
 import ProjectRow from '@/components/ProjectRow.vue'
 import { headerPhotos } from '@/data/photos'
 import { findProject, isCaseStudy, projectsIn } from '@/data/projects'
@@ -16,15 +15,14 @@ const playable = ['space-invaders', 'candy-crush', 'bicycle-website'].map((slug)
 
 <template>
   <PageIntro
-    kicker="Finished work"
-    title="Work I have finished"
+    title="Finished work"
     lead="My thesis, an AI assistant for nurses and my Defence Forces internship."
     :photo="headerPhotos.work"
   />
 
   <section class="section">
     <div class="container">
-      <SectionHeading kicker="Case studies" title="The big ones" />
+      <h2>Case studies</h2>
       <ProjectRow
         v-for="(project, i) in caseStudies"
         :key="project.slug"
@@ -38,7 +36,7 @@ const playable = ['space-invaders', 'candy-crush', 'bicycle-website'].map((slug)
   <section class="section more">
     <div class="container">
       <div class="more-head">
-        <div><SectionHeading kicker="From my studies" title="School projects" /></div>
+        <h2>School projects</h2>
         <RouterLink to="/school" class="view-all">
           View all<span class="sr-only"> school projects</span> <span aria-hidden="true">→</span>
         </RouterLink>
