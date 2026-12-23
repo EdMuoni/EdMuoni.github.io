@@ -73,7 +73,6 @@ defineProps<{ project: Project; large?: boolean }>()
 
 .card-link {
   color: var(--ink);
-  text-decoration: none;
 }
 
 .card-link::after {

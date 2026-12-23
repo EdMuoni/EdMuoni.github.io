@@ -28,8 +28,8 @@ export type ProjectGroup = 'now' | 'finished' | 'school'
 export type Hue = 'gold' | 'green'
 
 /**
- * One project. Only `slug`, `title`, `group`, `summary` and `stack` are required; a small project
- * leaves the case-study parts out and its page simply shows less.
+ * One project. Only `slug`, `title`, `group`, `summary`, `stack` and a picture (a screenshot or a
+ * `photo`) are required; a small project leaves the case-study parts out and its page simply shows less.
  */
 export interface Project {
   /** The project's address: /projects/<slug>. Lower case and hyphens; changing it breaks old links. */
@@ -624,7 +624,8 @@ export const projects: Project[] = [
   },
 ]
 
-// A typo in a highlight would silently drop it, so stop the build instead.
+// A typo in a highlight would silently drop it and a missing picture would leave a hole in the card,
+// so stop the build instead.
 for (const p of projects) {
   if (p.problemMark && !p.problem?.includes(p.problemMark)) throw new Error(`problemMark not in problem: ${p.slug}`)
   if (!p.screenshots[0] && !p.photo) throw new Error(`no screenshot or photo: ${p.slug}`)
