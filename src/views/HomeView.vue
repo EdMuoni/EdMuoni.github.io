@@ -4,7 +4,6 @@ import CircuitBackground from '@/components/CircuitBackground.vue'
 import ContactCta from '@/components/ContactCta.vue'
 import OhmMascot from '@/components/OhmMascot.vue'
 import RoleCards from '@/components/RoleCards.vue'
-import TerminalWindow from '@/components/TerminalWindow.vue'
 import WaveEdge from '@/components/WaveEdge.vue'
 import WorkCollage from '@/components/WorkCollage.vue'
 import HeaderBackdrop from '@/components/HeaderBackdrop.vue'
@@ -12,8 +11,8 @@ import { headerPhotos } from '@/data/photos'
 import { contactLinks, profile } from '@/data/profile'
 
 const pitch =
-  'I used to wire ships and buildings. That taught me to find the fault before I swap any parts. ' +
-  'Now the parts are code.'
+  'I’m a developer and a qualified electrician. I’m building VoltVibe, a web shop that turns a ' +
+  'building’s details into a priced list of breakers and cable.'
 </script>
 
 <template>
@@ -33,8 +32,8 @@ const pitch =
         <h1>{{ profile.name }}</h1>
         <p class="pitch">{{ pitch }}</p>
         <p class="hero-lines">
-          I build web apps from the database up to the buttons. I work in Estonian, English or Russian, your
-          pick.
+          It grew out of my diploma thesis. I work on the whole app, from the database to the buttons. I
+          speak Estonian, English and Russian.
         </p>
         <p class="latest">
           <RouterLink to="/projects/defence-forces-internship">
@@ -76,14 +75,13 @@ const pitch =
     <div class="container">
       <h2 class="kicker">How I work</h2>
       <p v-reveal class="statement-text">
-        Reset a tripping breaker without finding out why, and you’ll be back tomorrow. I’d rather
-        <mark>fix it once</mark>. Then a test keeps it fixed.
+        At the Defence Forces I found a bug: the same action could run twice at the same time. I put in
+        a guard that stops the second run, then wrote a Playwright test that checks it.
       </p>
       <p v-reveal class="statement-sub">
         Small changes, each one reviewed. I call it done when it runs in the real app and the tests
         are green.
       </p>
-      <TerminalWindow v-reveal="1" class="statement-term" />
     </div>
   </section>
 
@@ -168,17 +166,6 @@ const pitch =
 
 .hero-actions {
   margin-top: 28px;
-}
-
-/* How I work: the band itself is in base.css. The short marked phrase stays on one line here. */
-.statement mark {
-  white-space: nowrap;
-}
-
-.statement-term {
-  max-width: 620px;
-  margin: 0 auto;
-  text-align: left;
 }
 
 /* One big button for the main next step, the contact links as plain links under it. */
