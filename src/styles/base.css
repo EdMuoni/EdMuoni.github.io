@@ -234,8 +234,7 @@ a.offset-pic:hover::before {
 }
 
 .chips li {
-  font-family: var(--font-mono);
-  font-size: 0.78rem;
+  font-size: 0.82rem;
   padding: 3px 9px;
   border-radius: 999px;
   background: var(--hue-tint, var(--tint));

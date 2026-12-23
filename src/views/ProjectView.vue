@@ -84,8 +84,7 @@ const problemParts = computed(() => {
 }
 
 .context {
-  font-family: var(--font-mono);
-  font-size: 0.82rem;
+  font-size: 0.92rem;
   color: var(--muted);
   max-width: var(--reading);
 }
@@ -113,10 +112,7 @@ const problemParts = computed(() => {
 }
 
 .step-label {
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
+  font-size: 0.88rem;
   color: var(--muted);
 }
 

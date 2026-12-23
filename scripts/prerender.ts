@@ -28,7 +28,6 @@ const preloadFonts = [
   'inter-latin-400-normal',
   'inter-latin-500-normal',
   'source-serif-4-latin-700-normal',
-  'jetbrains-mono-latin-500-normal',
 ]
 const assets = readdirSync(join(dist, 'assets'))
 const fontLinks = preloadFonts.map((name) => {

@@ -32,7 +32,6 @@ withDefaults(defineProps<{ heading?: string }>(), {
   position: relative;
   overflow: hidden;
   border-top: 0;
-  background: radial-gradient(circle at 80% 30%, rgb(212 175 95 / 0.16), transparent 55%), var(--forest-900);
 }
 
 .ohm {
@@ -66,10 +65,7 @@ withDefaults(defineProps<{ heading?: string }>(), {
 }
 
 .label {
-  font-family: var(--font-mono);
-  font-size: 0.78rem;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
+  font-size: 0.95rem;
   color: var(--muted);
 }
 

@@ -51,7 +51,7 @@ const roles = [
       </svg>
       <h3>{{ role.title }}</h3>
       <p>{{ role.text }}</p>
-      <RouterLink :to="role.to" class="role-link">{{ role.link }} <span aria-hidden="true">→</span></RouterLink>
+      <RouterLink :to="role.to" class="role-link">{{ role.link }}</RouterLink>
     </li>
   </ul>
 </template>
@@ -71,7 +71,7 @@ const roles = [
   border: 1px solid var(--border);
   border-top: 4px solid var(--hue);
   border-radius: var(--radius);
-  background: linear-gradient(to bottom, var(--hue-tint), var(--surface-raised) 60%);
+  background: var(--surface-raised);
   box-shadow: var(--shadow);
 }
 
@@ -86,7 +86,6 @@ const roles = [
 
 .role-link {
   font-weight: 600;
-  text-decoration: none;
   color: var(--hue-text);
 }
 

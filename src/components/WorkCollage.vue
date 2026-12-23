@@ -27,7 +27,7 @@ const picks = [
       <div class="panel">
         <div class="intro">
           <h2>My work</h2>
-          <RouterLink to="/work" class="btn">See finished work <span aria-hidden="true">→</span></RouterLink>
+          <RouterLink to="/work" class="btn">See finished work</RouterLink>
         </div>
         <ul class="collage">
           <li v-for="({ project, shot, label }, i) in picks" :key="project.slug" v-reveal="i" :class="`hue-${hueOf(project)}`">
@@ -51,7 +51,7 @@ const picks = [
   gap: 28px;
   padding: 28px 20px 32px;
   border-radius: 18px;
-  background: linear-gradient(135deg, var(--deep), var(--forest-950));
+  background: var(--deep);
   color: #fff;
 }
 

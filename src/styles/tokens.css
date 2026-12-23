@@ -22,9 +22,8 @@
 
   --font-serif: 'Source Serif 4', Georgia, serif;
   --font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --font-mono: 'JetBrains Mono', ui-monospace, Consolas, monospace;
 
-  /* Dark green instead of black: the dark theme, photo headers, code windows and the closing band. */
+  /* Dark green instead of black: the dark theme, photo headers and the closing band. */
   --forest-950: #04140f;
   --forest-900: #0a1f18;
   --forest-850: #0f2820;

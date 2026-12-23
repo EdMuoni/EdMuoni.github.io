@@ -91,16 +91,11 @@ body::before {
 .btn {
   transition:
     transform 0.15s ease-out,
-    border-color 0.15s ease-out,
-    box-shadow 0.15s ease-out;
+    border-color 0.15s ease-out;
 }
 
 .btn:hover {
   transform: translateY(-2px);
-}
-
-.btn-primary:hover {
-  box-shadow: 0 6px 18px -6px var(--accent);
 }
 
 /* Cards lift on hover and focus. The spark on the border is a rotating gradient with a mask. */

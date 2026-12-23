@@ -136,8 +136,8 @@ usePauseOffscreen(svg)
 }
 
 .pad {
-  /* The page colour, so a pad looks like a hole in the board; a dark cover sets its own. */
-  fill: var(--circuit-pad, var(--bg));
+  /* The background colour, so a pad looks like a hole in the board. */
+  fill: var(--bg);
   stroke: var(--circuit);
   stroke-width: 2;
   animation: pad-in 0.4s ease-out both;

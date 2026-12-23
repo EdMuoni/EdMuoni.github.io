@@ -251,8 +251,8 @@ const hobbies = [
 }
 
 .num {
-  font-family: var(--font-mono);
   font-weight: 500;
+  font-variant-numeric: tabular-nums;
   color: var(--accent-text);
   padding-top: 4px;
 }
@@ -359,8 +359,7 @@ const hobbies = [
 }
 
 .period {
-  font-family: var(--font-mono);
-  font-size: 0.8rem;
+  font-size: 0.88rem;
   color: var(--hue-text);
 }
 
