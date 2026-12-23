@@ -42,7 +42,7 @@ defineProps<{
   position: relative;
   overflow: hidden;
   padding: 48px 0 40px;
-  background: linear-gradient(to bottom, var(--tint), var(--bg));
+  background: var(--surface);
 }
 
 .page-intro h1 {

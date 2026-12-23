@@ -138,7 +138,7 @@ const iconFor = (item: string) => icons.find(([match]) => match.test(item))?.[1]
   font-size: 1.35rem;
 }
 
-.built-text li + li,
+.built-text .ticks li + li,
 .cs-next li + li {
   margin-top: 6px;
 }
@@ -148,11 +148,9 @@ const iconFor = (item: string) => icons.find(([match]) => match.test(item))?.[1]
 }
 
 .side-title {
-  font-family: var(--font-mono);
-  font-size: 0.78rem;
-  font-weight: 500;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
+  font-family: var(--font-sans);
+  font-size: 0.95rem;
+  font-weight: 600;
   color: var(--hue-text, var(--accent-text));
   margin: 0 0 10px;
 }
@@ -192,7 +190,7 @@ const iconFor = (item: string) => icons.find(([match]) => match.test(item))?.[1]
   border: 1px solid var(--border);
   border-top: 4px solid var(--hue);
   border-radius: var(--radius);
-  background: linear-gradient(to bottom, var(--hue-tint), var(--surface-raised) 60%);
+  background: var(--surface-raised);
 }
 
 .tile p {

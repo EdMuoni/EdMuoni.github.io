@@ -22,7 +22,7 @@ defineProps<{ project: Project; flip?: boolean }>()
         <li v-for="item in project.highlights" :key="item">{{ item }}</li>
       </ul>
       <RouterLink :to="projectPath(project)" class="btn btn-primary">
-        See the project<span class="sr-only">: {{ project.title }}</span> <span aria-hidden="true">→</span>
+        See the project<span class="sr-only">: {{ project.title }}</span>
       </RouterLink>
     </div>
   </article>
@@ -42,8 +42,7 @@ defineProps<{ project: Project; flip?: boolean }>()
 }
 
 .context {
-  font-family: var(--font-mono);
-  font-size: 0.78rem;
+  font-size: 0.88rem;
   color: var(--muted);
   margin: 0 0 8px;
 }

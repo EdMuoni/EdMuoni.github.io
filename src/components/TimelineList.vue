@@ -50,8 +50,7 @@ defineProps<{ entries: TimelineEntry[] }>()
 }
 
 .period {
-  font-family: var(--font-mono);
-  font-size: 0.8rem;
+  font-size: 0.88rem;
   color: var(--accent-text);
 }
 

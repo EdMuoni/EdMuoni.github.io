@@ -627,6 +627,7 @@ export const projects: Project[] = [
 // A typo in a highlight would silently drop it, so stop the build instead.
 for (const p of projects) {
   if (p.problemMark && !p.problem?.includes(p.problemMark)) throw new Error(`problemMark not in problem: ${p.slug}`)
+  if (!p.screenshots[0] && !p.photo) throw new Error(`no screenshot or photo: ${p.slug}`)
 }
 
 /** The School projects page lists its projects under these headings, in this order. */

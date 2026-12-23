@@ -15,7 +15,7 @@ defineProps<{ project: Project; large?: boolean }>()
     <h3 class="card-title">
       <!-- Its ::after covers the whole card, so a click anywhere on the card follows this link. -->
       <RouterLink :to="projectPath(project)" class="card-link">
-        {{ project.title }}<span class="arrow" aria-hidden="true"> →</span>
+        {{ project.title }}
       </RouterLink>
     </h3>
     <!-- Small cards are picture-first: the details are on the project's own page. -->
@@ -59,8 +59,7 @@ defineProps<{ project: Project; large?: boolean }>()
 }
 
 .card-context {
-  font-family: var(--font-mono);
-  font-size: 0.78rem;
+  font-size: 0.88rem;
   color: var(--muted);
 }
 
@@ -92,10 +91,6 @@ defineProps<{ project: Project; large?: boolean }>()
 .card:has(.card-link:focus-visible) {
   outline: 3px solid var(--accent);
   outline-offset: 3px;
-}
-
-.arrow {
-  color: var(--hue-text);
 }
 
 .large .summary {

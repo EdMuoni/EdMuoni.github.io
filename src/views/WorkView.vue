@@ -38,7 +38,7 @@ const playable = ['space-invaders', 'candy-crush', 'bicycle-website'].map((slug)
       <div class="more-head">
         <h2>School projects</h2>
         <RouterLink to="/school" class="view-all">
-          View all<span class="sr-only"> school projects</span> <span aria-hidden="true">→</span>
+          View all<span class="sr-only"> school projects</span>
         </RouterLink>
       </div>
       <div class="grid">
@@ -67,7 +67,6 @@ const playable = ['space-invaders', 'candy-crush', 'bicycle-website'].map((slug)
 .view-all {
   margin-bottom: 0.6em;
   font-weight: 600;
-  text-decoration: none;
   color: var(--accent-text);
 }
 

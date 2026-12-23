@@ -38,13 +38,13 @@ const pitch =
         <p class="latest">
           <RouterLink to="/projects/defence-forces-internship">
             Latest job: full-stack intern at the Estonian Defence Forces,
-            <span class="nowrap">June–September 2026 <span aria-hidden="true">→</span></span>
+            <span class="nowrap">June–September 2026</span>
           </RouterLink>
         </p>
         <div class="hero-actions">
           <div class="hero-buttons">
             <RouterLink to="/work" class="btn btn-primary btn-big">
-              See my work <span aria-hidden="true">→</span>
+              See my work
             </RouterLink>
             <RouterLink to="/what-i-bring" class="hero-more">What I bring</RouterLink>
           </div>
@@ -93,7 +93,6 @@ const pitch =
   position: relative;
   overflow: hidden;
   padding: 56px 0 48px;
-  background: linear-gradient(to bottom, var(--tint), var(--bg));
 }
 
 /* Above the moving background. */
@@ -173,7 +172,6 @@ const pitch =
   min-height: 52px;
   padding: 14px 30px;
   font-size: 1.1rem;
-  box-shadow: 0 10px 28px -12px var(--accent);
 }
 
 .hero-links {
