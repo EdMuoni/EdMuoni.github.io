@@ -36,8 +36,8 @@ withDefaults(defineProps<{ heading?: string }>(), {
 
 .ohm {
   position: absolute;
-  right: -0.06em;
-  bottom: -0.32em;
+  right: 0.04em;
+  bottom: -0.16em;
   font-family: var(--font-serif);
   font-size: clamp(14rem, 42vw, 28rem);
   line-height: 1;

@@ -61,7 +61,7 @@ const iconFor = (item: string) => icons.find(([match]) => match.test(item))?.[1]
 
     <div v-if="project.next?.length" v-reveal class="cs-next">
       <h2>What I’d do next</h2>
-      <ul class="ticks">
+      <ul>
         <li v-for="item in project.next" :key="item">{{ item }}</li>
       </ul>
     </div>

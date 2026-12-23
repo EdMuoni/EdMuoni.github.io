@@ -9,7 +9,7 @@ export interface ContactLink {
   detail: string
 }
 
-/** The three roles of the title. The header and the home page show each one in its own colour. */
+/** The three roles of the title. The home page shows each one in its own colour. */
 const roles: { name: string; hue: Hue }[] = [
   { name: 'Full-Stack Developer', hue: 'gold' },
   { name: 'AI Integrator', hue: 'green' },
