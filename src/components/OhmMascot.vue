@@ -24,6 +24,7 @@ const active = computed(() => onScreen.value && motionOn.value)
 
 // The move on show, and after it any that are still loading.
 const moves: AnimationItem[] = []
+let latest = 0 // number of the newest play()
 let fallback: ReturnType<typeof setTimeout> | undefined
 
 function destroyMoves() {
@@ -41,23 +42,24 @@ function next() {
   index.value = (index.value + 1) % script.length
 }
 
-// Goes on even if the player or a move never loads. Longer than any move that did load needs.
+// Goes on even if the player or a move never loads, but waits while the tab is hidden. Longer than any
+// move that did load needs.
 function setFallback() {
   clearTimeout(fallback)
-  fallback = setTimeout(next, 2 * TURN)
+  fallback = setTimeout(() => (document.hidden ? setFallback() : next()), 2 * TURN)
 }
 
 async function play() {
-  const turn = index.value
+  const id = ++latest
   setFallback()
   const { default: lottie } = await import('lottie-web/build/player/lottie_light')
   // He may have gone on, or off screen, while the player was loading.
-  if (!stage.value || !active.value || index.value !== turn) return
+  if (!stage.value || !active.value || id !== latest) return
   // A box of its own: the player empties the whole box when a move is destroyed.
   const box = document.createElement('div')
-  const move = lottie.loadAnimation({ container: box, path: `/img/ohm/${script[turn]!.move}.json` })
+  const move = lottie.loadAnimation({ container: box, path: `/img/ohm/${script[index.value]!.move}.json` })
   moves.push(move)
-  let start = 0
+  let start = Infinity
   // The move before this one, or the still picture, stays until this one is ready to draw.
   move.addEventListener('DOMLoaded', () => {
     start = performance.now()
@@ -67,7 +69,7 @@ async function play() {
     playing.value = true
   })
   move.addEventListener('loopComplete', () => {
-    if (move === moves[moves.length - 1] && performance.now() - start >= TURN) next()
+    if (id === latest && performance.now() - start >= TURN) next()
   })
 }
 
