@@ -46,9 +46,9 @@ during the build there is no browser. Put that kind of code in `onMounted`.
 
 ## Animations
 
-Circuit lines draw themselves and cards slide in when you scroll. Ohm, the dog on the home page, sits
-still until you click him, then does a new trick each time. If someone has reduced motion turned on
-in their system, or presses the motion button in the header, everything is shown right away without
+Circuit lines draw themselves and cards slide in when you scroll. Ohm, the dog on the home page, does
+a new trick every few seconds, or sooner if you click him. If someone has reduced motion turned on in
+their system, or presses the motion button in the header, everything is shown right away without
 movement. With JavaScript off the full text is still there.
 
 ## Credits
