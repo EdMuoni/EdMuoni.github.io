@@ -28,8 +28,9 @@ export type ProjectGroup = 'now' | 'finished' | 'school'
 export type Hue = 'gold' | 'green'
 
 /**
- * One project. Only `slug`, `title`, `group`, `summary`, `stack` and a picture (a screenshot or a
- * `photo`) are required; a small project leaves the case-study parts out and its page simply shows less.
+ * One project. Every project needs a `slug`, `title`, `group`, `summary`, `stack` and a picture (a
+ * screenshot or a `photo`); a school project also needs its `course`. A small project leaves the
+ * case-study parts out and its page simply shows less.
  */
 export interface Project {
   /** The project's address: /projects/<slug>. Lower case and hyphens; changing it breaks old links. */

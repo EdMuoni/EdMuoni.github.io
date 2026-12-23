@@ -136,7 +136,7 @@ usePauseOffscreen(svg)
 }
 
 .pad {
-  /* The page colour, so a pad looks like a hole in the board. */
+  /* The background colour, so a pad looks like a hole in the board. */
   fill: var(--bg);
   stroke: var(--circuit);
   stroke-width: 2;
