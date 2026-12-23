@@ -14,11 +14,6 @@
   scroll-behavior: auto !important;
 }
 
-/* Typed text stays hidden until the app starts, so it doesn't flash before typing. */
-:root.js[data-motion='on']:not(.app-ready) .tw {
-  color: transparent;
-}
-
 /* Buttons that only work with JavaScript (theme, motion) are hidden without it. */
 :root:not(.js) .needs-js {
   display: none !important;
@@ -185,16 +180,11 @@ body::before {
 }
 
 /* ---------------------------------------------------------------- Printing
-   A printed page shows everything, whatever was still waiting to type or slide in. */
+   A printed page shows everything, whatever was still waiting to slide in. */
 @media print {
   .reveal-hidden {
     opacity: 1 !important;
     transform: none !important;
-  }
-
-  .tw,
-  .tw-rest {
-    color: inherit !important;
   }
 
   body::before,
