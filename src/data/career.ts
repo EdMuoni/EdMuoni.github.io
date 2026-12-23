@@ -33,7 +33,7 @@ export const strengths: Strength[] = [
   },
   {
     title: 'I know the electrical side',
-    text: 'I am a qualified electrician (level 4), so I can check an app against the electrical rules myself.',
+    text: 'I am a qualified electrician (level 4), so I know the parts VoltVibe puts on its list.',
     evidence: 'My diploma thesis and VoltVibe.',
   },
   {

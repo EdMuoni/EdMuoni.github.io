@@ -112,8 +112,9 @@ const hobbies = [
       <h2>Skills</h2>
       <p class="muted intro">
         You can find all of these in my projects under
-        <RouterLink to="/now-building">Now building</RouterLink> and
-        <RouterLink to="/work">Finished work</RouterLink>.
+        <RouterLink to="/now-building">Now building</RouterLink>,
+        <RouterLink to="/work">Finished work</RouterLink> and
+        <RouterLink to="/school">School projects</RouterLink>.
       </p>
       <dl class="skills">
         <div v-for="group in skillGroups" :key="group.name" v-reveal class="skill-group">

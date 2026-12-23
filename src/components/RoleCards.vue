@@ -5,7 +5,7 @@ import { RouterLink } from 'vue-router'
 const roles = [
   {
     title: 'Full-Stack Developer',
-    text: 'Vue 3 and TypeScript in the browser, C# / .NET and Rust on the server.',
+    text: 'C# / .NET and TypeScript in VoltVibe, Vue 3 and Rust at the Defence Forces.',
     to: '/projects/voltvibe',
     link: 'See VoltVibe',
     icon: 'stack',

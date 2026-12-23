@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import { RouterLink } from 'vue-router'
+import { ref, watch } from 'vue'
+import { RouterLink, useRoute } from 'vue-router'
 import MotionToggle from './MotionToggle.vue'
 import ThemeToggle from './ThemeToggle.vue'
 import { profile } from '@/data/profile'
@@ -12,33 +13,45 @@ const pages = [
   { to: '/work', label: 'Finished work' },
   { to: '/school', label: 'School projects' },
 ]
+
+// The phone menu closes when the page changes.
+const menu = ref<HTMLDetailsElement>()
+const route = useRoute()
+const closeMenu = () => {
+  if (menu.value) menu.value.open = false
+}
+watch(() => route.path, closeMenu)
+
+// Closing hides the link that was used, so the focus goes on to the page instead of getting lost.
+const onLink = () => {
+  if (!menu.value?.open) return
+  closeMenu()
+  document.getElementById('main')?.focus({ preventScroll: true })
+}
 </script>
 
 <template>
   <div class="info-bar">
     <p class="container info">
       <span><span class="dot" aria-hidden="true"></span>Open to a developer job</span>
-      <span>{{ profile.location }}</span>
+      <span class="info-wide">{{ profile.location }}</span>
       <span>Anywhere or remote</span>
-      <a :href="`mailto:${profile.email}`" class="info-mail">{{ profile.email }}</a>
+      <a :href="`mailto:${profile.email}`" class="info-wide info-mail">{{ profile.email }}</a>
     </p>
   </div>
   <header class="site-header">
     <div class="container bar">
-      <RouterLink to="/" class="brand">
-        {{ profile.name }}
-        <span class="brand-role">
-          <template v-for="(r, i) in profile.roles" :key="r.name">
-            <template v-if="i"> · </template><span :class="`hue-${r.hue}`">{{ r.name }}</span>
-          </template>
-        </span>
-      </RouterLink>
+      <RouterLink to="/" class="brand">{{ profile.name }}</RouterLink>
       <div class="tools">
         <MotionToggle />
         <ThemeToggle />
       </div>
+      <!-- Phones: opens the links below. <details> also works before the app starts and with JS off. -->
+      <details ref="menu" class="menu">
+        <summary>Menu</summary>
+      </details>
       <!-- RouterLink adds aria-current="page" to the link of the page you are on. -->
-      <nav class="nav" aria-label="Pages">
+      <nav class="nav" aria-label="Pages" @click="onLink">
         <RouterLink v-for="page in pages" :key="page.to" :to="page.to" class="nav-link">
           {{ page.label }}
         </RouterLink>
@@ -76,8 +89,12 @@ const pages = [
   background: var(--green-bright);
 }
 
-.info-mail {
+/* Phones: one short line. The place is in the footer, the email in the contact block. */
+.info-wide {
   display: none;
+}
+
+.info-mail {
   color: var(--gold-bright);
 }
 
@@ -86,13 +103,16 @@ const pages = [
     justify-content: flex-start;
   }
 
-  .info-mail {
+  .info-wide {
     display: inline;
+  }
+
+  .info-mail {
     margin-left: auto;
   }
 }
 
-/* Sticky only on wide screens, where the header is one row. */
+/* Sticky only on wide screens. On smaller ones it scrolls away and leaves the height to the page. */
 .site-header {
   background: var(--bg);
   border-bottom: 1px solid var(--border);
@@ -106,19 +126,17 @@ const pages = [
   }
 }
 
-/* Phone: name and the two buttons on the first row, the links on a second row. */
+/* Phone: everything on one row, the links under it when the menu is open. */
 .bar {
   display: grid;
-  grid-template-columns: 1fr auto;
+  grid-template-columns: 1fr auto auto;
   align-items: center;
-  gap: 6px 16px;
+  gap: 6px 8px;
   padding-top: 10px;
   padding-bottom: 6px;
 }
 
 .brand {
-  display: flex;
-  flex-direction: column;
   font-family: var(--font-serif);
   font-weight: 700;
   font-size: 1.2rem;
@@ -127,36 +145,44 @@ const pages = [
   text-decoration: none;
 }
 
-/* Each role in its own colour, the dots between them muted. */
-.brand-role {
-  font-family: var(--font-sans);
-  font-size: 0.68rem;
+/* Looks like the two buttons beside it. */
+.menu summary {
+  display: grid;
+  place-items: center;
+  height: 44px;
+  padding: 0 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface-raised);
+  color: var(--ink);
   font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--muted);
+  font-size: 0.95rem;
+  cursor: pointer;
 }
 
-/* A role never breaks in the middle; the line breaks at a dot. */
-.brand-role [class^='hue-'] {
-  color: var(--hue-text);
-  white-space: nowrap;
+.menu summary::-webkit-details-marker {
+  display: none;
 }
 
-/* Phones: links in two rows (3 + 2) on a six-column grid. */
+.menu summary:hover,
+.menu[open] summary {
+  border-color: var(--ink);
+}
+
 .nav {
   grid-column: 1 / -1;
   display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
-  gap: 0 4px;
 }
 
-.nav-link {
-  grid-column: span 2;
-}
+@media (max-width: 719.98px) {
+  .menu:not([open]) ~ .nav {
+    display: none;
+  }
 
-.nav-link:nth-child(n + 4) {
-  grid-column: span 3;
+  /* In line with the name above. */
+  .nav .nav-link {
+    padding-inline: 0;
+  }
 }
 
 .tools {
@@ -166,6 +192,15 @@ const pages = [
 
 /* Tablets: the links in one row under the name. */
 @media (min-width: 720px) {
+  .bar {
+    grid-template-columns: 1fr auto;
+    column-gap: 16px;
+  }
+
+  .menu {
+    display: none;
+  }
+
   .nav {
     display: flex;
     gap: 4px;
