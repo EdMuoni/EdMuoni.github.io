@@ -3,7 +3,6 @@ import ContactCta from '@/components/ContactCta.vue'
 import CourseIcon from '@/components/CourseIcon.vue'
 import PageIntro from '@/components/PageIntro.vue'
 import ProjectCard from '@/components/ProjectCard.vue'
-import SectionHeading from '@/components/SectionHeading.vue'
 import { headerPhotos } from '@/data/photos'
 import { courseHue, courseIcon, courses, projectsIn } from '@/data/projects'
 
@@ -23,9 +22,8 @@ const byCourse = courses
 
 <template>
   <PageIntro
-    kicker="School projects"
-    title="What I built while studying"
-    lead="From Tetris to browser tests, sorted by course. The ones with “Open it” run right in your browser."
+    title="School projects"
+    lead="Sorted by course. The ones with “Open it” run right in your browser."
     :photo="headerPhotos.school"
   />
 
@@ -49,7 +47,7 @@ const byCourse = courses
     <div class="container">
       <div class="course-head">
         <CourseIcon :name="group.icon" class="course-badge" />
-        <SectionHeading :title="group.course" />
+        <h2>{{ group.course }}</h2>
         <a href="#courses" class="to-top">
           <span aria-hidden="true">↑</span><span class="sr-only">Back to the course list</span>
         </a>
@@ -128,7 +126,7 @@ const byCourse = courses
   gap: 14px;
 }
 
-.course-head :deep(h2) {
+.course-head h2 {
   flex: 1 1 auto;
   min-width: 0;
   margin: 0;

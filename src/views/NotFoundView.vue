@@ -5,7 +5,6 @@ import PageIntro from '@/components/PageIntro.vue'
 
 <template>
   <PageIntro
-    kicker="404"
     title="This page does not exist"
     lead="The link may be old or mistyped."
   >

@@ -1,7 +1,6 @@
 <script setup lang="ts">
 import ContactCta from '@/components/ContactCta.vue'
 import PageIntro from '@/components/PageIntro.vue'
-import SectionHeading from '@/components/SectionHeading.vue'
 import ProjectCard from '@/components/ProjectCard.vue'
 import ProjectRow from '@/components/ProjectRow.vue'
 import { headerPhotos } from '@/data/photos'
@@ -15,15 +14,14 @@ const cards = current.filter((project) => !project.highlights)
 
 <template>
   <PageIntro
-    kicker="Now building"
-    title="What I am working on now"
+    title="Now building"
     lead="I am growing my thesis into VoltVibe, a web shop for electrical parts. Bill Watcher is my next product."
     :photo="headerPhotos.nowBuilding"
   />
 
   <section class="section">
     <div class="container">
-      <SectionHeading kicker="In progress" title="On my bench" />
+      <h2 class="sr-only">Projects</h2>
       <ProjectRow
         v-for="(project, i) in rows"
         :key="project.slug"

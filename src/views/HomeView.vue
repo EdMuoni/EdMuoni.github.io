@@ -4,7 +4,6 @@ import CircuitBackground from '@/components/CircuitBackground.vue'
 import ContactCta from '@/components/ContactCta.vue'
 import OhmMascot from '@/components/OhmMascot.vue'
 import RoleCards from '@/components/RoleCards.vue'
-import SectionHeading from '@/components/SectionHeading.vue'
 import TerminalWindow from '@/components/TerminalWindow.vue'
 import WaveEdge from '@/components/WaveEdge.vue'
 import WorkCollage from '@/components/WorkCollage.vue'
@@ -68,7 +67,7 @@ const pitch =
 
   <section class="section">
     <div class="container">
-      <SectionHeading kicker="What I do" title="Where I can help your team" />
+      <h2>What I do</h2>
       <RoleCards />
     </div>
   </section>
