@@ -244,18 +244,18 @@ export const projects: Project[] = [
     code: 'https://github.com/EdMuoni/Elektrikilbi-ja--tarvete-komponentide-kalkulaator',
     screenshots: [
       {
-        src: '/img/projects/thesis-architecture.jpg',
-        width: 1800,
-        height: 1120,
-        alt: 'Four boxes from top to bottom: the web project, ApplicationServices, Data and Core, with arrows pointing down, and Tests beside them.',
-        caption: 'Four layers. The web project calculates nothing itself.',
-      },
-      {
         src: '/img/projects/thesis-calculator.jpg',
         width: 1280,
         height: 842,
         alt: 'The calculator: the building details on the left, the priced list of breakers and cables on the right.',
         caption: 'The calculator and its result. Product photos: Wikimedia Commons, CC BY-SA.',
+      },
+      {
+        src: '/img/projects/thesis-architecture.jpg',
+        width: 1800,
+        height: 1120,
+        alt: 'Four boxes from top to bottom: the web project, ApplicationServices, Data and Core, with arrows pointing down, and Tests beside them.',
+        caption: 'Four layers. The web project calculates nothing itself.',
       },
       {
         src: '/img/projects/thesis-stock-warning.jpg',
