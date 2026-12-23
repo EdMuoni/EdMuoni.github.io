@@ -20,8 +20,8 @@
   --circuit: rgb(168 130 58 / 0.3);
   --dot: rgb(15 42 31 / 0.1);
 
-  --font-serif: 'Source Serif 4', Georgia, serif;
-  --font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-serif: 'Source Serif 4', 'Serif stand-in', Georgia, serif;
+  --font-sans: 'Inter', 'Sans stand-in', system-ui, -apple-system, 'Segoe UI', sans-serif;
 
   /* Dark green instead of black: the dark theme, photo headers and the closing band. */
   --forest-950: #04140f;
@@ -122,4 +122,36 @@
   --circuit: rgb(212 175 95 / 0.3);
   color: var(--ink);
   background: var(--bg);
+}
+
+/* Shown until the web fonts arrive. Scaled to their width and height, so lines break in the same
+   places and the page doesn't jump. Measured on this site's own text. */
+@font-face {
+  font-family: 'Sans stand-in';
+  src: local('Arial');
+  font-weight: 400 500;
+  size-adjust: 106.5%;
+  ascent-override: 91%;
+  descent-override: 22.5%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: 'Sans stand-in';
+  src: local('Arial Bold');
+  font-weight: 600 700;
+  size-adjust: 98%;
+  ascent-override: 99%;
+  descent-override: 24.5%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: 'Serif stand-in';
+  src: local('Georgia Bold');
+  font-weight: 600 700;
+  size-adjust: 94%;
+  ascent-override: 110.7%;
+  descent-override: 36.2%;
+  line-gap-override: 0%;
 }
