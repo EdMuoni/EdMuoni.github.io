@@ -22,10 +22,10 @@ const pitch =
     <CircuitBackground seed="home" />
     <div class="container hero-grid">
       <div class="hero-text">
-        <!-- The three roles, each in its own colour. -->
+        <!-- Full-stack developer first and biggest, the other two under it. -->
         <p class="hero-roles">
           <template v-for="(r, i) in profile.roles" :key="r.name">
-            <template v-if="i"> · </template><span :class="`hue-${r.hue}`">{{ r.name }}</span>
+            <template v-if="i > 1"> · </template><span :class="[`hue-${r.hue}`, { main: !i }]">{{ r.name }}</span>
           </template>
         </p>
         <p class="place">{{ profile.location }}</p>
@@ -43,7 +43,7 @@ const pitch =
         </p>
         <div class="hero-actions">
           <div class="hero-buttons">
-            <RouterLink to="/work" class="btn btn-primary btn-big">
+            <RouterLink to="/software" class="btn btn-primary btn-big">
               See my work
             </RouterLink>
             <RouterLink to="/what-i-bring" class="hero-more">What I bring</RouterLink>
@@ -127,6 +127,13 @@ const pitch =
 
 .hero-roles {
   margin: 0;
+}
+
+.hero-roles .main {
+  display: block;
+  margin-bottom: 4px;
+  font-size: clamp(1.15rem, 5vw, 1.5rem);
+  line-height: 1.3;
 }
 
 .place {

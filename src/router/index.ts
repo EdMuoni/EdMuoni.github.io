@@ -8,7 +8,7 @@ import {
 
 import { findProject } from '@/data/projects'
 import HomeView from '@/views/HomeView.vue'
-import { pages, type PageInfo } from './pages'
+import { movedToSoftware, pages, type PageInfo } from './pages'
 
 // Tab title and description for each route.
 declare module 'vue-router' {
@@ -54,17 +54,12 @@ export function createAppRouter(): Router {
         meta: meta(pages.whatIBring),
       },
       {
-        path: pages.nowBuilding.path,
-        name: 'now-building',
-        component: () => import('@/views/NowBuildingView.vue'),
-        meta: meta(pages.nowBuilding),
+        path: pages.software.path,
+        name: 'software',
+        component: () => import('@/views/SoftwareView.vue'),
+        meta: meta(pages.software),
       },
-      {
-        path: pages.work.path,
-        name: 'work',
-        component: () => import('@/views/WorkView.vue'),
-        meta: meta(pages.work),
-      },
+      ...movedToSoftware.map((path) => ({ path, redirect: pages.software.path })),
       {
         path: pages.school.path,
         name: 'school',

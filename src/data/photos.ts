@@ -48,20 +48,15 @@ export const headerPhotos = {
     author: 'Mark Kats',
     url: 'https://unsplash.com/photos/white-circuit-breakers-oj1zW_PNI4k',
   },
-  work: {
+  software: {
     name: 'network-cables',
     width: 1280,
     height: 853,
     subject: 'Blue network cables in a server rack',
     author: 'Scott Rodgerson',
     url: 'https://unsplash.com/photos/a-bunch-of-blue-wires-connected-to-each-other-PSpf_XgOM5w',
-    video: {
-      file: '/video/network-cables.mp4',
-      author: 'MrColo',
-      url: 'https://www.pexels.com/video/a-close-up-video-of-cable-wires-connected-on-a-motherboard-7140937/',
-    },
   },
-  /** Now building's header, and the background of the How I work band on Home. */
+  /** The background of the How I work band on Home. */
   code: {
     name: 'code-glow',
     width: 1280,

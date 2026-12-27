@@ -6,8 +6,8 @@ import HeaderBackdrop from './HeaderBackdrop.vue'
 import WaveEdge from './WaveEdge.vue'
 
 // Top of every page: heading and lead.
-// Optional: a small label (a school project's course), a back link, a header photo and a film, which takes
-// the place of the photo and the moving background while animations are on.
+// Optional: a small label (a school project's course), a back link, a header photo, something beside the text
+// (side) and a film, which takes the place of the photo and the moving background while animations are on.
 defineProps<{
   kicker?: string
   title: string
@@ -18,7 +18,7 @@ defineProps<{
 </script>
 
 <template>
-  <section class="page-intro" :class="{ 'on-photo': photo, 'has-film': $slots.film }">
+  <section class="page-intro" :class="{ 'on-photo': photo, 'has-film': $slots.film, 'has-side': $slots.side }">
     <HeaderBackdrop v-if="photo" :photo="photo" :below="!!$slots.film" />
     <!-- Moving background: a soft drifting light and circuit traces that draw themselves. -->
     <span class="header-glow" aria-hidden="true"></span>
@@ -33,6 +33,7 @@ defineProps<{
         <p v-if="lead" class="lead">{{ lead }}</p>
         <slot />
       </div>
+      <slot name="side" />
       <slot name="film" />
     </div>
     <WaveEdge />
@@ -73,6 +74,26 @@ defineProps<{
 @media (min-width: 720px) {
   .page-intro {
     padding: 72px 0 56px;
+  }
+}
+
+/* Room for the photo's credit under what is beside the text. */
+.has-side {
+  padding-bottom: 72px;
+}
+
+/* Beside the text on wide screens, and never taller than the screen. */
+@media (min-width: 900px) {
+  .has-side .intro-grid {
+    grid-template-columns: minmax(0, 1fr) clamp(300px, min(40vw, 80vh - 170px), 440px);
+    align-items: center;
+    gap: 56px;
+  }
+
+  /* On the left, away from the text under the picture. */
+  .has-side :deep(.photo-credit) {
+    right: auto;
+    left: 12px;
   }
 }
 
