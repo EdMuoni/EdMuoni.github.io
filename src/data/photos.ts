@@ -40,7 +40,7 @@ export const headerPhotos = {
     author: 'Chris Ried',
     url: 'https://unsplash.com/photos/a-computer-screen-with-a-bunch-of-code-on-it-ieic5Tq8YMk',
   },
-  nowBuilding: {
+  electrical: {
     name: 'circuit-breakers',
     width: 1280,
     height: 761,
@@ -61,8 +61,8 @@ export const headerPhotos = {
       url: 'https://www.pexels.com/video/a-close-up-video-of-cable-wires-connected-on-a-motherboard-7140937/',
     },
   },
-  /** Not a page header: the background of the How I work band on Home. */
-  howIWork: {
+  /** Now building's header, and the background of the How I work band on Home. */
+  code: {
     name: 'code-glow',
     width: 1280,
     height: 820,
@@ -85,16 +85,6 @@ export const headerPhotos = {
   },
 } satisfies Record<string, HeaderPhoto>
 
-/** The photo next to the strengths on What I bring (Unsplash License). */
-export const sidePhoto = {
-  src: '/img/photos/panel-test-1280.jpg',
-  srcSmall: '/img/photos/panel-test-640.jpg',
-  width: 1280,
-  height: 960,
-  author: 'Toolmash Expo',
-  url: 'https://unsplash.com/photos/electrician-testing-electrical-panel-with-multimeter-PkHf7BUWbtk',
-}
-
 /** A free stock photo (Unsplash or Pexels License), credited where it is shown. */
 export interface StockPhoto {
   file: string
@@ -104,21 +94,14 @@ export interface StockPhoto {
   site: 'Unsplash' | 'Pexels'
 }
 
-/** The strip above the footer: my own electrical work photos mixed with stock photos of the
- * shipyard, building and factory work I have no photos of. The stock ones are credited under it. */
-export const stripPhotos: ({ file: string; hue: 'gold' | 'green' } & Partial<StockPhoto>)[] = [
-  { file: '/img/photos/strip-ship-switchboard.jpg', hue: 'gold', author: 'Dmitrijs Safrans', url: 'https://unsplash.com/photos/a-control-room-filled-with-lots-of-electronic-equipment-2CakbXfm_gM', site: 'Unsplash' },
-  { file: '/img/photos/strip-board-wired.jpg', hue: 'green' },
-  { file: '/img/photos/strip-cable-trays.jpg', hue: 'gold', author: 'Valentin Lacoste', url: 'https://unsplash.com/photos/concrete-ceiling-with-red-pipes-and-cable-trays-KsLbHArxEuU', site: 'Unsplash' },
-  { file: '/img/photos/strip-distribution-board.jpg', hue: 'green' },
-  { file: '/img/photos/strip-control-cabinet.jpg', hue: 'gold', author: 'Raymond Sime', url: 'https://unsplash.com/photos/open-industrial-electrical-control-panel-with-wires-and-modules-NAchd3UmxXo', site: 'Unsplash' },
-  { file: '/img/photos/strip-five-pole-plug.jpg', hue: 'green' },
-  { file: '/img/photos/strip-junction-box.jpg', hue: 'gold' },
-  { file: '/img/photos/strip-ship-dry-dock.jpg', hue: 'green', author: 'Thomas Lohmann', url: 'https://unsplash.com/photos/a-large-red-and-black-boat-being-worked-on-h8m5XN7D_ac', site: 'Unsplash' },
-  { file: '/img/photos/strip-relay-rig.jpg', hue: 'gold' },
-  { file: '/img/photos/strip-socket-wiring.jpg', hue: 'green', author: 'Ksenia Chernaya', url: 'https://www.pexels.com/photo/an-electrician-using-pliers-to-repair-the-ac-power-plugs-and-sockets-5691588/', site: 'Pexels' },
-  { file: '/img/photos/strip-sockets-switches.jpg', hue: 'gold' },
-  { file: '/img/photos/strip-clamp-meter.jpg', hue: 'green', author: 'Hobi industri', url: 'https://unsplash.com/photos/black-and-yellow-clamp-meter-NLBJ2I0lNr4', site: 'Unsplash' },
+/** Stock photos of ships, buildings and factories: my own photos are only close-ups. */
+export const stripPhotos: (StockPhoto & { alt: string })[] = [
+  { file: '/img/photos/strip-ship-switchboard.jpg', alt: 'The control room of a ship, with a long wall of switchboards.', author: 'Dmitrijs Safrans', url: 'https://unsplash.com/photos/a-control-room-filled-with-lots-of-electronic-equipment-2CakbXfm_gM', site: 'Unsplash' },
+  { file: '/img/photos/strip-cable-trays.jpg', alt: 'A cable tray and red pipes under a concrete ceiling.', author: 'Valentin Lacoste', url: 'https://unsplash.com/photos/concrete-ceiling-with-red-pipes-and-cable-trays-KsLbHArxEuU', site: 'Unsplash' },
+  { file: '/img/photos/strip-control-cabinet.jpg', alt: 'An open control cabinet with rows of modules and wires.', author: 'Raymond Sime', url: 'https://unsplash.com/photos/open-industrial-electrical-control-panel-with-wires-and-modules-NAchd3UmxXo', site: 'Unsplash' },
+  { file: '/img/photos/strip-ship-dry-dock.jpg', alt: 'The red hull of a ship in dry dock.', author: 'Thomas Lohmann', url: 'https://unsplash.com/photos/a-large-red-and-black-boat-being-worked-on-h8m5XN7D_ac', site: 'Unsplash' },
+  { file: '/img/photos/strip-socket-wiring.jpg', alt: 'Hands with pliers wiring a row of wall sockets.', author: 'Ksenia Chernaya', url: 'https://www.pexels.com/photo/an-electrician-using-pliers-to-repair-the-ac-power-plugs-and-sockets-5691588/', site: 'Pexels' },
+  { file: '/img/photos/strip-clamp-meter.jpg', alt: 'A clamp meter lying on cables, next to a junction box.', author: 'Hobi industri', url: 'https://unsplash.com/photos/black-and-yellow-clamp-meter-NLBJ2I0lNr4', site: 'Unsplash' },
 ]
 
 /** Unsplash asks that links back to it say where they come from. */

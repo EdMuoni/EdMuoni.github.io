@@ -35,4 +35,9 @@ export const pages = {
     description:
       'Projects from my software development courses: web apps, APIs, browser tests, mobile apps and games.',
   },
+  electrical: {
+    path: '/electrical-work',
+    title: 'Electrical work · Edgar Muoni',
+    description: 'My own photos from my years as an electrician, and how that work led to VoltVibe.',
+  },
 } satisfies Record<string, PageInfo>
