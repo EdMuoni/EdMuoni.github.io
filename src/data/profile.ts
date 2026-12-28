@@ -24,6 +24,10 @@ export const profile = {
   email: 'edgar.muoni@gmail.com',
 }
 
+/** My CV, in public/. Its photos are from Unsplash: Janek Valdsalu (boardwalk), Helen Hunt (bog lake)
+    and images.unsplash.com/photo-1473773508845-188df298d2d1 (forest from above). */
+export const cvFile = '/Edgar_Muoni_CV.pdf'
+
 export const contactLinks: ContactLink[] = [
   { label: 'Email', href: `mailto:${profile.email}`, detail: profile.email },
   { label: 'GitHub', href: 'https://github.com/EdMuoni', detail: 'github.com/EdMuoni' },

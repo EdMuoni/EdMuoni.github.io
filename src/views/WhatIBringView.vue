@@ -6,6 +6,7 @@ import ThemedImage from '@/components/ThemedImage.vue'
 import TimelineList from '@/components/TimelineList.vue'
 import { education, experience, languages, skillGroups, strengths } from '@/data/career'
 import { headerPhotos } from '@/data/photos'
+import { cvFile } from '@/data/profile'
 import { findProject, projectPath } from '@/data/projects'
 
 const voltvibe = findProject('voltvibe')!
@@ -49,7 +50,9 @@ const hobbies = [
   <PageIntro
     title="What I bring"
     :photo="headerPhotos.whatIBring"
-  />
+  >
+    <p class="btn-row"><a :href="cvFile" class="btn btn-primary" download>Download my CV</a></p>
+  </PageIntro>
 
   <section class="section">
     <div class="container">

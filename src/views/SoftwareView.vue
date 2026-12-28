@@ -8,6 +8,7 @@ import PageIntro from '@/components/PageIntro.vue'
 import RequestPath from '@/components/RequestPath.vue'
 import { calculate, type House } from '@/data/calculator'
 import { headerPhotos } from '@/data/photos'
+import { cvFile } from '@/data/profile'
 import { projectPath, projectsIn } from '@/data/projects'
 
 // The same house as in the recording. The calculator changes it, the diagram shows it.
@@ -90,6 +91,7 @@ public async Task SigningOut_EmptiesTheCart()
     <p class="btn-row buttons">
       <a href="#calculator" class="btn btn-primary">Try my calculator</a>
       <a href="#projects" class="btn">My main projects</a>
+      <a :href="cvFile" class="btn" download>Download my CV</a>
     </p>
     <template #side>
       <AppRecording>

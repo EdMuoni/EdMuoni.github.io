@@ -8,7 +8,7 @@ import WaveEdge from '@/components/WaveEdge.vue'
 import WorkCollage from '@/components/WorkCollage.vue'
 import HeaderBackdrop from '@/components/HeaderBackdrop.vue'
 import { headerPhotos } from '@/data/photos'
-import { contactLinks, profile } from '@/data/profile'
+import { contactLinks, cvFile, profile } from '@/data/profile'
 
 const pitch =
   'I’m a developer and a qualified electrician. I’m building VoltVibe, a web shop that turns a ' +
@@ -46,6 +46,7 @@ const pitch =
             <RouterLink to="/software" class="btn btn-primary btn-big">
               See my work
             </RouterLink>
+            <a :href="cvFile" class="btn btn-big" download>Download my CV</a>
             <RouterLink to="/what-i-bring" class="hero-more">What I bring</RouterLink>
           </div>
           <p class="hero-links">
@@ -174,7 +175,7 @@ const pitch =
   margin-top: 28px;
 }
 
-/* One big button for the main next step, the contact links as plain links under it. */
+/* One bright button for the main next step, the CV beside it, the contact links as plain links under them. */
 .btn-big {
   min-height: 52px;
   padding: 14px 30px;
@@ -195,7 +196,7 @@ const pitch =
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 4px 24px;
+  gap: 10px 24px;
 }
 
 /* Weight 500: it's in the first screen, and only 400 and 500 are preloaded. */
