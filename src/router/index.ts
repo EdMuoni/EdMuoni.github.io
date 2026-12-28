@@ -2,6 +2,7 @@ import {
   createMemoryHistory,
   createRouter,
   createWebHistory,
+  START_LOCATION,
   type RouteLocationNormalized,
   type Router,
 } from 'vue-router'
@@ -106,12 +107,21 @@ export function createAppRouter(): Router {
     },
   })
 
-  // Update the tab title in the browser. Pre-rendering writes it into the HTML instead.
+  // Update the tab title and the page's address in the browser. Pre-rendering writes them into the HTML instead.
   if (!import.meta.env.SSR) {
-    router.afterEach((to) => {
+    router.afterEach((to, _from, failure) => {
+      if (failure) return // the visitor clicked on before this page was there
       const { title, description } = titleAndDescription(to)
       document.title = title
       document.querySelector('meta[name="description"]')?.setAttribute('content', description)
+      const address = location.origin + to.path.replace(/\/*$/, '/')
+      document.querySelector('link[rel="canonical"]')?.setAttribute('href', address)
+    })
+
+    // A new release deletes the old page files. Then a click loads the page from the server instead. Not for the
+    // first page: that one came from the server already, and it would reload forever.
+    router.onError((_error, to, from) => {
+      if (from !== START_LOCATION) location.assign(to.fullPath)
     })
   }
 
