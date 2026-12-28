@@ -71,7 +71,7 @@ const pitch =
   </section>
 
   <section class="section statement on-photo">
-    <HeaderBackdrop :photo="headerPhotos.howIWork" below />
+    <HeaderBackdrop :photo="headerPhotos.code" below />
     <div class="container">
       <h2 class="kicker">How I work</h2>
       <p v-reveal class="statement-text">

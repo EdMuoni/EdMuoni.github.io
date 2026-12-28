@@ -12,6 +12,7 @@ const pages = [
   { to: '/now-building', label: 'Now building' },
   { to: '/work', label: 'Finished work' },
   { to: '/school', label: 'School projects' },
+  { to: '/electrical-work', label: 'Electrical' },
 ]
 
 // The phone menu closes when the page changes.
@@ -203,7 +204,6 @@ const onLink = () => {
 
   .nav {
     display: flex;
-    gap: 4px;
   }
 }
 

@@ -2,8 +2,8 @@
 
 My portfolio site: **https://edmuoni.github.io/**
 
-It has five main pages (about me, what I bring, what I'm building now, finished work and school
-projects), and every project has its own page too.
+It has six main pages (about me, what I bring, what I'm building now, finished work, school projects
+and electrical work), and every project has its own page too.
 
 ## Stack
 
@@ -47,14 +47,16 @@ during the build there is no browser. Put that kind of code in `onMounted`.
 ## Animations
 
 Circuit lines draw themselves and cards slide in when you scroll. Ohm, the dog on the home page, does
-a new trick every few seconds, or sooner if you click him. If someone has reduced motion turned on in
+a new trick every few seconds, or sooner if you click him. The Electrical work page opens with a short
+film (`WiringFilm.vue`), one CSS timeline that plays once. If someone has reduced motion turned on in
 their system, or presses the motion button in the header, everything is shown right away without
-movement. With JavaScript off the full text is still there.
+movement, and the usual photo takes the film's place. With JavaScript off the full text is still there.
 
 ## Credits
 
 The header photos are from Unsplash. Each one is credited under the photo, on the page that shows
-it.
+it. The photos on the Electrical work page are my own, except the row of six at the bottom, which is
+credited there.
 
 Ohm is made from animations by Margarita Ivanchikova, WestActon.2D and Jodie Wu on LottieFiles. Links
 and licence are in `public/img/ohm/LICENSE.txt`.

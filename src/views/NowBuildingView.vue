@@ -16,7 +16,7 @@ const cards = current.filter((project) => !project.highlights)
   <PageIntro
     title="Now building"
     lead="I am growing my thesis into VoltVibe, a web shop for electrical parts. Bill Watcher is my next product."
-    :photo="headerPhotos.nowBuilding"
+    :photo="headerPhotos.code"
   />
 
   <section class="section">

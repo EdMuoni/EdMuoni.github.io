@@ -5,7 +5,7 @@ import { photoWidths, withReferral, type HeaderPhoto } from '@/data/photos'
 
 // Header photo under a dark shade, with a slow zoom. It is decoration (empty alt), the credit
 // below it is real text. The parent needs the class "on-photo".
-// below: the photo sits further down the page, so it loads lazily.
+// below: the photo sits further down the page, or is hidden while a film plays, so it loads lazily.
 const props = defineProps<{ photo: HeaderPhoto; below?: boolean }>()
 
 const file = (width: number) => `/img/headers/${props.photo.name}-${width}.jpg`

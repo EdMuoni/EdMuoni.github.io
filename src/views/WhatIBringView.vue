@@ -2,9 +2,13 @@
 import { RouterLink } from 'vue-router'
 import ContactCta from '@/components/ContactCta.vue'
 import PageIntro from '@/components/PageIntro.vue'
+import ThemedImage from '@/components/ThemedImage.vue'
 import TimelineList from '@/components/TimelineList.vue'
 import { education, experience, languages, skillGroups, strengths } from '@/data/career'
-import { headerPhotos, sidePhoto, withReferral } from '@/data/photos'
+import { headerPhotos } from '@/data/photos'
+import { findProject, projectPath } from '@/data/projects'
+
+const voltvibe = findProject('voltvibe')!
 
 // Three steps from electrician to developer, each a badge with its own icon and colour.
 const path = [
@@ -85,23 +89,11 @@ const hobbies = [
             </div>
           </li>
         </ol>
-        <figure v-reveal class="side-photo hue-green">
-          <div class="side-frame">
-            <img
-              :src="sidePhoto.src"
-              :srcset="`${sidePhoto.srcSmall} 640w, ${sidePhoto.src} 1280w`"
-              sizes="(min-width: 960px) 420px, 100vw"
-              :width="sidePhoto.width"
-              :height="sidePhoto.height"
-              alt=""
-              loading="lazy"
-              decoding="async"
-            />
-          </div>
-          <figcaption>
-            Photo: <a :href="withReferral(sidePhoto.url)">{{ sidePhoto.author }}</a> /
-            <a :href="withReferral('https://unsplash.com/')">Unsplash</a>
-          </figcaption>
+        <figure v-reveal class="side-pic hue-green">
+          <RouterLink :to="projectPath(voltvibe)" class="offset-pic" aria-label="See VoltVibe">
+            <ThemedImage :shot="{ ...voltvibe.screenshots[0]!, alt: '' }" />
+          </RouterLink>
+          <figcaption>VoltVibe, the web shop I am building</figcaption>
         </figure>
       </div>
     </div>
@@ -196,7 +188,7 @@ const hobbies = [
   max-width: 820px;
 }
 
-/* The strengths next to a photo with a coloured block behind it; the photo goes under them on phones. */
+/* The strengths next to a screenshot, which goes under them on phones. */
 .strengths-wrap {
   display: grid;
   gap: 40px;
@@ -207,36 +199,14 @@ const hobbies = [
   margin: 0;
 }
 
-.side-photo {
-  margin: 0 14px 0 0;
+.side-pic {
+  margin: 0;
 }
 
-.side-frame {
-  position: relative;
-}
-
-.side-frame::before {
-  content: '';
-  position: absolute;
-  inset: 14px -14px -14px 14px;
-  border-radius: var(--radius);
-  background: var(--hue);
-}
-
-.side-frame img {
-  position: relative;
-  width: 100%;
-  border-radius: var(--radius);
-}
-
-.side-photo figcaption {
+.side-pic figcaption {
   margin-top: 22px;
-  font-size: 0.75rem;
+  font-size: 0.92rem;
   color: var(--muted);
-}
-
-.side-photo figcaption a {
-  color: inherit;
 }
 
 @media (min-width: 960px) {
@@ -245,7 +215,7 @@ const hobbies = [
     align-items: start;
   }
 
-  .side-photo {
+  .side-pic {
     position: sticky;
     top: 96px;
   }
