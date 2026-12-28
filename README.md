@@ -2,8 +2,8 @@
 
 My portfolio site: **https://edmuoni.github.io/**
 
-It has six main pages (about me, what I bring, what I'm building now, finished work, school projects
-and electrical work), and every project has its own page too.
+It has five main pages (about me, software, what I bring, school projects and electrical work), and
+every project has its own page too. The Software page has a working calculator you can try.
 
 ## Stack
 
@@ -18,7 +18,8 @@ You need Node.js 22.18+ or 24.12+.
 ```bash
 npm install
 npm run dev        # http://localhost:5173
-npm run build      # type check, build and pre-render into dist/
+npm test           # check the calculator against totals from the real app
+npm run build      # type check, test, build and pre-render into dist/
 npm run preview    # serve the finished build
 ```
 
@@ -26,18 +27,20 @@ On Windows PowerShell use `npm.cmd` if `npm` is blocked by the execution policy.
 
 ## Where things are
 
-- `src/data/` has all the text: `profile.ts`, `career.ts`, `projects.ts`, `mascot.ts` and `photos.ts`.
+- `src/data/` has most of the text: `profile.ts`, `career.ts`, `projects.ts`, `mascot.ts` and `photos.ts`.
+  `calculator.ts` has the rules and prices behind the calculator on the Software page.
 - `src/views/` has the pages and `src/components/` the parts they are built from.
 - `src/router/` decides which address shows which page. `pages.ts` lists the main pages.
 - `src/styles/` has the colours, fonts and animations.
 - `scripts/prerender.ts` writes every page out as HTML during the build.
 
-To add a project, add it to `src/data/projects.ts`. Its card and its own page are created from that.
+To add a project, add it to `src/data/projects.ts`. Its place on the Software or
+School projects page and its own page are created from that.
 
 ## Pre-rendering
 
 `npm run build` builds the app, then builds a second copy that runs in Node.js and uses it to write
-each page to `dist/` as a finished HTML file (`dist/work/index.html` and so on). Because of that the
+each page to `dist/` as a finished HTML file (`dist/software/index.html` and so on). Because of that the
 text is in the page even without JavaScript, GitHub Pages answers every address with "200 OK", and
 shared links show the right title. In the browser Vue then takes over the HTML that is already there.
 
@@ -48,7 +51,8 @@ during the build there is no browser. Put that kind of code in `onMounted`.
 
 Circuit lines draw themselves and cards slide in when you scroll. Ohm, the dog on the home page, does
 a new trick every few seconds, or sooner if you click him. The Electrical work page opens with a short
-film (`WiringFilm.vue`), one CSS timeline that plays once. If someone has reduced motion turned on in
+film (`WiringFilm.vue`), one CSS timeline that plays once. The Software page plays a short recording of
+VoltVibe once, when it comes into view. If someone has reduced motion turned on in
 their system, or presses the motion button in the header, everything is shown right away without
 movement, and the usual photo takes the film's place. With JavaScript off the full text is still there.
 

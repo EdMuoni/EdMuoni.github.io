@@ -104,8 +104,7 @@ const hobbies = [
       <h2>Skills</h2>
       <p class="muted intro">
         You can find all of these in my projects under
-        <RouterLink to="/now-building">Now building</RouterLink>,
-        <RouterLink to="/work">Finished work</RouterLink> and
+        <RouterLink to="/software">Software</RouterLink> and
         <RouterLink to="/school">School projects</RouterLink>.
       </p>
       <dl class="skills">

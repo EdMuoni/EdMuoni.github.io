@@ -27,7 +27,7 @@ const picks = [
       <div class="panel">
         <div class="intro">
           <h2>My work</h2>
-          <RouterLink to="/work" class="btn">See finished work</RouterLink>
+          <RouterLink to="/software" class="btn">See my main projects</RouterLink>
         </div>
         <ul class="collage">
           <li v-for="({ project, shot, label }, i) in picks" :key="project.slug" v-reveal="i" :class="`hue-${hueOf(project)}`">

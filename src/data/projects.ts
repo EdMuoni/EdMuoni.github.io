@@ -1,4 +1,4 @@
-// All projects on the site. Each one shows up as a card on its overview page and gets its own
+// All projects on the site. Each one shows up on its overview page, in this order, and gets its own
 // page at /projects/<slug>.
 
 import type { StockPhoto } from './photos'
@@ -22,7 +22,7 @@ export interface Screenshot {
 }
 
 /** Which overview page a project appears on. */
-export type ProjectGroup = 'now' | 'finished' | 'school'
+export type ProjectGroup = 'software' | 'school'
 
 /** A colour from the palette in tokens.css (used as the class hue-<name>). */
 export type Hue = 'gold' | 'green'
@@ -45,8 +45,6 @@ export interface Project {
   summary: string
   /** One line under the title: where, when, what role. */
   context?: string
-  /** Three short lines for the big rows on Now building and Finished work. */
-  highlights?: string[]
 
   // Case study parts, all optional.
   problem?: string
@@ -71,17 +69,11 @@ export interface Project {
 }
 
 export const projects: Project[] = [
-  // ---------------------------------------------------------------- Now building
   {
     slug: 'voltvibe',
     hue: 'gold',
     title: 'VoltVibe',
-    group: 'now',
-    highlights: [
-      'Turns a building’s details into a priced parts list',
-      'In Estonian, English, Finnish, Swedish and Norwegian',
-      'Tested on every push, attacked on purpose',
-    ],
+    group: 'software',
     summary:
       'A web shop for electrical parts, with a calculator that turns a building’s details into a priced parts list.',
     context: 'My diploma thesis, grown into a product · not online yet · solo developer',
@@ -92,22 +84,24 @@ export const projects: Project[] = [
       'estimator does that. I know these parts from my electrician years, so I built a web shop ' +
       'that works it out for you.',
     built: [
-      'You enter the building type, how many rooms, sockets and lights it has, and whether there’s an electric cooker. Out comes a priced parts list from a real product catalogue.',
-      'Every line shows the circuit type and the cable cross-section, so an electrician can check the numbers. The cable length is an estimate, not a calculation.',
-      'After the thesis I rebuilt the interface in Tailwind CSS 4 and TypeScript. It now speaks Estonian, English, Finnish, Swedish and Norwegian, and an order reserves its stock.',
+      'You enter the building type, how many rooms, sockets and lights it has, and whether there’s an electric cooker. Out comes a priced parts list from the shop’s own catalogue. The prices are approximate for now.',
+      'Every breaker and cable line shows its circuit and the cable cross-section, so an electrician can check the numbers. The cable length is an estimate, not a calculation.',
+      'After the thesis I rebuilt the interface in Tailwind CSS 4 and TypeScript. The home page and the calculator now work in Estonian, English, Finnish, Swedish and Norwegian, and an order reserves its stock.',
       'The plan is a wholesale web shop for electrical parts in the Nordic countries, with the calculator at the centre.',
     ],
     proof: [
       'GitHub Actions runs the automated tests on every push.',
-      'A security script tries real attacks on the running app: login, CSRF, open redirects and bad input.',
-      'Every page also works with JavaScript turned off.',
+      'Some of those tests attack the app: forged forms, links to other sites and wrong amounts.',
+      'The calculator, the basket and the checkout form also work with JavaScript turned off.',
       'The calculation rules live in their own layer, apart from the web pages, so they can be tested alone.',
     ],
     next: [
       'Payments and order e-mails.',
+      'Automated tests for the orders.',
+      'Choosing the size of the enclosure and the residual-current device. Now it always adds one of each.',
       'Putting it online. Right now it only runs on my computer.',
       'Checking every calculation rule against the exact clauses of EVS-HD 60364.',
-      'Getting native speakers to check the Finnish, Swedish and Norwegian texts.',
+      'Translating the rest of the shop, and getting native speakers to check the texts.',
     ],
     stack: [
       'ASP.NET Core 9 MVC',
@@ -142,15 +136,36 @@ export const projects: Project[] = [
     ],
   },
   {
+    slug: 'defence-forces-internship',
+    hue: 'green',
+    title: 'Messaging app for military personnel (KOLT-chat)',
+    group: 'software',
+    summary:
+      'Full-stack work in a team building a messaging app for military personnel, with a Vue 3 front end and a Rust back end.',
+    context: 'Software Development Intern, full-stack · Estonian Defence Forces · June–September 2026',
+    problemMark: 'could run twice at the same time',
+    problem:
+      'The team’s messaging app had a race condition: the same action could run twice at the same time.',
+    built: [
+      'I fixed the race condition with a guard that stops a second run, then fired the same request at it many times, fast.',
+      'I tracked down state bugs in Vue DevTools by comparing the store before and after an action.',
+      'When a security policy blocked a library, I got the development container working again.',
+    ],
+    proof: [
+      'I wrote a Playwright end-to-end test for the race condition.',
+      'Daily grooming at 8:50. Every ticket went through its own branch, a pull request and a review before it reached main.',
+      'I reviewed other people’s pull requests, and they reviewed mine.',
+    ],
+    stack: ['Vue 3', 'TypeScript', 'Pinia', 'Quasar', 'Rust', 'Actix-web', 'SQLite', 'Playwright', 'Azure DevOps'],
+    codeNote: 'Internal project: no code, screenshots or internal details are published.',
+    photo: { file: '/img/projects/photo-defence-forces-internship.jpg', author: 'Ries Bosch', url: 'https://unsplash.com/photos/a-couple-of-military-radio-equipment-sitting-on-top-of-a-wooden-table-1aVtUe5E5aw', site: 'Unsplash' },
+    screenshots: [],
+  },
+  {
     slug: 'bill-watcher',
     hue: 'green',
     title: 'Bill Watcher',
-    group: 'now',
-    highlights: [
-      'Reads bills with an AI model',
-      'Checks that the numbers add up',
-      'Grades each AI model on test bills',
-    ],
+    group: 'software',
     summary:
       'A service I’m building that reads household and small-business bills and will warn you when they change.',
     context: 'My next product · no customer screens yet · solo developer',
@@ -158,9 +173,10 @@ export const projects: Project[] = [
     problem: 'Bills change quietly. A new fee or a higher price is easy to miss when nobody reads the small print.',
     built: [
       'Reads a bill with an AI model and checks that the numbers add up before anything is trusted.',
-      'Scores each AI model on the same test bills, so I pick the model on results.',
-      'Accounts with sign-in, and a web app you can install on a phone.',
-      'Automatic checks on every push, and the server setup scripted for a European host.',
+      'Scores each AI model on the same test bills, so I can choose one by its results.',
+      'The server can create accounts, but a new user can’t sign in yet: the sign-in page and the e-mail that confirms the address are still missing.',
+      'The web app installs on a phone, but for now it only shows if the server is up.',
+      'Automatic checks on every pull request. The setup for a European server is written, but hasn’t run there yet.',
     ],
     next: [
       'The customer screens: upload a bill and see what changed.',
@@ -173,52 +189,58 @@ export const projects: Project[] = [
     screenshots: [],
   },
   {
-    slug: 'portfolio-website',
+    slug: 'achiral-nurse-assistant',
     hue: 'gold',
-    title: 'This website',
-    group: 'now',
+    title: 'aChiral Nurse Assistant',
+    group: 'software',
     summary:
-      'The site you are on now, made with Vue 3 and TypeScript. Every page also works without JavaScript.',
-    context: 'Personal project · 2026 · solo developer',
+      'An AI chat assistant that gives nurses a patient’s data and the right help guide for the hospital’s software, in English, French and Italian.',
+    context:
+      'Erasmus+ internship · Techdgiteasy, San Cataldo, Italy · April–May 2026 · working language English',
+    problemMark: 'the right help guide, fast',
+    problem:
+      'A nurse needs a patient’s vital signs and the right help guide, fast. The company wondered if ' +
+      'an AI chat could give both.',
     built: [
-      'All projects come from one data file. The cards, the overview pages and each project page are made from it.',
-      'The build writes every page out as plain HTML first. The text is there before any JavaScript runs, and a shared link shows the right title.',
+      'I took it from an idea to a working prototype during the internship.',
+      'A nurse picks a patient and asks. The page gets the record from a test database and sends it through Flowise to a Groq model, which answers in plain language. All the patients are made up.',
+      'RAG search (the model looks up relevant text before answering) with Pinecone and Gemini text embeddings over the help guides for the hospital’s software.',
+      'Interface designed in Figma and built in HTML, CSS and JavaScript, fully translated into English, French and Italian so staff can use it in their own language.',
     ],
     proof: [
-      'GitHub Actions type-checks, builds and publishes the site on every push to main.',
-      'If I mistype a field in the data file, TypeScript stops the build before a broken page goes live.',
+      'My first version was one big file. I split it into modules: API, UI, app logic, config, guides and translations.',
+      'I fixed the bugs that turned up while doing that.',
+      'Wrote a workflow diagram, a role-based access matrix and a code analysis report.',
     ],
-    stack: ['Vue 3', 'TypeScript', 'Vue Router', 'Vite', 'GitHub Actions', 'GitHub Pages'],
-    code: 'https://github.com/EdMuoni/EdMuoni.github.io',
+    next: [
+      'The prototype fed the model data two ways at once, from the database and through RAG search, and they got in each other’s way. Next time I’d take patient data only from the database and use vector search only for the guides.',
+    ],
+    stack: ['Flowise', 'Groq LLM', 'Pinecone', 'Gemini embeddings', 'JavaScript', 'HTML / CSS', 'json-server', 'Figma'],
+    code: 'https://github.com/EdMuoni/aChiral-Nurse-Assistant',
+    codeNote: 'The public copy leaves out the company’s server address.',
     screenshots: [
       {
-        src: '/og-image.jpg',
-        width: 1200,
-        height: 630,
-        alt: 'The top of this site’s home page: my name, a short intro and Ohm the mascot.',
+        src: '/img/projects/achiral-flowchart.jpg',
+        width: 1600,
+        height: 1119,
+        alt: 'The assistant’s flowchart: how a nurse’s question goes to the patient data or the help guide and back as an answer.',
+        caption: 'The plan I drew first. The permission check, the messages to staff and the audit log in it were not built.',
       },
     ],
   },
-
-  // ---------------------------------------------------------------- Finished work
   {
     slug: 'panel-calculator-thesis',
     hue: 'green',
     title: 'Electrical Panel and Supplies Component Calculator',
-    group: 'finished',
-    highlights: [
-      'Works out a building’s breakers and cable',
-      'Picks the cheapest suitable part in stock',
-      'Tested on every push, security included',
-    ],
+    group: 'software',
     summary:
       'My diploma thesis: a web app that turns basic building data into a priced list of electrical panel components.',
     context:
-      'Diploma thesis (ElektriKalkulaator) · Tallinna Tehnoloogiakolledž, 2026 · supervisor Kalle Olumets',
+      'Diploma thesis (ElektriKalkulaator) · Tallinna Tehnoloogiakolledž, 2026',
     problemMark: 'do the routine part reliably',
     problem:
       'An estimator needs time and a good knowledge of the wiring standard to price the parts for an ' +
-      'electrical panel. My thesis asked if a web app could do the routine part reliably, from a real ' +
+      'electrical panel. My thesis asked if a web app could do the routine part reliably, from a ' +
       'product catalogue.',
     built: [
       'A web app that groups the building’s loads into circuits the way designers usually do, and picks the cheapest suitable breaker and cable that is in stock.',
@@ -229,9 +251,9 @@ export const projects: Project[] = [
       'Unit and integration tests run in GitHub Actions on every push.',
       'Security tests for authentication, CSRF, open redirects and input validation.',
       'Split into layers (Core, Data, ApplicationServices, Web, Tests), so the calculation rules can be tested on their own.',
-      'The code is public, and the changelog says why each change was made.',
+      'The code is public.',
     ],
-    next: ['This became VoltVibe: see “Now building”.'],
+    next: ['This became VoltVibe.'],
     stack: [
       'ASP.NET Core 9 MVC',
       'EF Core 9',
@@ -255,7 +277,7 @@ export const projects: Project[] = [
         width: 1800,
         height: 1120,
         alt: 'Four boxes from top to bottom: the web project, ApplicationServices, Data and Core, with arrows pointing down, and Tests beside them.',
-        caption: 'Four layers. The web project calculates nothing itself.',
+        caption: 'Four layers. The calculation rules are not in the web project, it only adds up totals.',
       },
       {
         src: '/img/projects/thesis-stock-warning.jpg',
@@ -283,85 +305,36 @@ export const projects: Project[] = [
         width: 1200,
         height: 1600,
         alt: 'A flowchart from the form, through the calculation rules, circuits, breaker and cable, to the bill of materials.',
-        caption: 'How one calculation runs.',
+        caption: 'How one calculation runs. The divisors, 8 for lights and 6 for sockets, are written into the code.',
       },
     ],
   },
   {
-    slug: 'achiral-nurse-assistant',
+    slug: 'portfolio-website',
     hue: 'gold',
-    title: 'aChiral Nurse Assistant',
-    group: 'finished',
-    highlights: [
-      'Patient data and care guides in one chat',
-      'Looks up the nursing guide before answering',
-      'English, French and Italian interface',
-    ],
+    title: 'This website',
+    group: 'software',
     summary:
-      'An AI chat assistant that gives nurses a patient’s data and the right care guide, in English, French and Italian.',
-    context:
-      'Erasmus+ internship · Techdgiteasy, San Cataldo, Italy · April–May 2026 · working language English',
-    problemMark: 'the right care guide, fast',
-    problem:
-      'A nurse needs a patient’s vital signs and the right care guide, fast. The company wondered if ' +
-      'an AI chat could give both.',
+      'The site you are on now, made with Vue 3 and TypeScript. Every page can also be read without JavaScript.',
+    context: 'Personal project · 2026 · solo developer',
     built: [
-      'I took it from an idea to a working prototype during the internship.',
-      'A nurse picks a patient and asks. A Flowise agent fetches the records from a test database, and a Groq model answers in plain language.',
-      'RAG search (the model looks up relevant text before answering) with Pinecone and Gemini text embeddings over the nursing guide.',
-      'Interface designed in Figma and built in HTML, CSS and JavaScript, fully translated into English, French and Italian so staff can use it in their own language.',
+      'All projects come from one data file. The cards, the overview pages and each project page are made from it.',
+      'The build writes every page out as plain HTML first. The text is there before any JavaScript runs, and a shared link shows the right title.',
     ],
     proof: [
-      'My first version was one big file. I split it into modules: API, UI, app logic, config, guides and translations.',
-      'I fixed the bugs that turned up while doing that.',
-      'Wrote a workflow diagram, a role-based access matrix and a code analysis report.',
+      'GitHub Actions type-checks, builds and publishes the site on every push to main.',
+      'If I mistype a field in the data file, TypeScript stops the build before a broken page goes live.',
     ],
-    next: [
-      'The prototype fed the model data two ways at once, from the database and through RAG search, and they got in each other’s way. Next time I’d take patient data only from the database and use vector search only for the guides.',
-    ],
-    stack: ['Flowise', 'Groq LLM', 'Pinecone', 'Gemini embeddings', 'JavaScript', 'HTML / CSS', 'json-server', 'Figma'],
-    code: 'https://github.com/EdMuoni/aChiral-Nurse-Assistant',
-    codeNote: 'The public copy leaves out the company’s server address and its user-guide texts.',
+    stack: ['Vue 3', 'TypeScript', 'Vue Router', 'Vite', 'GitHub Actions', 'GitHub Pages'],
+    code: 'https://github.com/EdMuoni/EdMuoni.github.io',
     screenshots: [
       {
-        src: '/img/projects/achiral-flowchart.jpg',
-        width: 1600,
-        height: 1119,
-        alt: 'The assistant’s flowchart: how a nurse’s question goes to the patient data or the care guide and back as an answer.',
-        caption: 'The flowchart I drew for the assistant.',
+        src: '/og-image.jpg',
+        width: 1200,
+        height: 630,
+        alt: 'The top of this site’s home page: my name, a short intro and Ohm the mascot.',
       },
     ],
-  },
-  {
-    slug: 'defence-forces-internship',
-    hue: 'green',
-    title: 'Messaging app for military personnel (KOLT-chat)',
-    group: 'finished',
-    highlights: [
-      'Took tickets in Vue 3 and Rust',
-      'Tracked down and blocked a race condition',
-      'A Playwright test keeps it fixed',
-    ],
-    summary:
-      'Full-stack work in a team building a messaging app for military personnel, with a Vue 3 front end and a Rust back end.',
-    context: 'Software Development Intern, full-stack · Estonian Defence Forces · June–September 2026',
-    problemMark: 'could run twice at the same time',
-    problem:
-      'The team’s messaging app had a race condition: the same action could run twice at the same time.',
-    built: [
-      'I fixed the race condition with a guard that stops a second run, then fired the same request at it many times, fast.',
-      'I tracked down state bugs in Vue DevTools by comparing the store before and after an action.',
-      'When a security policy blocked a library, I got the development container working again.',
-    ],
-    proof: [
-      'I wrote a Playwright end-to-end test for the race condition.',
-      'Daily grooming at 8:50. Every ticket went through its own branch, a pull request and a review before it reached main.',
-      'I reviewed other people’s pull requests, and they reviewed mine.',
-    ],
-    stack: ['Vue 3', 'TypeScript', 'Pinia', 'Quasar', 'Rust', 'Actix-web', 'SQLite', 'Playwright', 'Azure DevOps'],
-    codeNote: 'Internal project: no code, screenshots or internal details are published.',
-    photo: { file: '/img/projects/photo-defence-forces-internship.jpg', author: 'Ries Bosch', url: 'https://unsplash.com/photos/a-couple-of-military-radio-equipment-sitting-on-top-of-a-wooden-table-1aVtUe5E5aw', site: 'Unsplash' },
-    screenshots: [],
   },
 
   // ---------------------------------------------------------------- School projects, by course
@@ -679,16 +652,12 @@ export const hueOf = (project: Project): Hue =>
 
 /** Where each group's projects are listed, for headings and "back" links. */
 export const groups: Record<ProjectGroup, { label: string; to: string }> = {
-  now: { label: 'Now building', to: '/now-building' },
-  finished: { label: 'Finished work', to: '/work' },
+  software: { label: 'Software', to: '/software' },
   school: { label: 'School projects', to: '/school' },
 }
 
 /** The address of a project's own page. */
 export const projectPath = (project: Project) => `/projects/${project.slug}`
-
-/** The large projects on an overview page: the ones told as a full case study. */
-export const isCaseStudy = (project: Project) => Boolean(project.problem)
 
 export function projectsIn(group: ProjectGroup): Project[] {
   return projects.filter((project) => project.group === group)

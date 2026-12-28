@@ -1,0 +1,88 @@
+<script setup lang="ts">
+import { onBeforeUnmount, onMounted, ref, watch } from 'vue'
+import { motionAllowed, useMotion } from '@/composables/useMotion'
+
+// A silent recording of the real VoltVibe. It plays once by itself when it is in view, unless animations are
+// off or the visitor saves data. The browser's own buttons always work, also without JavaScript.
+const video = ref<HTMLVideoElement | null>(null)
+const { motionOn } = useMotion()
+let observer: IntersectionObserver | undefined
+let inView = false
+let finished = false // it reached its end, or the visitor paused it: from then on the buttons decide
+let pausing = false // the next pause is ours
+
+function update() {
+  const el = video.value
+  if (!el) return
+  const saveData = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData
+  if (inView && motionAllowed()) {
+    // A browser may refuse to start it. Then it waits for a click.
+    if (!finished && !saveData) el.play().catch(() => {})
+  } else if (!el.paused) {
+    pausing = true
+    el.pause()
+  }
+}
+
+function onPause() {
+  if (!pausing) finished = true
+  pausing = false
+}
+
+onMounted(() => {
+  if (!video.value || !('IntersectionObserver' in window)) return
+  observer = new IntersectionObserver(
+    ([entry]) => {
+      inView = !!entry?.isIntersecting
+      // With animations off, scrolling to it must not stop a video the visitor started.
+      if (!inView || motionAllowed()) update()
+    },
+    { threshold: 0.5 },
+  )
+  observer.observe(video.value)
+})
+onBeforeUnmount(() => observer?.disconnect())
+watch(motionOn, update)
+</script>
+
+<template>
+  <figure>
+    <video
+      ref="video"
+      src="/video/voltvibe.mp4"
+      poster="/img/voltvibe-recording.webp"
+      width="1120"
+      height="1400"
+      controls
+      muted
+      playsinline
+      preload="none"
+      aria-label="VoltVibe in use: a house with 5 rooms, 20 sockets, 12 lights and an electric cooker goes in, and a list of breakers and cable with prices comes out, 669,10 € in total. No sound."
+      @pause="onPause"
+    ></video>
+    <figcaption><slot /></figcaption>
+  </figure>
+</template>
+
+<style scoped>
+/* No bigger than this, or a phone lying down never shows the half of it that starts it. */
+figure {
+  max-width: 440px;
+  margin: 0;
+}
+
+video {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--accent);
+  border-radius: 14px;
+  background: #0f1513;
+}
+
+figcaption {
+  margin-top: 8px;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+</style>

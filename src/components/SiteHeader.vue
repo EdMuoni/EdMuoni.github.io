@@ -8,9 +8,8 @@ import { profile } from '@/data/profile'
 // Menu order.
 const pages = [
   { to: '/', label: 'About Me' },
+  { to: '/software', label: 'Software' },
   { to: '/what-i-bring', label: 'What I bring' },
-  { to: '/now-building', label: 'Now building' },
-  { to: '/work', label: 'Finished work' },
   { to: '/school', label: 'School projects' },
   { to: '/electrical-work', label: 'Electrical' },
 ]

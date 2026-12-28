@@ -12,6 +12,7 @@ const dist = join(root, 'dist')
 
 // Same shapes as in src/entry-server.ts (this script loads the built JS, not the TS source).
 interface RenderedPage {
+  path: string
   html: string
   title: string
   description: string
@@ -61,6 +62,7 @@ function fillTemplate(page: RenderedPage, url: string): string {
   html = replaceOrFail(html, /(<meta property="og:title" content=")[^"]*(")/, title, 'og:title')
   html = replaceOrFail(html, /(<meta property="og:description" content=")[^"]*(")/, description, 'og:description')
   html = replaceOrFail(html, /(<meta property="og:url" content=")[^"]*(")/, url, 'og:url')
+  html = replaceOrFail(html, /(<link rel="canonical" href=")[^"]*(")/, url, 'the canonical link')
   return html
 }
 
@@ -73,7 +75,7 @@ for (const address of server.addresses) {
   const page = await server.render(address)
   const isHome = address === '/'
   const file = isHome ? join(dist, 'index.html') : join(dist, address, 'index.html')
-  write(file, fillTemplate(page, isHome ? `${SITE_URL}/` : `${SITE_URL}${address}/`))
+  write(file, fillTemplate(page, isHome ? `${SITE_URL}/` : `${SITE_URL}${page.path}/`))
 }
 
 write(join(dist, '404.html'), fillTemplate(await server.render('/404'), `${SITE_URL}/404`))

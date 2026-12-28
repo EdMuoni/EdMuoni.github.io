@@ -13,7 +13,7 @@ const roles = [
   },
   {
     title: 'AI Integrator',
-    text: 'A nurse asks in English, French or Italian. The AI answers from the patient data and the care guide.',
+    text: 'A nurse asks in English, French or Italian. The AI answers from the patient’s data and the help guides.',
     to: '/projects/achiral-nurse-assistant',
     link: 'See the nurse assistant',
     icon: 'chip',
@@ -21,7 +21,7 @@ const roles = [
   },
   {
     title: 'QA Tester',
-    text: 'I blocked a race condition in a team’s app. My Playwright test makes sure it stays blocked.',
+    text: 'I blocked a race condition in a team’s app, then wrote a Playwright test that checks it.',
     to: '/projects/defence-forces-internship',
     link: 'See the internship',
     icon: 'check',

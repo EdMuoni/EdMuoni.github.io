@@ -5,9 +5,11 @@ import { renderToString } from 'vue/server-renderer'
 import { createApp } from './app'
 import { projectPath, projects } from './data/projects'
 import { titleAndDescription } from './router'
-import { pages } from './router/pages'
+import { movedToSoftware, pages } from './router/pages'
 
 export interface RenderedPage {
+  /** Where the address leads: an old one ends up at its new page. */
+  path: string
   html: string
   title: string
   description: string
@@ -16,6 +18,7 @@ export interface RenderedPage {
 export const addresses: string[] = [
   ...Object.values(pages).map((page) => page.path),
   ...projects.map(projectPath),
+  ...movedToSoftware,
 ]
 
 export async function render(url: string): Promise<RenderedPage> {
@@ -23,6 +26,7 @@ export async function render(url: string): Promise<RenderedPage> {
   await router.push(url)
   await router.isReady()
   const html = await renderToString(app)
+  const { path } = router.currentRoute.value
   const { title, description } = titleAndDescription(router.currentRoute.value)
-  return { html, title, description }
+  return { path, html, title, description }
 }

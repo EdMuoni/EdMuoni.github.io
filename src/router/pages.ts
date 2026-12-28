@@ -19,15 +19,11 @@ export const pages = {
     title: 'What I bring · Edgar Muoni',
     description: 'My strengths, skills, work history and education.',
   },
-  nowBuilding: {
-    path: '/now-building',
-    title: 'Now building · Edgar Muoni',
-    description: 'VoltVibe, a web shop growing from my thesis, and Bill Watcher, which reads bills.',
-  },
-  work: {
-    path: '/work',
-    title: 'Finished work · Edgar Muoni',
-    description: 'My diploma thesis, an AI assistant for nurses and my internship with the Defence Forces.',
+  software: {
+    path: '/software',
+    title: 'Software · Edgar Muoni',
+    description:
+      'VoltVibe on video, a working calculator to try, how a request runs through the app, the problems I ran into and my main projects.',
   },
   school: {
     path: '/school',
@@ -41,3 +37,6 @@ export const pages = {
     description: 'My own photos from my years as an electrician, and how that work led to VoltVibe.',
   },
 } satisfies Record<string, PageInfo>
+
+/** Two older pages that are now part of Software. Their addresses still open it. */
+export const movedToSoftware = ['/now-building', '/work']
