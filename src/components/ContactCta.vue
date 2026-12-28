@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { contactLinks } from '@/data/profile'
+import { contactLinks, cvFile } from '@/data/profile'
 
 // The closing block on a page: one sentence and the ways to reach me.
 withDefaults(defineProps<{ heading?: string }>(), {
@@ -22,6 +22,7 @@ withDefaults(defineProps<{ heading?: string }>(), {
           <a :href="link.href">{{ link.detail }}</a>
         </li>
       </ul>
+      <p class="btn-row cv"><a :href="cvFile" class="btn" download>Download my CV</a></p>
     </div>
   </section>
 </template>
@@ -67,6 +68,10 @@ withDefaults(defineProps<{ heading?: string }>(), {
 .label {
   font-size: 0.95rem;
   color: var(--muted);
+}
+
+.cv {
+  margin: 24px 0 0;
 }
 
 .contact-list a {
