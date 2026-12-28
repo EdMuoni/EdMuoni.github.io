@@ -98,10 +98,11 @@ export function createAppRouter(): Router {
       },
     ],
     // New pages start at the top, Back restores the old position.
-    scrollBehavior(to, _from, savedPosition) {
-      if (savedPosition) return savedPosition
-      if (to.hash) return { el: to.hash, top: 96 }
-      return { top: 0 }
+    async scrollBehavior(to, _from, savedPosition) {
+      if (!savedPosition && !to.hash) return { top: 0 }
+      // Wait until the old page has faded out (App.vue): the window can't scroll further than that page is long.
+      while (document.querySelector('.page-leave-active')) await new Promise(requestAnimationFrame)
+      return savedPosition ?? { el: to.hash, top: 96 }
     },
   })
 
