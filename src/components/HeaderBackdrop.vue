@@ -44,8 +44,14 @@ onMounted(() => {
 onBeforeUnmount(() => observer?.disconnect())
 watch(motionOn, decide)
 
+// A video that was taken off the page (animations off) can still finish loading. That one doesn't count.
+function showVideo(event: Event) {
+  if ((event.target as Element).isConnected) ready.value = true
+}
+
+// Names what shows: the photo stays until the video can play, or for good if it never loads.
 const credit = computed(() =>
-  playVideo.value && props.photo.video
+  ready.value && props.photo.video
     ? { kind: 'Video', author: props.photo.video.author, url: props.photo.video.url, site: 'Pexels', home: 'https://www.pexels.com/' }
     : { kind: 'Photo', author: props.photo.author, url: withReferral(props.photo.url), site: 'Unsplash', home: withReferral('https://unsplash.com/') },
 )
@@ -74,7 +80,7 @@ const credit = computed(() =>
       muted
       loop
       playsinline
-      @canplay="ready = true"
+      @canplay="showVideo"
     ></video>
     <span class="backdrop-shade"></span>
   </div>

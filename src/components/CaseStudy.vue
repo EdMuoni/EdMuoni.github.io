@@ -1,7 +1,8 @@
 <script setup lang="ts">
 import { computed } from 'vue'
+import { useTheme } from '@/composables/useTheme'
 import { creditUrl } from '@/data/photos'
-import type { Project } from '@/data/projects'
+import type { Project, Screenshot } from '@/data/projects'
 import ProjectCover from './ProjectCover.vue'
 import ThemedImage from './ThemedImage.vue'
 
@@ -12,6 +13,10 @@ const props = defineProps<{ project: Project }>()
 
 const first = computed(() => props.project.screenshots[0])
 const rest = computed(() => props.project.screenshots.slice(1))
+
+// A click opens the picture that shows: the dark one in the dark theme, if there is one.
+const { theme } = useTheme()
+const fullSize = (shot: Screenshot) => (theme.value === 'dark' && shot.srcDark) || shot.src
 
 // shortcut: a tile's icon is guessed from its words; add an icon field to proof if one comes out wrong.
 const icons: [match: RegExp, icon: string][] = [
@@ -29,7 +34,7 @@ const iconFor = (item: string) => icons.find(([match]) => match.test(item))?.[1]
     <div v-reveal class="built-row">
       <figure class="built-pic">
         <!-- Opens the picture full size, so small text in a screenshot can be read. -->
-        <a v-if="first" :href="first.src" class="zoom offset-pic"><ThemedImage :shot="first" loading="eager" /></a>
+        <a v-if="first" :href="fullSize(first)" class="zoom offset-pic"><ThemedImage :shot="first" loading="eager" /></a>
         <div v-else class="offset-pic"><ProjectCover :project="project" /></div>
         <figcaption v-if="first?.caption">{{ first.caption }}</figcaption>
         <figcaption v-else-if="!first && project.photo">
@@ -102,7 +107,7 @@ const iconFor = (item: string) => icons.find(([match]) => match.test(item))?.[1]
 
     <div v-if="rest.length" class="shots">
       <figure v-for="(shot, i) in rest" :key="shot.src" v-reveal="i">
-        <a :href="shot.src" class="zoom"><ThemedImage :shot="shot" /></a>
+        <a :href="fullSize(shot)" class="zoom"><ThemedImage :shot="shot" /></a>
         <figcaption v-if="shot.caption">{{ shot.caption }}</figcaption>
       </figure>
     </div>
