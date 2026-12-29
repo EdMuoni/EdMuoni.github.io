@@ -1,6 +1,7 @@
 // Last build step: renders every page to HTML and writes it to dist/<address>/index.html,
 // so GitHub Pages serves real files (200, not 404) and the text works without JavaScript.
 
+import { createHash } from 'node:crypto'
 import { mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { dirname, join, resolve } from 'node:path'
 import { pathToFileURL } from 'node:url'
@@ -37,9 +38,33 @@ const fontLinks = preloadFonts.map((name) => {
   return `<link rel="preload" href="/assets/${file}" as="font" type="font/woff2" crossorigin>`
 })
 
-const template = readFileSync(join(dist, 'index.html'), 'utf8').replace(
-  '</head>',
-  `  ${fontLinks.join('\n    ')}\n  </head>`,
+// Browsers read every line end as \n, so the script fingerprints below must be made from the same text.
+const builtPage = readFileSync(join(dist, 'index.html'), 'utf8').replaceAll('\r\n', '\n')
+
+// Security policy: the browser runs and loads only this site's own files, plus the small script in index.html, which
+// it knows by its fingerprint. Something from another site (a video, a font) is blocked until it is allowed here.
+const withoutComments = builtPage.replace(/<!--[\s\S]*?-->/g, '')
+const ownScripts = [...withoutComments.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(
+  ([, code]) => `'sha256-${createHash('sha256').update(code!).digest('base64')}'`,
+)
+if (!ownScripts.length) throw new Error('prerender: could not find the inline <script> in dist/index.html')
+const policy = [
+  "default-src 'self'",
+  `script-src 'self' ${ownScripts.join(' ')}`,
+  "style-src 'self' 'unsafe-inline'", // the animations use style="..."
+  // data: is a file written into the code. Vite does that with small ones, Safari 14 with its video buttons.
+  "img-src 'self' data:",
+  "font-src 'self' data:",
+  "object-src 'none'",
+  "base-uri 'none'",
+  "form-action 'none'",
+].join('; ')
+
+const template = replaceOrFail(
+  builtPage.replace('</head>', `  ${fontLinks.join('\n    ')}\n  </head>`),
+  /(<meta charset="UTF-8">)(\n)/,
+  `\n    <meta http-equiv="Content-Security-Policy" content="${policy}">`,
+  'the charset tag',
 )
 
 function escapeHtml(text: string): string {
