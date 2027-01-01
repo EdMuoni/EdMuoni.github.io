@@ -26,6 +26,7 @@ function applyMotion(on: boolean) {
 // Starts as true to match the pre-rendered HTML; the real value is read in onMounted.
 const motionOn = ref(true)
 let followingSystem = false
+let chosenDuringVisit = false
 
 // Share one motion preference across components, while listening to the system only once.
 export function useMotion() {
@@ -38,13 +39,14 @@ export function useMotion() {
       followingSystem = true
       // Apply the new system motion setting only if the visitor has not chosen one explicitly.
       window.matchMedia(reduceQuery).addEventListener('change', (event) => {
-        if (storedChoice() === null) applyMotion(!event.matches)
+        if (!chosenDuringVisit && storedChoice() === null) applyMotion(!event.matches)
       })
     }
   })
 
   // Flip the current setting and try to remember it; the button still works if storage is blocked.
   function toggle() {
+    chosenDuringVisit = true
     applyMotion(!motionOn.value)
     try {
       localStorage.setItem(STORAGE_KEY, motionOn.value ? 'on' : 'off')

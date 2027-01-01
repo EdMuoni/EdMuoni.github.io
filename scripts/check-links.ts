@@ -80,6 +80,14 @@ function readPage(file: string, dist: string, site: URL): Page {
           for (const value of srcsetUrls(srcset)) page.references.push({ value, kind: 'image' })
         }
       }
+      if (['video', 'audio', 'source', 'track'].includes(element.tag)) {
+        const src = attributes.get('src')
+        if (src) page.references.push({ value: src, kind: 'media' })
+      }
+      if (element.tag === 'video') {
+        const poster = attributes.get('poster')
+        if (poster) page.references.push({ value: poster, kind: 'image' })
+      }
       visit(element.children)
     }
   }

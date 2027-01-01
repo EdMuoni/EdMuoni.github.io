@@ -100,9 +100,11 @@ watch([active, index], () => (active.value ? play().catch(() => {}) : stop()))
 let observer: IntersectionObserver | undefined
 // Once the stage exists, track whether Ohm is visible so the animation can pause off screen.
 onMounted(() => {
+  // Without an observer, leave the still picture in place rather than start an animation off screen.
+  if (!('IntersectionObserver' in window) || !stage.value) return
   // Store whether the observed stage intersects the visible screen.
   observer = new IntersectionObserver(([entry]) => (onScreen.value = !!entry?.isIntersecting))
-  observer.observe(stage.value!)
+  observer.observe(stage.value)
 })
 
 // Release the observer and players when the component leaves the page.

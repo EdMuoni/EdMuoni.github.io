@@ -59,6 +59,19 @@ test('rejects broken internal links, anchors, images and srcset candidates', () 
   })
 })
 
+// Check both a video's own file and poster, plus audio and nested media sources.
+test('rejects missing local media and accepts files that exist', () => {
+  fixture((dist) => {
+    writeFileSync(join(dist, 'index.html'), '<video src="/missing.mp4" poster="/missing.jpg"><source src="/missing.webm"></video><audio src="/missing.mp3"></audio>')
+    assert.throws(() => checkLinks(dist, 'https://edmuoni.github.io'), (error: Error) => {
+      for (const name of ['missing.mp4', 'missing.jpg', 'missing.webm', 'missing.mp3']) assert.ok(error.message.includes(name), name)
+      return true
+    })
+    for (const name of ['missing.mp4', 'missing.jpg', 'missing.webm', 'missing.mp3']) writeFileSync(join(dist, name), 'fixture')
+    assert.doesNotThrow(() => checkLinks(dist, 'https://edmuoni.github.io'))
+  })
+})
+
 // Build a temporary page with malformed addresses and require both errors in the report.
 test('rejects invalid URLs and invalid percent-encoding', () => {
   // Use an isolated temporary site so the malformed links cannot affect other tests.

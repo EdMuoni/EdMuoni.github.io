@@ -10,7 +10,7 @@ import { groups } from '@/data/projects'
 // One project's own page, e.g. /projects/voltvibe. Everything on it comes from src/data/projects.ts.
 const route = useRoute()
 
-// The router only opens this page for a slug that exists (see beforeEnter in router/index.ts).
+// The router checks every project address before opening this page (see router/index.ts).
 const project = computed(() => findProject(String(route.params.slug))!)
 // Find the overview page for this project's group so the back link leads to the right list.
 const overview = computed(() => groups[project.value.group])

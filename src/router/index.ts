@@ -85,16 +85,6 @@ export function createAppRouter(): Router {
         component: () => import('@/views/ProjectView.vue'),
         // Title and description come from the project (see titleAndDescription).
         meta: notFound,
-        // Unknown slug: show the 404 view but keep the typed address.
-        beforeEnter: (to) =>
-          findProject(String(to.params.slug))
-            ? true
-            : {
-                name: 'not-found',
-                params: { pathMatch: to.path.substring(1).split('/') },
-                query: to.query,
-                hash: to.hash,
-              },
       },
       {
         path: '/:pathMatch(.*)*',
@@ -111,6 +101,12 @@ export function createAppRouter(): Router {
       while (document.querySelector('.page-leave-active')) await new Promise(requestAnimationFrame)
       return savedPosition ?? { el: to.hash, top: 96 }
     },
+  })
+
+  // Check every project navigation, including changes between slugs on the same route.
+  router.beforeEach((to) => {
+    if (to.name !== 'project' || findProject(String(to.params.slug))) return true
+    return { name: 'not-found', params: { pathMatch: to.path.substring(1).split('/') }, query: to.query, hash: to.hash }
   })
 
   // Update the tab title and the page's address in the browser. Pre-rendering writes them into the HTML instead.

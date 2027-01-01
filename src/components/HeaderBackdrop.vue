@@ -22,15 +22,22 @@ const ready = ref(false)
 const box = ref<HTMLElement | null>(null)
 let near = !props.below
 let observer: IntersectionObserver | undefined
+let widthQuery: MediaQueryList | undefined
 const { motionOn } = useMotion()
 // Recheck the screen, data and motion settings; until video is ready the photo remains visible.
 function decide() {
-  ready.value = false
-  playVideo.value =
-    near && !!props.photo.video && motionAllowed() && !dataSaverEnabled() && window.matchMedia('(min-width: 900px)').matches
+  const shouldPlay = near && !!props.photo.video && motionAllowed() && !dataSaverEnabled() && !!widthQuery?.matches
+  if (shouldPlay !== playVideo.value) {
+    ready.value = false
+    playVideo.value = shouldPlay
+  }
 }
 // After mounting, watch a below-the-fold backdrop or decide immediately for an initial header.
 onMounted(() => {
+  if (props.photo.video) {
+    widthQuery = window.matchMedia('(min-width: 900px)')
+    widthQuery.addEventListener('change', decide)
+  }
   if (!near && box.value && 'IntersectionObserver' in window) {
     observer = new IntersectionObserver(
       // Once the backdrop approaches the viewport, stop watching and reconsider video playback.
@@ -47,8 +54,11 @@ onMounted(() => {
   } else near = true
   decide()
 })
-// Stop watching when this backdrop leaves the page.
-onBeforeUnmount(() => observer?.disconnect())
+// Stop watching the element and screen width when this backdrop leaves the page.
+onBeforeUnmount(() => {
+  observer?.disconnect()
+  widthQuery?.removeEventListener('change', decide)
+})
 watch(motionOn, decide)
 
 // A video that was taken off the page (animations off) can still finish loading. That one doesn't count.

@@ -37,11 +37,11 @@ onMounted(() => {
   observer = new IntersectionObserver(
     // Update playback when the visible half of the video enters or leaves the screen.
     ([entry]) => {
-      inView = !!entry?.isIntersecting
-      // With animations off, scrolling to it must not stop a video the visitor started.
-      if (!inView || motionAllowed()) update()
+      inView = !!entry?.isIntersecting && entry.intersectionRatio >= 0.5
+      // With animations off, only leaving the screen stops a video the visitor started.
+      if (!entry?.isIntersecting || motionAllowed()) update()
     },
-    { threshold: 0.5 },
+    { threshold: [0, 0.5] },
   )
   observer.observe(video.value)
 })

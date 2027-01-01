@@ -13,6 +13,7 @@ export function validateProjects(projects: readonly ProjectToValidate[]): void {
   const slugs = new Set<string>()
   for (const project of projects) {
     if (!project.slug || slugs.has(project.slug)) throw new Error(`missing or duplicate project slug: ${project.slug}`)
+    if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(project.slug)) throw new Error(`invalid project slug: ${project.slug}`)
     slugs.add(project.slug)
     if (project.group === 'school' && !project.course) throw new Error(`no course for school project: ${project.slug}`)
     if (project.problemMark && !project.problem?.includes(project.problemMark)) {

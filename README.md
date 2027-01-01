@@ -21,10 +21,12 @@ npm run dev          # http://localhost:5173
 npm test             # check the calculator, project data and link checker
 npm run build        # type check, test, build and pre-render into dist/
 npm run test:rendered # check the generated pages after a build
+npx playwright install chromium # once, to install the test browser
+npm run test:browser  # test interactions against the built site
 npm run preview      # serve the finished build
 ```
 
-On Windows PowerShell use `npm.cmd` if `npm` is blocked by the execution policy.
+On Windows PowerShell use `npm.cmd` and `npx.cmd` if PowerShell blocks the scripts.
 
 ## Where things are
 
@@ -43,16 +45,17 @@ On Windows PowerShell use `npm.cmd` if `npm` is blocked by the execution policy.
 - `src/router/` decides which address shows which page. `pages.ts` lists the main pages.
 - `src/styles/` has the colours, fonts and animations.
 - `scripts/prerender.ts` writes every page out as HTML during the build.
-- `scripts/check-links.ts` checks links and pictures in that generated HTML.
+- `scripts/check-links.ts` checks links, pictures and media in that generated HTML.
+- `scripts/browser.test.mjs` checks navigation, motion preferences and media behavior in Chromium.
 - `public/` has the downloadable IT CV and the Estonian and English electrician CV PDFs.
   The electrician links are in `src/views/ElectricalView.vue`; check personal details before replacing a PDF.
 
 To add a project, add it to `src/data/projects.ts`. Its place on the Software or
 School projects page and its own page are created from that. A project can also provide an optional
 `architecture` section, displayed as an ordered explanation on its own page. The build rejects
-missing or duplicate project slugs, missing school courses, invalid highlights and missing pictures.
-GitHub Actions runs tests, type checking, the pre-render build and generated-page checks as separate
-steps before deployment.
+missing, malformed or duplicate project slugs, missing school courses, invalid highlights and missing pictures.
+GitHub Actions runs tests, type checking, the pre-render build, generated-page checks and browser tests
+as separate steps before deployment.
 
 ## Pre-rendering
 
@@ -61,7 +64,7 @@ each page to `dist/` as a finished HTML file (`dist/software/index.html` and so 
 text is in the page even without JavaScript, GitHub Pages answers every address with "200 OK", and
 shared links show the right title. In the browser Vue then takes over the HTML that is already there.
 
-The build checks internal links, HTML anchors, images and image `srcset` files in the generated pages.
+The build checks internal links, HTML anchors, images, image `srcset` files, media files and video posters in the generated pages.
 It stops if a checked target is missing, including a difference in letter case. It does not check outside
 sites, links created later by JavaScript, or files referenced only by CSS. Four school projects are
 separate GitHub Pages sites on the same domain; their exact addresses are listed as exceptions in

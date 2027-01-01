@@ -93,17 +93,18 @@ async function start() {
 let observer: IntersectionObserver | undefined
 // On return visits show the ending; otherwise start only after the captions reach the screen.
 onMounted(() => {
-  if (played) state.value = 'end'
+  if (played || !('IntersectionObserver' in window)) state.value = 'end'
+  if (!('IntersectionObserver' in window) || !words.value) return
   // In view means the captions under it too; start only while the film is waiting.
   observer = new IntersectionObserver(([entry]) => {
     if (entry?.isIntersecting && state.value === 'wait') start()
   })
-  observer.observe(words.value!)
+  observer.observe(words.value)
 })
 // Stop watching after the film is removed.
 onBeforeUnmount(() => observer?.disconnect())
-// Changing motion settings resets the film so enabling animation can start it again.
-watch(motionOn, () => (state.value = 'wait'))
+// Restart when motion is enabled, or keep the finished picture if the browser cannot observe it.
+watch(motionOn, () => (state.value = 'IntersectionObserver' in window ? 'wait' : 'end'))
 </script>
 
 <template>

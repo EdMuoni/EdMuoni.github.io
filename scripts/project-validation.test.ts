@@ -26,6 +26,14 @@ test('rejects missing and duplicate slugs', () => {
   assert.throws(() => validateProjects([project, project]), /missing or duplicate project slug: school-project/)
 })
 
+// A project address must be one safe, lowercase path segment.
+test('rejects unsafe or malformed project slugs', () => {
+  for (const slug of ['../other', 'a/b', 'a?b', 'a#b', ' ', 'Uppercase', '-a', 'a-', 'a--b']) {
+    assert.throws(() => validateProjects([{ ...project, slug }]), /invalid project slug/, slug)
+  }
+  assert.doesNotThrow(() => validateProjects([{ ...project, slug: 'valid-project-24' }]))
+})
+
 // A school project needs a course, whereas a software project does not.
 test('rejects a school project without a course', () => {
   assert.throws(() => validateProjects([{ ...project, course: undefined }]), /no course for school project/)
