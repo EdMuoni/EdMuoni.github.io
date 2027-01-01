@@ -79,6 +79,10 @@ test('featured case studies render role and status without JavaScript', () => {
   }
   assert.match(page('bill-watcher'), /sign-in page and the e-mail/)
   assert.match(page('achiral-nurse-assistant'), /permission check, the messages to staff and the audit log in it were not built/)
+  const kolt = page('defence-forces-internship')
+  assert.match(kolt, /Stopping the action from running twice/)
+  assert.match(kolt, /generic explanation, not a diagram of the internal application/)
+  assert.match(kolt, /A Playwright test checks the race condition/)
 })
 
 // Check both language labels, the IT link and the PDF signatures in the generated site.

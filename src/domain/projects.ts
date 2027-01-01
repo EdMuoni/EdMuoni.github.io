@@ -34,6 +34,8 @@ export interface Screenshot {
 }
 
 export interface ProjectArchitecture {
+  /** Optional heading for explanations that are not a request path. */
+  title?: string
   intro: string
   steps: { title: string; description: string }[]
   notes: string[]

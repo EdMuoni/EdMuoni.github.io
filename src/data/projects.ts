@@ -97,6 +97,16 @@ export const projects: Project[] = [
       'Daily grooming at 8:50. Every ticket went through its own branch, a pull request and a review before it reached main.',
       'I reviewed other people’s pull requests, and they reviewed mine.',
     ],
+    architecture: {
+      title: 'Stopping the action from running twice',
+      intro: 'A simplified explanation of the problem and how I checked the fix.',
+      steps: [
+        { title: 'Problem', description: 'The same action could run twice at the same time.' },
+        { title: 'Guard', description: 'A guard stops the second run.' },
+        { title: 'Check', description: 'A Playwright test checks the race condition.' },
+      ],
+      notes: ['This is a generic explanation, not a diagram of the internal application.'],
+    },
     stack: ['Vue 3', 'TypeScript', 'Pinia', 'Quasar', 'Rust', 'Actix-web', 'SQLite', 'Playwright', 'Azure DevOps'],
     codeNote: 'Internal project: no code, screenshots or internal details are published.',
     photo: { file: '/img/projects/photo-defence-forces-internship.jpg', author: 'Ries Bosch', url: 'https://unsplash.com/photos/a-couple-of-military-radio-equipment-sitting-on-top-of-a-wooden-table-1aVtUe5E5aw', site: 'Unsplash' },
