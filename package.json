@@ -9,7 +9,7 @@
     "preview": "vite preview",
     "build-only": "vite build && vite build --ssr src/entry-server.ts && node scripts/prerender.ts",
     "type-check": "vue-tsc --build",
-    "test": "node --test scripts/calculator.test.ts scripts/project-validation.test.ts scripts/check-links.test.ts",
+    "test": "node --test scripts/calculator.test.ts scripts/project-validation.test.ts scripts/check-links.test.ts scripts/architecture.test.ts scripts/data-saver.test.ts",
     "test:rendered": "node --test scripts/prerender.test.ts"
   },
   "dependencies": {

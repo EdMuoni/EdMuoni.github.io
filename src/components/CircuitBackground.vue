@@ -19,6 +19,7 @@ function hash(text: string): number {
 
 // mulberry32: a tiny, well-known generator of repeatable random numbers between 0 and 1.
 function random(seed: number) {
+  // Each call advances the seed and returns the next value in the same repeatable sequence.
   return () => {
     seed = (seed + 0x6d2b79f5) | 0
     let t = Math.imul(seed ^ (seed >>> 15), 1 | seed)
@@ -36,27 +37,28 @@ interface Trace {
   pulseDelay: number
 }
 
+// Build fourteen repeatable circuit paths from this page's seed, including their animation timing.
 const traces = computed<Trace[]>(() => {
   const rnd = random(hash(props.seed))
+  // Choose a repeatable whole number from min through max, including both ends.
   const pick = (min: number, max: number) => min + Math.floor(rnd() * (max - min + 1))
   const list: Trace[] = []
 
   for (let i = 0; i < 14; i++) {
     // Traces start at the right edge. A mask fades them out before they reach the text.
-    const dir = -1
     let x = WIDTH
     let y = pick(1, HEIGHT / GRID - 1) * GRID
     let d = `M${x} ${y}`
     const turns = pick(1, 3)
 
     for (let t = 0; t <= turns; t++) {
-      x += dir * pick(3, 9) * GRID
+      x -= pick(3, 9) * GRID
       d += ` H${x}`
       if (t < turns) {
         // A 45° bend up or down, then straight on.
         let dy = pick(1, 3) * GRID * (rnd() < 0.5 ? -1 : 1)
         if (y + dy < GRID || y + dy > HEIGHT - GRID) dy = -dy
-        x += dir * Math.abs(dy)
+        x -= Math.abs(dy)
         y += dy
         d += ` L${x} ${y}`
       }

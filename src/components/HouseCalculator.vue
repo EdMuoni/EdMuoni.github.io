@@ -1,12 +1,14 @@
 <script setup lang="ts">
 import { computed } from 'vue'
-import { euros, type House, type Result } from '@/data/calculator'
+import { euros, type House, type Result } from '@/application/calculator'
 
 // The working calculator: change the house, and the panel and its priced list change with it. The page keeps
 // the house, because the diagram further down uses it too.
 const props = defineProps<{ result: Result }>()
 const house = defineModel<House>({ required: true })
+// Replace only the changed fields, keeping the other house settings for the page and diagram.
 const change = (part: Partial<House>) => (house.value = { ...house.value, ...part })
+// These handlers are attached to inputs, so their event target has a value or checked state.
 const target = (event: Event) => event.target as HTMLInputElement
 
 // At the most this fills the enclosure on the list: ten breakers and the residual-current device, which is two wide.
@@ -19,10 +21,14 @@ const sliders = [
 const MODULES = 12
 const WIDTH = 36
 
+// Give each available breaker its own drawing and position after the two-module safety device.
 const breakers = computed(() =>
   props.result.circuits
+    // Do not draw a breaker that the catalogue says is unavailable.
     .filter(({ breaker }) => breaker)
+    // Expand each circuit group into one drawing entry per breaker, with a unique ID.
     .flatMap(({ use, count, code }) => Array.from({ length: count }, (_, i) => ({ id: use + i, code })))
+    // Place each breaker after the two slots used by the safety device.
     .map((breaker, i) => ({ ...breaker, x: (i + 2) * WIDTH })),
 )
 </script>

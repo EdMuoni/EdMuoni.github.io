@@ -37,6 +37,7 @@
         if (theme === 'light' || theme === 'dark') root.dataset.theme = theme
         var systemReduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
         root.dataset.motion = motion === 'off' || (motion !== 'on' && systemReduce) ? 'reduced' : 'on'
+        // If Vue has not started in four seconds, show the page without JavaScript-only effects.
         setTimeout(function () {
           if (!root.classList.contains('app-ready')) root.classList.remove('js')
         }, 4000)

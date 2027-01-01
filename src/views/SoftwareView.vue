@@ -6,13 +6,14 @@ import ContactCta from '@/components/ContactCta.vue'
 import HouseCalculator from '@/components/HouseCalculator.vue'
 import PageIntro from '@/components/PageIntro.vue'
 import RequestPath from '@/components/RequestPath.vue'
-import { calculate, type House } from '@/data/calculator'
+import { calculate, type House } from '@/application/calculator'
 import { headerPhotos } from '@/data/photos'
 import { cvFile } from '@/data/profile'
-import { projectPath, projectsIn } from '@/data/projects'
+import { projectPath, projectsIn } from '@/application/projects'
 
 // The same house as in the recording. The calculator changes it, the diagram shows it.
 const house = ref<House>({ rooms: 5, lights: 12, sockets: 20, cooker: true, soldOut: false })
+// Recalculate the circuits and prices whenever the visitor changes the house.
 const result = computed(() => calculate(house.value))
 
 // Real problems, each with a before and an after. The code is quoted from my public thesis repository.
@@ -113,7 +114,7 @@ public async Task SigningOut_EmptiesTheCart()
       <p class="muted small">
         This is an estimate, not an electrical design. It counts 8 m of cable per room for every circuit, and always
         adds one enclosure and one residual-current device (RCD). The prices are the examples from my thesis.
-        <a href="https://github.com/EdMuoni/EdMuoni.github.io/blob/main/src/data/calculator.ts">Read the code</a>
+        <a href="https://github.com/EdMuoni/EdMuoni.github.io/blob/main/src/domain/calculator.ts">Read the code</a>
       </p>
     </div>
   </section>

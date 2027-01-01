@@ -1,7 +1,5 @@
 <script setup lang="ts">
-import { creditUrl, stripPhotos } from '@/data/photos'
-
-// Stock photos in one row across the page, with their credits.
+import { stripPhotos } from '@/data/photos'
 </script>
 
 <template>
@@ -17,13 +15,6 @@ import { creditUrl, stripPhotos } from '@/data/photos'
       decoding="async"
     />
   </div>
-  <p class="strip-credit container">
-    Photos by
-    <template v-for="(photo, i) in stripPhotos" :key="photo.file"
-      ><template v-if="i">{{ i === stripPhotos.length - 1 ? ' and ' : ', ' }}</template
-      ><a :href="creditUrl(photo)">{{ photo.author }}</a></template
-    >, from Unsplash and Pexels.
-  </p>
 </template>
 
 <style scoped>
@@ -38,19 +29,9 @@ img {
   object-fit: cover;
 }
 
-.strip-credit {
-  margin-top: 10px;
-  font-size: 0.75rem;
-  color: var(--muted);
-}
-
-.strip-credit a {
-  color: inherit;
-}
-
 @media (min-width: 900px) {
   .photo-strip {
-    grid-template-columns: repeat(6, minmax(0, 1fr));
+    grid-template-columns: repeat(5, minmax(0, 1fr));
   }
 }
 </style>

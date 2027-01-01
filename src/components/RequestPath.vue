@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
 import { usePauseOffscreen } from '@/composables/useMotion'
-import { euros, type House, type Result } from '@/data/calculator'
+import { euros, type House, type Result } from '@/application/calculator'
 
 // The architecture, told as the way of one request through VoltVibe. The names are the real classes, the
 // numbers are the visitor's own house.
@@ -14,6 +14,7 @@ usePauseOffscreen(path)
 const count = (n: number, one: string) => `${n}\u00a0${one}${n === 1 ? '' : 's'}`
 const kinds = { Lights: 'for\u00a0lights', Sockets: 'for\u00a0sockets', Cooker: 'for\u00a0the\u00a0cooker' }
 
+// Fill each architecture step with the current house and calculator result.
 const steps = computed(() => {
   const { house, result } = props
   return [
@@ -34,12 +35,14 @@ const steps = computed(() => {
     {
       where: 'Services',
       what: 'CalculatorServices',
+      // Describe each circuit group, then join the descriptions into one readable line.
       value: result.circuits.map((c) => `${c.count}\u00a0${kinds[c.use]}`).join(', '),
       text: 'Works out the circuits. One takes up to 8 lights or 6 sockets, and a cooker gets its own.',
     },
     {
       where: 'Data',
       what: 'EF Core and SQL Server',
+      // Show each group's breaker count, or mark its breaker as sold out.
       value: result.circuits.map((c) => (c.breaker ? `${c.count}\u00a0×\u00a0${c.code}` : `${c.code}\u00a0sold\u00a0out`)).join(', '),
       text: 'Finds the cheapest breaker and cable in stock that fit each circuit, and saves the calculation.',
     },

@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
+import { dataSaverEnabled } from '@/composables/dataSaver'
 import { motionAllowed, useMotion } from '@/composables/useMotion'
 import { photoWidths, withReferral, type HeaderPhoto } from '@/data/photos'
 
@@ -8,7 +9,9 @@ import { photoWidths, withReferral, type HeaderPhoto } from '@/data/photos'
 // below: the photo sits further down the page, or is hidden while a film plays, so it loads lazily.
 const props = defineProps<{ photo: HeaderPhoto; below?: boolean }>()
 
+// Build the local image path for one available width of the selected header photo.
 const file = (width: number) => `/img/headers/${props.photo.name}-${width}.jpg`
+// List each image and its width so the browser can pick a suitable size for the screen.
 const srcset = computed(() => photoWidths.map((width) => `${file(width)} ${width}w`).join(', '))
 
 // The video only starts in the browser, on wide screens, with animations on and no data saver.
@@ -20,16 +23,19 @@ const box = ref<HTMLElement | null>(null)
 let near = !props.below
 let observer: IntersectionObserver | undefined
 const { motionOn } = useMotion()
+// Recheck the screen, data and motion settings; until video is ready the photo remains visible.
 function decide() {
-  const saveData = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData
   ready.value = false
   playVideo.value =
-    near && !!props.photo.video && motionAllowed() && !saveData && window.matchMedia('(min-width: 900px)').matches
+    near && !!props.photo.video && motionAllowed() && !dataSaverEnabled() && window.matchMedia('(min-width: 900px)').matches
 }
+// After mounting, watch a below-the-fold backdrop or decide immediately for an initial header.
 onMounted(() => {
   if (!near && box.value && 'IntersectionObserver' in window) {
     observer = new IntersectionObserver(
+      // Once the backdrop approaches the viewport, stop watching and reconsider video playback.
       (entries) => {
+        // Proceed only if at least one reported entry is near the visible area.
         if (!entries.some((entry) => entry.isIntersecting)) return
         near = true
         observer?.disconnect()
@@ -41,6 +47,7 @@ onMounted(() => {
   } else near = true
   decide()
 })
+// Stop watching when this backdrop leaves the page.
 onBeforeUnmount(() => observer?.disconnect())
 watch(motionOn, decide)
 

@@ -3,7 +3,8 @@
 import { renderToString } from 'vue/server-renderer'
 
 import { createApp } from './app'
-import { projectPath, projects } from './data/projects'
+import { projectPath } from './application/projects'
+import { projects } from './data/projects'
 import { titleAndDescription } from './router'
 import { movedToSoftware, pages } from './router/pages'
 
@@ -16,11 +17,13 @@ export interface RenderedPage {
 }
 
 export const addresses: string[] = [
+  // Extract the address of every main page, then add project and legacy addresses below.
   ...Object.values(pages).map((page) => page.path),
   ...projects.map(projectPath),
   ...movedToSoftware,
 ]
 
+// Render each address with its own app and router so one page cannot leak state into the next.
 export async function render(url: string): Promise<RenderedPage> {
   const { app, router } = createApp(true)
   await router.push(url)

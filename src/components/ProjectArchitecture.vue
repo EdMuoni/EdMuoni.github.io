@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { ProjectArchitecture } from '@/data/projects'
+import type { ProjectArchitecture } from '@/domain/projects'
 
 defineProps<{ architecture: ProjectArchitecture }>()
 </script>

@@ -4,20 +4,9 @@ import CourseIcon from '@/components/CourseIcon.vue'
 import PageIntro from '@/components/PageIntro.vue'
 import ProjectCard from '@/components/ProjectCard.vue'
 import { headerPhotos } from '@/data/photos'
-import { courseHue, courseIcon, courses, projectsIn } from '@/data/projects'
+import { schoolProjectsByCourse } from '@/application/school-projects'
 
-// Every school project, under the course it was made for, in the order of `courses`.
-const school = projectsIn('school')
-const byCourse = courses
-  .map((course) => ({
-    course,
-    // An address-friendly id for the course's section, e.g. 'web-development'.
-    id: course.toLowerCase().replace(/[^a-z]+/g, '-'),
-    projects: school.filter((project) => project.course === course),
-    hue: courseHue(course),
-    icon: courseIcon(course),
-  }))
-  .filter((group) => group.projects.length > 0)
+const byCourse = schoolProjectsByCourse()
 </script>
 
 <template>

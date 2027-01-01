@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { Screenshot } from '@/data/projects'
+import type { Screenshot } from '@/domain/projects'
 
 // Screenshot that follows the theme. CSS shows the light or dark image. With JavaScript on, the
 // browser only downloads the one it shows, but only if both are lazy: an eager image downloads even

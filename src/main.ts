@@ -16,6 +16,7 @@ const container = document.getElementById('app')!
 // Built pages already have their HTML in #app, so Vue hydrates them. In dev mode #app is empty.
 const { app, router } = createApp(container.hasAttribute('data-prerendered'))
 
+// Wait until the initial route is resolved before attaching Vue and enabling interactive styles.
 router.isReady().then(() => {
   app.mount(container)
   // 'js' again too: on a slow start the 4-second fallback in index.html has already removed it.

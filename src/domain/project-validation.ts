@@ -8,6 +8,7 @@ export interface ProjectToValidate {
   photo?: unknown
 }
 
+// Stop the build for inconsistent data rather than generate broken project pages.
 export function validateProjects(projects: readonly ProjectToValidate[]): void {
   const slugs = new Set<string>()
   for (const project of projects) {

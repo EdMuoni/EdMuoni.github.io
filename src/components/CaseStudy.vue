@@ -2,9 +2,11 @@
 import { computed } from 'vue'
 import { useTheme } from '@/composables/useTheme'
 import { creditUrl } from '@/data/photos'
-import type { Project, Screenshot } from '@/data/projects'
+import type { Project, Screenshot } from '@/domain/projects'
+import type { IconName } from './icon-names'
 import ProjectArchitecture from './ProjectArchitecture.vue'
 import ProjectCover from './ProjectCover.vue'
+import SiteIcon from './SiteIcon.vue'
 import ThemedImage from './ThemedImage.vue'
 
 // The main part of a project page: the first picture next to what I built, then what comes next,
@@ -12,21 +14,24 @@ import ThemedImage from './ThemedImage.vue'
 // (ProjectView.vue). Parts a project doesn't have are left out.
 const props = defineProps<{ project: Project }>()
 
+// Use the first screenshot beside the introduction; it can be absent for photo-only projects.
 const first = computed(() => props.project.screenshots[0])
+// Show any remaining screenshots later in the case study.
 const rest = computed(() => props.project.screenshots.slice(1))
 
-// A click opens the picture that shows: the dark one in the dark theme, if there is one.
 const { theme } = useTheme()
+// Open the dark screenshot in dark theme when available; otherwise open the normal one.
 const fullSize = (shot: Screenshot) => (theme.value === 'dark' && shot.srcDark) || shot.src
 
 // shortcut: a tile's icon is guessed from its words; add an icon field to proof if one comes out wrong.
-const icons: [match: RegExp, icon: string][] = [
+const icons: [match: RegExp, icon: IconName][] = [
   [/secur|attack|csrf/i, 'lock'],
   [/layer|module|split/i, 'layers'],
   [/test|playwright/i, 'shield'],
   [/review|pull request|branch|grooming/i, 'branch'],
   [/changelog|diagram|report/i, 'page'],
 ]
+// Pick the first icon whose keywords match the text; use a bolt when none match.
 const iconFor = (item: string) => icons.find(([match]) => match.test(item))?.[1] ?? 'bolt'
 </script>
 
@@ -76,31 +81,7 @@ const iconFor = (item: string) => icons.find(([match]) => match.test(item))?.[1]
       <h2 class="side-title">Behind the scenes</h2>
       <ul class="tiles">
         <li v-for="(item, i) in project.proof" :key="item" v-reveal="i" class="tile">
-          <svg class="tile-icon" viewBox="0 0 48 48" aria-hidden="true">
-            <template v-if="iconFor(item) === 'lock'">
-              <rect x="11" y="21" width="26" height="20" rx="4" />
-              <path d="M17 21v-6a7 7 0 0 1 14 0v6M24 29v5" />
-            </template>
-            <template v-else-if="iconFor(item) === 'layers'">
-              <path d="M24 6 42 15 24 24 6 15Z" />
-              <path d="M6 24l18 9 18-9M6 33l18 9 18-9" />
-            </template>
-            <template v-else-if="iconFor(item) === 'shield'">
-              <path d="M24 5 40 11v12c0 10-7 17-16 20C15 40 8 33 8 23V11Z" />
-              <path d="M16 24l6 6 11-12" />
-            </template>
-            <template v-else-if="iconFor(item) === 'branch'">
-              <circle cx="14" cy="10" r="4" />
-              <circle cx="14" cy="38" r="4" />
-              <circle cx="34" cy="14" r="4" />
-              <path d="M14 14v20M34 18c0 9-10 9-18 17" />
-            </template>
-            <template v-else-if="iconFor(item) === 'page'">
-              <path d="M12 5h17l9 9v29H12Z" />
-              <path d="M29 5v9h9M18 24h14M18 31h14M18 38h8" />
-            </template>
-            <path v-else d="M27 5 11 27h12l-3 16 17-23H25Z" />
-          </svg>
+          <SiteIcon :name="iconFor(item)" class="tile-icon" />
           <p>{{ item }}</p>
         </li>
       </ul>

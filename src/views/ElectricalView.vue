@@ -70,6 +70,17 @@ const photos = [
 
   <section class="section">
     <div class="container">
+      <h2>Electrician CV</h2>
+      <p>Download my electrician CV in Estonian or English.</p>
+      <p class="btn-row">
+        <a href="/Edgar_Muoni_Elektrik_ET.pdf" class="btn btn-primary" download lang="et">Elektriku CV (eesti keeles)</a>
+        <a href="/Edgar_Muoni_Electrician_EN.pdf" class="btn" download>Electrician CV (English)</a>
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
       <h2>My own photos</h2>
       <div class="gallery">
         <figure v-for="(photo, i) in photos" :key="photo.file" v-reveal="i % 3">
@@ -90,12 +101,11 @@ const photos = [
   <section class="section">
     <div class="container">
       <h2>Ships, buildings and factories</h2>
-      <p>My own photos are close-ups. For the ships, buildings and factories, these six are stock photos.</p>
     </div>
     <PhotoStrip />
   </section>
 
-  <ContactCta />
+  <ContactCta cv-label="Download my IT CV" />
 </template>
 
 <style scoped>

@@ -11,6 +11,7 @@ import { script } from '@/data/mascot'
 const TURN = 5500 // milliseconds a move lasts at least; it always finishes its loop
 
 const index = ref(0)
+// Look up Ohm's current message again whenever the script position changes.
 const line = computed(() => script[index.value]!.line)
 // What screen readers get: only the lines the visitor asked for with a click.
 const spoken = ref(line.value)
@@ -20,6 +21,7 @@ const stage = ref<HTMLElement | null>(null)
 const playing = ref(false)
 const onScreen = ref(false)
 const { motionOn } = useMotion()
+// Ohm can move only while visible and while the visitor allows animations.
 const active = computed(() => onScreen.value && motionOn.value)
 
 // The move on show, and after it any that are still loading.
@@ -27,17 +29,21 @@ const moves: AnimationItem[] = []
 let latest = 0 // number of the newest play()
 let fallback: ReturnType<typeof setTimeout> | undefined
 
+// Stop the backup timer and free each animation player; old players would otherwise keep running.
 function destroyMoves() {
   clearTimeout(fallback)
+  // Empty the list and destroy each removed player so it stops using resources.
   moves.splice(0).forEach((move) => move.destroy())
 }
 
+// When Ohm is inactive, clear the drawing as well as stopping its player.
 function stop() {
   destroyMoves()
   playing.value = false
   stage.value?.replaceChildren()
 }
 
+// After the last line, wrap back to the first one.
 function next() {
   index.value = (index.value + 1) % script.length
 }
@@ -46,9 +52,11 @@ function next() {
 // move that did load needs.
 function setFallback() {
   clearTimeout(fallback)
+  // When the timer ends, wait again in a hidden tab; otherwise move to the next message.
   fallback = setTimeout(() => (document.hidden ? setFallback() : next()), 2 * TURN)
 }
 
+// Load the player only when needed. The id prevents an older, slower load replacing a newer move.
 async function play() {
   const id = ++latest
   setFallback()
@@ -64,32 +72,40 @@ async function play() {
   move.addEventListener('DOMLoaded', () => {
     start = performance.now()
     setFallback()
+    // Remove and destroy older players after the new drawing is ready.
     moves.splice(0, moves.indexOf(move)).forEach((old) => old.destroy())
     stage.value?.replaceChildren(...box.childNodes)
     playing.value = true
   })
+  // Wait for a complete loop and the minimum display time before advancing the current move.
   move.addEventListener('loopComplete', () => {
     if (id === latest && performance.now() - start >= TURN) next()
   })
 }
 
+// A click reveals a hidden bubble or advances to the next line, then announces it to screen readers.
 function click() {
   if (bubbleHidden.value) bubbleHidden.value = false
   else next()
   // Emptied first, because screen readers skip a line that is the same as the last one they got.
   spoken.value = ''
+  // After a short delay, put the current line back for the screen reader to announce.
   setTimeout(() => (spoken.value = line.value), 100)
 }
 
-// If the player can't load, Ohm just sits still and says his lines.
+// When visibility, motion or the line changes, play the current move or stop it.
+// If loading fails, keep the still image and continue showing messages instead.
 watch([active, index], () => (active.value ? play().catch(() => {}) : stop()))
 
 let observer: IntersectionObserver | undefined
+// Once the stage exists, track whether Ohm is visible so the animation can pause off screen.
 onMounted(() => {
+  // Store whether the observed stage intersects the visible screen.
   observer = new IntersectionObserver(([entry]) => (onScreen.value = !!entry?.isIntersecting))
   observer.observe(stage.value!)
 })
 
+// Release the observer and players when the component leaves the page.
 onBeforeUnmount(() => {
   observer?.disconnect()
   destroyMoves() // his last picture stays while the page fades out

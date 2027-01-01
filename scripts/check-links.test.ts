@@ -5,6 +5,7 @@ import { join } from 'node:path'
 import { test } from 'node:test'
 import { checkLinks } from './check-links.ts'
 
+// Give each link test its own temporary site and remove it even if the test fails.
 function fixture(run: (dist: string) => void) {
   const dist = mkdtempSync(join(tmpdir(), 'portfolio-links-'))
   try {
@@ -19,7 +20,9 @@ function fixture(run: (dist: string) => void) {
   }
 }
 
+// The title of each test describes what its callback sets up and checks.
 test('accepts existing routes, anchors, relative files, srcsets and outside links', () => {
+  // Create a page with valid examples inside the temporary site supplied by the fixture.
   fixture((dist) => {
     writeFileSync(join(dist, 'index.html'), `
       <a href="/school#course">course</a><a href="https://example.com/missing">outside</a>
@@ -28,11 +31,14 @@ test('accepts existing routes, anchors, relative files, srcsets and outside link
       <a href="https://edmuoni.github.io/school/?a=1&amp;b=2#course">same site</a>
       <a href="https://edmuoni.github.io/Candy_Crush/">separate project</a>
     `)
+    // Run the checker on this site; it must finish without throwing an error.
     assert.doesNotThrow(() => checkLinks(dist, 'https://edmuoni.github.io'))
   })
 })
 
+// Put several broken references into a temporary site and require the checker to report all of them.
 test('rejects broken internal links, anchors, images and srcset candidates', () => {
+  // The fixture supplies the temporary output folder used by the checker.
   fixture((dist) => {
     writeFileSync(join(dist, 'index.html'), `
       <a href="/missing">missing</a><a href="/school#absent">anchor</a>
@@ -40,6 +46,7 @@ test('rejects broken internal links, anchors, images and srcset candidates', () 
       <img src="/img/missing.png"><img src="/img/ONE.png">
       <source srcset="/img/one.png 1x, /img/missing-2.png 2x">
     `)
+    // Run the checker expecting an error, then inspect its message for every planted problem.
     assert.throws(() => checkLinks(dist, 'https://edmuoni.github.io'), (error: Error) => {
       assert.match(error.message, /missing link "\/missing"/)
       assert.match(error.message, /missing anchor "\/school#absent"/)
@@ -52,9 +59,12 @@ test('rejects broken internal links, anchors, images and srcset candidates', () 
   })
 })
 
+// Build a temporary page with malformed addresses and require both errors in the report.
 test('rejects invalid URLs and invalid percent-encoding', () => {
+  // Use an isolated temporary site so the malformed links cannot affect other tests.
   fixture((dist) => {
     writeFileSync(join(dist, 'index.html'), '<a href="http://[">bad</a><a href="/%zz">bad encoding</a>')
+    // Run the checker expecting an error, then check its message for both failure types.
     assert.throws(() => checkLinks(dist, 'https://edmuoni.github.io'), (error: Error) => {
       assert.match(error.message, /invalid link/)
       assert.match(error.message, /invalid encoding/)

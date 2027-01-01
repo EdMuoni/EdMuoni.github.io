@@ -33,7 +33,9 @@ const preloadFonts = [
   'source-serif-4-latin-700-normal',
 ]
 const assets = readdirSync(join(dist, 'assets'))
+// For each required font, find the versioned WOFF2 file and make a preload link.
 const fontLinks = preloadFonts.map((name) => {
+  // Match the requested font name and WOFF2 extension despite the build's changing file hash.
   const file = assets.find((f) => f.startsWith(`${name}-`) && f.endsWith('.woff2'))
   if (!file) throw new Error(`prerender: no font file for ${name} in dist/assets`)
   return `<link rel="preload" href="/assets/${file}" as="font" type="font/woff2" crossorigin>`
@@ -46,6 +48,7 @@ const builtPage = readFileSync(join(dist, 'index.html'), 'utf8').replaceAll('\r\
 // it knows by its fingerprint. Something from another site (a video, a font) is blocked until it is allowed here.
 const withoutComments = builtPage.replace(/<!--[\s\S]*?-->/g, '')
 const ownScripts = [...withoutComments.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(
+  // Turn each matched script body into the fingerprint accepted by the browser's policy.
   ([, code]) => `'sha256-${createHash('sha256').update(code!).digest('base64')}'`,
 )
 if (!ownScripts.length) throw new Error('prerender: could not find the inline <script> in dist/index.html')
@@ -68,6 +71,7 @@ const template = replaceOrFail(
   'the charset tag',
 )
 
+// Titles and descriptions go inside HTML tags: escape special characters so they stay text.
 function escapeHtml(text: string): string {
   return text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
 }
@@ -75,9 +79,11 @@ function escapeHtml(text: string): string {
 // Fail the build if a tag is missing from index.html.
 function replaceOrFail(html: string, pattern: RegExp, value: string, what: string): string {
   if (!pattern.test(html)) throw new Error(`prerender: could not find ${what} in dist/index.html`)
+  // Keep the matched tag's opening and closing pieces and put the new value between them.
   return html.replace(pattern, (_match, start: string, end: string) => start + value + end)
 }
 
+// Put a rendered page and its own sharing details into the common HTML shell.
 function fillTemplate(page: RenderedPage, url: string): string {
   const title = escapeHtml(page.title)
   const description = escapeHtml(page.description)
@@ -92,6 +98,7 @@ function fillTemplate(page: RenderedPage, url: string): string {
   return html
 }
 
+// Create any missing parent folders before saving the generated HTML to its page address.
 function write(file: string, html: string) {
   mkdirSync(dirname(file), { recursive: true })
   writeFileSync(file, html)

@@ -2,79 +2,10 @@
 // page at /projects/<slug>.
 
 import { validateProjects } from '../domain/project-validation.ts'
-import type { StockPhoto } from './photos'
+import type { Course, CourseIconName, Hue, Project, ProjectGroup } from '../domain/projects.ts'
 
-export interface Link {
-  label: string
-  href: string
-}
-
-export interface Screenshot {
-  /** Path under public/, e.g. '/img/voltvibe-calculator.jpg'. */
-  src: string
-  /** The same view in the dark theme, shown to visitors who use the dark theme. */
-  srcDark?: string
-  /** The picture's size in pixels, so the page keeps its place for it before it loads. */
-  width: number
-  height: number
-  /** Describes what the picture shows, for screen readers and if the image fails to load. */
-  alt: string
-  caption?: string
-}
-
-export interface ProjectArchitecture {
-  intro: string
-  steps: { title: string; description: string }[]
-  notes: string[]
-}
-
-/** Which overview page a project appears on. */
-export type ProjectGroup = 'software' | 'school'
-
-/** A colour from the palette in tokens.css (used as the class hue-<name>). */
-export type Hue = 'gold' | 'green'
-
-/**
- * One project. Every project needs a `slug`, `title`, `group`, `summary`, `stack` and a picture (a
- * screenshot or a `photo`); a school project also needs its `course`. A small project leaves the
- * case-study parts out and its page simply shows less.
- */
-export interface Project {
-  /** The project's address: /projects/<slug>. Lower case and hyphens; changing it breaks old links. */
-  slug: string
-  title: string
-  group: ProjectGroup
-  /** School projects only: the course it was made for. */
-  course?: Course
-  /** The project's colour. School projects take their course's colour instead. */
-  hue?: Hue
-  /** One sentence for the card, the project page's lead and link previews. */
-  summary: string
-  /** One line under the title: where, when, what role. */
-  context?: string
-
-  // Case study parts, all optional.
-  problem?: string
-  /** A few words of `problem` shown on a highlight. */
-  problemMark?: string
-  built?: string[]
-  proof?: string[]
-  next?: string[]
-  architecture?: ProjectArchitecture
-
-  stack: string[]
-  /** A page you can open in the browser right now (game or website). */
-  live?: string
-  /** The source code on GitHub. */
-  code?: string
-  /** Any other useful link. */
-  links?: Link[]
-  /** Why there is no code link, when there isn't one. */
-  codeNote?: string
-  screenshots: Screenshot[]
-  /** A stock photo for the card and page when there is no screenshot. Never my own work. */
-  photo?: StockPhoto
-}
+export { courses } from '../domain/projects.ts'
+export type { Course, CourseIconName, Hue, Link, Project, ProjectArchitecture, ProjectGroup, Screenshot } from '../domain/projects.ts'
 
 export const projects: Project[] = [
   {
@@ -623,19 +554,6 @@ export const projects: Project[] = [
 // Stop the build if a project has missing or inconsistent information.
 validateProjects(projects)
 
-/** The School projects page lists its projects under these headings, in this order. */
-export const courses = [
-  'Web development',
-  'Agile software development',
-  'Software testing',
-  'Programming basics',
-  'Mobile apps',
-  'Databases',
-  'JavaScript practice',
-] as const
-
-export type Course = (typeof courses)[number]
-
 const courseHues: Record<Course, Hue> = {
   'Web development': 'green',
   'Agile software development': 'gold',
@@ -645,9 +563,6 @@ const courseHues: Record<Course, Hue> = {
   Databases: 'gold',
   'JavaScript practice': 'green',
 }
-
-/** The icon of each course on the School page (see CourseIcon.vue). */
-export type CourseIconName = 'browser' | 'board' | 'shield' | 'code' | 'phone' | 'database' | 'gamepad'
 
 const courseIcons: Record<Course, CourseIconName> = {
   'Web development': 'browser',
@@ -659,35 +574,14 @@ const courseIcons: Record<Course, CourseIconName> = {
   'JavaScript practice': 'gamepad',
 }
 
+// Look up the drawing assigned to this course for its section heading.
 export const courseIcon = (course: Course): CourseIconName => courseIcons[course]
 
 /** The colour of a course's section on the School page. */
 export const courseHue = (course: Course): Hue => courseHues[course]
 
-/** The colour of a project: its own, or its course's. */
-export const hueOf = (project: Project): Hue =>
-  project.hue ?? (project.course ? courseHues[project.course] : 'gold')
-
 /** Where each group's projects are listed, for headings and "back" links. */
 export const groups: Record<ProjectGroup, { label: string; to: string }> = {
   software: { label: 'Software', to: '/software' },
   school: { label: 'School projects', to: '/school' },
-}
-
-/** The address of a project's own page. */
-export const projectPath = (project: Project) => `/projects/${project.slug}`
-
-export function projectsIn(group: ProjectGroup): Project[] {
-  return projects.filter((project) => project.group === group)
-}
-
-export function findProject(slug: string): Project | undefined {
-  return projects.find((project) => project.slug === slug)
-}
-
-/** The projects before and after this one on its overview page, for the links at the page's end. */
-export function neighbours(project: Project): { previous?: Project; next?: Project } {
-  const list = projectsIn(project.group)
-  const i = list.indexOf(project)
-  return { previous: list[i - 1], next: list[i + 1] }
 }

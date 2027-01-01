@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { RouterLink } from 'vue-router'
-import { findProject, hueOf, projectPath } from '@/data/projects'
+import { findProject, hueOf, projectPath } from '@/application/projects'
 import ThemedImage from './ThemedImage.vue'
 
 // Four screenshots of my own work on a deep green panel. Each opens its project.
@@ -12,6 +12,7 @@ const picks = [
   { slug: 'bicycle-website' },
   { slug: 'space-invaders' },
 ]
+  // Match each chosen slug to its full project so the tile can link to it.
   .map((pick) => ({ ...pick, project: findProject(pick.slug)! }))
   // The label on the picture names the link, so the picture itself stays silent.
   .map(({ project, label = project.title }) => ({

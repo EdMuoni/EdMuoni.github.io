@@ -28,14 +28,24 @@ On Windows PowerShell use `npm.cmd` if `npm` is blocked by the execution policy.
 
 ## Where things are
 
-- `src/data/` has most of the text: `profile.ts`, `career.ts`, `projects.ts`, `mascot.ts` and `photos.ts`.
-  `calculator.ts` has the rules and prices behind the calculator on the Software page.
-- `src/domain/` has project data validation rules, tested separately from the page components.
-- `src/views/` has the pages and `src/components/` the parts they are built from.
+- `src/data/` has static content and the calculator's example product catalogue. `calculator.ts` keeps
+  the previous calculator import path working.
+- `src/domain/` has shared project types, project validation and calculator rules, independent of
+  the UI and catalogue.
+- `src/application/` connects calculator rules to the catalogue and handles project lookup,
+  navigation and school-project grouping.
+- `src/views/` has the pages and `src/components/` the parts they are built from. Shared decorative
+  icons live in `SiteIcon.vue`; role cards enable the drawing animation with its `draw` option.
+  These layers adapt the school's Core / Data / ApplicationServices / web structure to a static Vue site rather than
+  replicating its server. Course colours, icons and project content remain static data. There is no
+  database or migration. `scripts/architecture.test.ts` checks that domain modules do not import
+  other layers and application modules do not import the UI.
 - `src/router/` decides which address shows which page. `pages.ts` lists the main pages.
 - `src/styles/` has the colours, fonts and animations.
 - `scripts/prerender.ts` writes every page out as HTML during the build.
 - `scripts/check-links.ts` checks links and pictures in that generated HTML.
+- `public/` has the downloadable IT CV and the Estonian and English electrician CV PDFs.
+  The electrician links are in `src/views/ElectricalView.vue`; check personal details before replacing a PDF.
 
 To add a project, add it to `src/data/projects.ts`. Its place on the Software or
 School projects page and its own page are created from that. A project can also provide an optional
@@ -72,8 +82,8 @@ movement, and the usual photo takes the film's place. With JavaScript off the fu
 ## Credits
 
 The header photos are from Unsplash. Each one is credited under the photo, on the page that shows
-it. The photos on the Electrical work page are my own, except the row of six at the bottom, which is
-credited there.
+it. The photos on the Electrical work page are my own, except the row of five at the bottom. Their
+photographers and source URLs are recorded in `src/data/photos.ts`.
 
 Ohm is made from animations by Margarita Ivanchikova, WestActon.2D and Jodie Wu on LottieFiles. Links
 and licence are in `public/img/ohm/LICENSE.txt`.
