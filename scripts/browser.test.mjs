@@ -96,7 +96,9 @@ test('featured work, mascot and disclosures remain usable without JavaScript', a
   await withPage({ javaScriptEnabled: false, viewport: { width: 360, height: 800 } }, async (page) => {
     await page.goto(`${base}/`, { waitUntil: 'load' })
     const links = page.locator('.featured a')
-    assert.deepEqual(await links.allTextContents(), ['VoltVibe', 'KOLT-chat', 'Bill Watcher', 'aChiral Nurse Assistant'])
+    assert.deepEqual(await links.locator('strong').allTextContents(), ['VoltVibe', 'KOLT-chat', 'Bill Watcher', 'aChiral Nurse Assistant'])
+    assert.deepEqual(await links.locator('small').allTextContents(), ['Illustrative photo', 'Illustrative photo', 'Early plan'])
+    assert.equal(await links.locator('img:visible').count(), 4)
     assert.equal(await page.getByText('Hi, I’m Ohm. Named after the unit, like any electrician’s dog should be.', { exact: true }).count(), 1)
     const words = await page.locator('main').evaluate((main) => main.innerText.trim().split(/\s+/).length)
     assert.ok(words <= 200, `Initial homepage has ${words} words, expected at most 200`)
@@ -109,6 +111,36 @@ test('featured work, mascot and disclosures remain usable without JavaScript', a
     await first.getByText('Read the story', { exact: true }).click()
     assert.equal(await first.getByText('What went wrong', { exact: true }).isVisible(), true)
     assert.equal(await page.getByText(/This is an estimate, not an electrical design/).isVisible(), true)
+    await page.goto(`${base}/projects/voltvibe/`, { waitUntil: 'load' })
+    assert.equal(await page.getByRole('link', { name: 'See the thesis that started VoltVibe' }).getAttribute('href'), '/projects/panel-calculator-thesis')
+    assert.equal(await page.getByText(/Right now it only runs on my computer/).count(), 1)
+    await page.goto(`${base}/school/`, { waitUntil: 'load' })
+    assert.ok(await page.locator('a[href="/projects/bicycle-website"]').count() > 0)
+    assert.ok(await page.locator('a[href="/projects/space-invaders"]').count() > 0)
+  })
+})
+
+// Check card layout, loaded pictures and keyboard navigation at each requested screen width.
+test('featured cards fit, load and link correctly across screen sizes', async () => {
+  await withPage({ reducedMotion: 'reduce', colorScheme: 'dark' }, async (page) => {
+    for (const width of [360, 390, 768, 1024, 1440]) {
+      await page.setViewportSize({ width, height: 900 })
+      await page.goto(`${base}/`, { waitUntil: 'networkidle' })
+      const links = page.locator('.featured a')
+      for (const link of await links.all()) {
+        await link.scrollIntoViewIfNeeded()
+        const image = link.locator('img:visible')
+        await image.waitFor({ state: 'visible' })
+        await page.waitForFunction((img) => img.complete && img.naturalWidth > 0, await image.elementHandle())
+        assert.equal(await link.evaluate((element) => element.scrollWidth <= element.clientWidth), true, `Card overflows at ${width}px`)
+      }
+      assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true, `Page overflows at ${width}px`)
+    }
+    const first = page.locator('.featured a').first()
+    await first.focus()
+    await page.keyboard.press('Enter')
+    await page.getByRole('heading', { name: 'VoltVibe', level: 1 }).waitFor()
+    assert.equal(new URL(page.url()).pathname.replace(/\/$/, ''), '/projects/voltvibe')
   })
 })
 

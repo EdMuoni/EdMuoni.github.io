@@ -49,6 +49,12 @@ test('featured projects and expandable engineering stories render without JavaSc
   assert.ok(featured)
   const paths = [...featured.matchAll(/href="([^"]+)"/g)].map((match) => match[1])
   assert.deepEqual(paths, ['/projects/voltvibe', '/projects/defence-forces-internship', '/projects/bill-watcher', '/projects/achiral-nurse-assistant'])
+  assert.match(featured, /not online yet/)
+  assert.match(featured, /no customer screens yet/)
+  assert.match(featured, /fictitious patients/)
+  assert.equal((featured.match(/Illustrative photo/g) ?? []).length, 2)
+  assert.match(featured, /Early plan/)
+  assert.match(page('voltvibe'), /href="\/projects\/panel-calculator-thesis"/)
   assert.equal((home.match(/Hi, I’m Ohm\. Named after the unit/g) ?? []).length, 2) // One sizing attribute and one visible greeting.
   const software = readFileSync(join(dist, 'software', 'index.html'), 'utf8')
   assert.match(software, /Read the story/)
