@@ -8,8 +8,8 @@ every project has its own page too. The Software page has a working calculator y
 ## Stack
 
 Vue 3 and TypeScript, Vue Router and Vite. GitHub Actions builds the site and publishes it to
-GitHub Pages when something is pushed to `main`. The fonts are installed from npm, so the site
-doesn't load anything from Google Fonts.
+GitHub Pages when something is pushed to `main`. A manually started workflow can build another branch,
+but only `main` can publish. The fonts are installed from npm, so the site doesn't load anything from Google Fonts.
 
 ## Running it
 
