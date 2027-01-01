@@ -11,8 +11,8 @@ import { headerPhotos } from '@/data/photos'
 import { contactLinks, cvFile, profile } from '@/data/profile'
 
 const pitch =
-  'I’m a developer and a qualified electrician. I’m building VoltVibe, a web shop that turns a ' +
-  'building’s details into a priced list of breakers and cable.'
+  'I build web apps from database to interface, with AI integration and testing. ' +
+  'My electrician experience inspired VoltVibe, a web shop with a parts calculator.'
 </script>
 
 <template>
@@ -22,19 +22,10 @@ const pitch =
     <CircuitBackground seed="home" />
     <div class="container hero-grid">
       <div class="hero-text">
-        <!-- Full-stack developer first and biggest, the other two under it. -->
-        <p class="hero-roles">
-          <template v-for="(r, i) in profile.roles" :key="r.name">
-            <template v-if="i > 1"> · </template><span :class="[`hue-${r.hue}`, { main: !i }]">{{ r.name }}</span>
-          </template>
-        </p>
+        <p class="hero-roles"><span class="hue-gold main">Full-Stack Developer</span></p>
         <p class="place">{{ profile.location }}</p>
         <h1>{{ profile.name }}</h1>
         <p class="pitch">{{ pitch }}</p>
-        <p class="hero-lines">
-          It grew out of my diploma thesis. I work on the whole app, from the database to the buttons. I
-          speak Estonian, English and Russian.
-        </p>
         <p class="latest">
           <RouterLink to="/projects/defence-forces-internship">
             Latest job: full-stack intern at the Estonian Defence Forces,
@@ -66,8 +57,10 @@ const pitch =
 
   <section class="section">
     <div class="container">
-      <h2>What I do</h2>
-      <RoleCards />
+      <details class="role-details">
+        <summary>More about what I do</summary>
+        <RoleCards />
+      </details>
     </div>
   </section>
 
@@ -76,12 +69,10 @@ const pitch =
     <div class="container">
       <h2 class="kicker">How I work</h2>
       <p v-reveal class="statement-text">
-        At the Defence Forces I found a bug: the same action could run twice at the same time. I put in
-        a guard that stops the second run, then wrote a Playwright test that checks it.
+        At the Defence Forces, I fixed a race condition and wrote a Playwright test to check it.
       </p>
       <p v-reveal class="statement-sub">
-        Small changes, each one reviewed. I call it done when it runs in the real app and the tests
-        are green.
+        Small, reviewed changes, tested in the real app.
       </p>
     </div>
   </section>
@@ -148,9 +139,11 @@ const pitch =
   margin-bottom: 16px;
 }
 
-.hero-lines {
-  max-width: 46ch;
-  color: var(--muted);
+.role-details summary {
+  width: fit-content;
+  margin-bottom: 16px;
+  font-weight: 600;
+  cursor: pointer;
 }
 
 .pitch {

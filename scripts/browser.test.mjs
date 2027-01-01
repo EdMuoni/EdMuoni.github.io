@@ -91,6 +91,42 @@ test('backdrop video follows the screen width', async () => {
   })
 })
 
+// The compact home still exposes each project and the mascot when JavaScript is unavailable.
+test('featured work, mascot and disclosures remain usable without JavaScript', async () => {
+  await withPage({ javaScriptEnabled: false, viewport: { width: 360, height: 800 } }, async (page) => {
+    await page.goto(`${base}/`, { waitUntil: 'load' })
+    const links = page.locator('.featured a')
+    assert.deepEqual(await links.allTextContents(), ['VoltVibe', 'KOLT-chat', 'Bill Watcher', 'aChiral Nurse Assistant'])
+    assert.equal(await page.getByText('Hi, I’m Ohm. Named after the unit, like any electrician’s dog should be.', { exact: true }).count(), 1)
+    const words = await page.locator('main').evaluate((main) => main.innerText.trim().split(/\s+/).length)
+    assert.ok(words <= 200, `Initial homepage has ${words} words, expected at most 200`)
+    await page.getByText('More about what I do', { exact: true }).click()
+    assert.equal(await page.getByRole('link', { name: 'See the nurse assistant' }).isVisible(), true)
+    assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), true)
+    await page.goto(`${base}/software/`, { waitUntil: 'load' })
+    assert.equal(await page.locator('.problem-project').count(), 4)
+    const first = page.locator('.problems > li').first()
+    await first.getByText('Read the story', { exact: true }).click()
+    assert.equal(await first.getByText('What went wrong', { exact: true }).isVisible(), true)
+    assert.equal(await page.getByText(/This is an estimate, not an electrical design/).isVisible(), true)
+  })
+})
+
+// A clicked message is announced, while the initial readable greeting is not duplicated.
+test('mascot exposes its greeting and announces a requested message', async () => {
+  await withPage({ reducedMotion: 'reduce' }, async (page) => {
+    await page.goto(`${base}/`, { waitUntil: 'networkidle' })
+    const bubble = page.locator('.bubble')
+    assert.equal(await bubble.locator('.said').getAttribute('aria-hidden'), null)
+    assert.equal(await bubble.locator('[aria-live]').textContent(), '')
+    const before = await bubble.locator('.said').textContent()
+    await page.getByRole('button', { name: 'Ohm: say something else' }).click()
+    await page.waitForFunction(() => document.querySelector('.bubble [aria-live]').textContent.length > 0)
+    assert.notEqual(await bubble.locator('.said').textContent(), before)
+    assert.equal(await bubble.locator('[aria-live]').textContent(), await bubble.locator('.said').textContent())
+  })
+})
+
 // Autoplay begins only when half the recording is visible, and pauses below that threshold.
 test('recording waits until half is visible', async () => {
   await withPage({ viewport: { width: 1280, height: 720 }, reducedMotion: 'no-preference' }, async (page) => {

@@ -28,6 +28,12 @@ const picks = [
       <div class="panel">
         <div class="intro">
           <h2>My work</h2>
+          <ul class="featured" aria-label="Featured projects">
+            <li><RouterLink to="/projects/voltvibe">VoltVibe</RouterLink></li>
+            <li><RouterLink to="/projects/defence-forces-internship">KOLT-chat</RouterLink></li>
+            <li><RouterLink to="/projects/bill-watcher">Bill Watcher</RouterLink></li>
+            <li><RouterLink to="/projects/achiral-nurse-assistant">aChiral Nurse Assistant</RouterLink></li>
+          </ul>
           <RouterLink to="/software" class="btn">See my main projects</RouterLink>
         </div>
         <ul class="collage">
@@ -58,6 +64,18 @@ const picks = [
 
 .intro {
   align-self: center;
+}
+
+.featured {
+  display: grid;
+  gap: 8px;
+  margin: 0 0 24px;
+  padding-left: 1.2em;
+}
+
+.featured a {
+  color: inherit;
+  font-weight: 600;
 }
 
 .collage {

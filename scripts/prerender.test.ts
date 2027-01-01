@@ -41,6 +41,21 @@ test('shared decorative icons render on every affected page without JavaScript',
   assert.ok(icons(page('voltvibe'), 'tile-icon').length > 0)
 })
 
+// The featured order and the full engineering stories must exist in the static HTML too.
+test('featured projects and expandable engineering stories render without JavaScript', () => {
+  const dist = join(import.meta.dirname, '..', 'dist')
+  const home = readFileSync(join(dist, 'index.html'), 'utf8')
+  const featured = home.match(/<ul class="featured"[\s\S]*?<\/ul>/)?.[0]
+  assert.ok(featured)
+  const paths = [...featured.matchAll(/href="([^"]+)"/g)].map((match) => match[1])
+  assert.deepEqual(paths, ['/projects/voltvibe', '/projects/defence-forces-internship', '/projects/bill-watcher', '/projects/achiral-nurse-assistant'])
+  assert.equal((home.match(/Hi, I’m Ohm\. Named after the unit/g) ?? []).length, 2) // One sizing attribute and one visible greeting.
+  const software = readFileSync(join(dist, 'software', 'index.html'), 'utf8')
+  assert.match(software, /Read the story/)
+  assert.match(software, /What went wrong/)
+  assert.match(software, /This is an estimate, not an electrical design/)
+})
+
 // Check both language labels, the IT link and the PDF signatures in the generated site.
 test('electrical page offers separate labelled electrician CVs and retains the IT CV', () => {
   const dist = join(import.meta.dirname, '..', 'dist')

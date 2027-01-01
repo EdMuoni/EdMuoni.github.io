@@ -19,6 +19,7 @@ const result = computed(() => calculate(house.value))
 // Real problems, each with a before and an after. The code is quoted from my public thesis repository.
 const problems = [
   {
+    project: 'Thesis calculator',
     before: '504,10 €',
     after: '348,90 €',
     title: 'The home page showed a price the calculator never gave',
@@ -39,6 +40,7 @@ public async Task TheWorkedExampleTotal_MatchesWhatTheCalculatorActuallyReturns(
     …`,
   },
   {
+    project: 'Bill Watcher',
     before: '13.3 kWh',
     after: '13 325 kWh',
     title: 'On a German bill, 13.325 is thirteen thousand',
@@ -47,6 +49,7 @@ public async Task TheWorkedExampleTotal_MatchesWhatTheCalculatorActuallyReturns(
     fix: 'It now looks at all the numbers on the bill first. An amount like 1.315,18 shows which mark is which. If the bill doesn’t settle it, the number gets a flag, not a guess. Tests cover both countries and a bill that mixes them.',
   },
   {
+    project: 'Thesis calculator',
     before: '3 in the basket',
     after: 'empty',
     title: 'You signed out, but your basket stayed',
@@ -70,6 +73,7 @@ public async Task SigningOut_EmptiesTheCart()
     …`,
   },
   {
+    project: 'Bill Watcher',
     before: 'my own bills',
     after: 'unseen bills',
     title: 'A good score that proved nothing',
@@ -135,23 +139,27 @@ public async Task SigningOut_EmptiesTheCart()
       <h2>Problems I ran into</h2>
       <ul class="problems">
         <li v-for="problem in problems" :key="problem.title" v-reveal>
+          <p class="problem-project">{{ problem.project }}</p>
           <p class="change">
             <s><span class="sr-only">Before: </span>{{ problem.before }}</s>
             <span aria-hidden="true" class="arrow">→</span>
             <strong><span class="sr-only">After: </span>{{ problem.after }}</strong>
           </p>
           <h3>{{ problem.title }}</h3>
-          <dl>
-            <dt>What went wrong</dt>
-            <dd>{{ problem.wrong }}</dd>
-            <dt>Why</dt>
-            <dd>{{ problem.why }}</dd>
-            <dt>What I did</dt>
-            <dd>{{ problem.fix }}</dd>
-          </dl>
-          <details v-if="problem.code">
-            <summary>Show the test</summary>
-            <pre><code>{{ problem.code }}</code></pre>
+          <details>
+            <summary>Read the story</summary>
+            <dl>
+              <dt>What went wrong</dt>
+              <dd>{{ problem.wrong }}</dd>
+              <dt>Why</dt>
+              <dd>{{ problem.why }}</dd>
+              <dt>What I did</dt>
+              <dd>{{ problem.fix }}</dd>
+            </dl>
+            <details v-if="problem.code">
+              <summary>Show the test</summary>
+              <pre><code>{{ problem.code }}</code></pre>
+            </details>
           </details>
         </li>
       </ul>
@@ -222,6 +230,12 @@ public async Task SigningOut_EmptiesTheCart()
   padding: 0;
   display: grid;
   gap: 48px;
+}
+
+.problem-project {
+  margin: 0 0 6px;
+  font-weight: 600;
+  color: var(--accent-text);
 }
 
 /* The bug and its fix at a glance. */
