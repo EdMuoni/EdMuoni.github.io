@@ -4,7 +4,7 @@ import { defineConfig } from 'vite'
 import vue from '@vitejs/plugin-vue'
 
 // The build runs twice: once for the browser (dist/) and once with --ssr (dist-ssr/) for
-// scripts/prerender.ts.
+// scripts/prerender.ts. This function picks the output settings for the build Vite is running.
 export default defineConfig(({ isSsrBuild }) => ({
   base: '/',
   plugins: [vue()],

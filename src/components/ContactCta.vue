@@ -2,8 +2,8 @@
 import { contactLinks, cvFile } from '@/data/profile'
 
 // The closing block on a page: one sentence and the ways to reach me.
-withDefaults(defineProps<{ heading?: string }>(), {
-  heading: 'Let’s talk',
+withDefaults(defineProps<{ cvLabel?: string }>(), {
+  cvLabel: 'Download my CV',
 })
 </script>
 
@@ -11,7 +11,7 @@ withDefaults(defineProps<{ heading?: string }>(), {
   <section class="section contact-cta on-photo">
     <span class="ohm" aria-hidden="true">Ω</span>
     <div class="container">
-      <h2>{{ heading }}</h2>
+      <h2>Let’s talk</h2>
       <p class="lead">
         I’m looking for a developer job in Estonia, elsewhere in the EU or anywhere in the world.
         Email is the quickest way to reach me.
@@ -22,7 +22,7 @@ withDefaults(defineProps<{ heading?: string }>(), {
           <a :href="link.href">{{ link.detail }}</a>
         </li>
       </ul>
-      <p class="btn-row cv"><a :href="cvFile" class="btn" download>Download my CV</a></p>
+      <p class="btn-row cv"><a :href="cvFile" class="btn" download>{{ cvLabel }}</a></p>
     </div>
   </section>
 </template>

@@ -7,6 +7,7 @@ import { motionAllowed } from '@/composables/useMotion'
 const DURATION = 600 // same as the transition in motion.css
 let observer: IntersectionObserver | undefined
 
+// Once visible, stop watching this element and remove the temporary animation classes.
 function show(el: HTMLElement) {
   observer?.unobserve(el)
   el.classList.remove('reveal-hidden')
@@ -15,8 +16,10 @@ function show(el: HTMLElement) {
   window.setTimeout(() => el.classList.remove('reveal'), DURATION + delay + 50)
 }
 
+// All reveal elements share one observer instead of starting one watcher per element.
 function getObserver(): IntersectionObserver {
   observer ??= new IntersectionObserver(
+    // Reveal only the elements that have entered the visible area.
     (entries) => {
       for (const entry of entries) if (entry.isIntersecting) show(entry.target as HTMLElement)
     },
@@ -26,8 +29,10 @@ function getObserver(): IntersectionObserver {
 }
 
 export const reveal: Directive<HTMLElement, number | undefined> = {
+  // The server adds no animation attributes; the browser decides whether animation is appropriate.
   getSSRProps: () => ({}),
 
+  // Watch elements below the screen only when motion is allowed and the browser supports observing them.
   mounted(el, binding) {
     if (!motionAllowed() || !('IntersectionObserver' in window)) return
     if (el.getBoundingClientRect().top < window.innerHeight) return
@@ -36,6 +41,7 @@ export const reveal: Directive<HTMLElement, number | undefined> = {
     getObserver().observe(el)
   },
 
+  // Stop watching an element when Vue removes it from the page.
   beforeUnmount(el) {
     observer?.unobserve(el)
   },

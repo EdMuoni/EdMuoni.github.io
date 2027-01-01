@@ -1,6 +1,6 @@
 // Name, role and contact links.
 
-import type { Hue } from './projects'
+import type { Hue } from '../domain/projects.ts'
 
 export interface ContactLink {
   label: string
@@ -19,6 +19,7 @@ const roles: { name: string; hue: Hue }[] = [
 export const profile = {
   name: 'Edgar Muoni',
   roles,
+  // Take each role's name and join them for places that need a single line of text.
   role: roles.map((r) => r.name).join(' · '),
   location: 'Tallinn, Estonia',
   email: 'edgar.muoni@gmail.com',

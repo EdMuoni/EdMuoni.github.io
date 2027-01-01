@@ -2,12 +2,13 @@
 import { RouterLink } from 'vue-router'
 import ContactCta from '@/components/ContactCta.vue'
 import PageIntro from '@/components/PageIntro.vue'
+import SiteIcon from '@/components/SiteIcon.vue'
 import ThemedImage from '@/components/ThemedImage.vue'
 import TimelineList from '@/components/TimelineList.vue'
 import { education, experience, languages, skillGroups, strengths } from '@/data/career'
 import { headerPhotos } from '@/data/photos'
 import { cvFile } from '@/data/profile'
-import { findProject, projectPath } from '@/data/projects'
+import { findProject, projectPath } from '@/application/projects'
 
 const voltvibe = findProject('voltvibe')!
 
@@ -34,7 +35,7 @@ const path = [
     icon: 'globe',
     hue: 'gold',
   },
-]
+] as const
 
 // Off the keyboard, each with an icon.
 const hobbies = [
@@ -43,7 +44,7 @@ const hobbies = [
   { label: 'Long walks', icon: 'path' },
   { label: 'Board games', icon: 'die' },
   { label: 'Books', icon: 'book' },
-]
+] as const
 </script>
 
 <template>
@@ -59,17 +60,7 @@ const hobbies = [
       <h2>From electrician to developer</h2>
       <ol class="path">
         <li v-for="(step, i) in path" :key="step.period" v-reveal="i" :class="`hue-${step.hue}`">
-          <svg class="badge" viewBox="0 0 48 48" aria-hidden="true">
-            <path v-if="step.icon === 'bolt'" d="M27 5 11 27h12l-3 16 17-23H25Z" />
-            <template v-else-if="step.icon === 'cap'">
-              <path d="M4 18 24 9l20 9-20 9Z" />
-              <path d="M12 22v9c0 3 5 6 12 6s12-3 12-6v-9M44 18v11" />
-            </template>
-            <template v-else>
-              <circle cx="24" cy="24" r="18" />
-              <path d="M6 24h36M24 6c-7 7-7 29 0 36M24 6c7 7 7 29 0 36" />
-            </template>
-          </svg>
+          <SiteIcon :name="step.icon" class="badge" />
           <span class="period">{{ step.period }}</span>
           <h3>{{ step.title }}</h3>
           <p>{{ step.text }}</p>
@@ -143,28 +134,7 @@ const hobbies = [
       <p v-reveal>I volunteer with older people through Seltsilised.</p>
       <ul class="hobbies" aria-label="Hobbies">
         <li v-for="(hobby, i) in hobbies" :key="hobby.label" v-reveal="i" :class="i % 2 ? 'hue-gold' : 'hue-green'">
-          <svg class="hobby-icon" viewBox="0 0 48 48" aria-hidden="true">
-            <template v-if="hobby.icon === 'disc'">
-              <ellipse cx="24" cy="26" rx="18" ry="7" />
-              <path d="M8 24c3-5 29-5 32 0M14 12c4-2 8-3 12-3" />
-            </template>
-            <path
-              v-else-if="hobby.icon === 'wave'"
-              d="M4 20c5 0 5-4 10-4s5 4 10 4 5-4 10-4 5 4 10 4M4 31c5 0 5-4 10-4s5 4 10 4 5-4 10-4 5 4 10 4"
-            />
-            <template v-else-if="hobby.icon === 'path'">
-              <path d="M16 43c0-8 18-8 18-16S16 19 16 11" />
-              <circle cx="16" cy="7" r="2" />
-            </template>
-            <template v-else-if="hobby.icon === 'die'">
-              <rect x="9" y="9" width="30" height="30" rx="6" />
-              <path d="M17 17h.01M31 17h.01M24 24h.01M17 31h.01M31 31h.01" class="pip" />
-            </template>
-            <template v-else>
-              <path d="M6 12c6-2 12-2 18 2 6-4 12-4 18-2v26c-6-2-12-2-18 2-6-4-12-4-18-2Z" />
-              <path d="M24 14v26" />
-            </template>
-          </svg>
+          <SiteIcon :name="hobby.icon" class="hobby-icon" />
           {{ hobby.label }}
         </li>
       </ul>
@@ -382,7 +352,7 @@ const hobbies = [
   padding: 12px;
 }
 
-.hobby-icon .pip {
+.hobby-icon :deep(.pip) {
   stroke-width: 5;
 }
 </style>

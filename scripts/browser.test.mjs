@@ -1,0 +1,122 @@
+import assert from 'node:assert/strict'
+import { after, before, test } from 'node:test'
+import { chromium } from 'playwright'
+import { preview } from 'vite'
+
+let server
+let browser
+let base
+
+// Serve the already-built site on a free local port, then open a real browser.
+before(async () => {
+  server = await preview({ preview: { host: '127.0.0.1', port: 0, strictPort: false } })
+  const address = server.httpServer.address()
+  if (!address || typeof address === 'string') throw new Error('Could not find the preview server address')
+  base = `http://127.0.0.1:${address.port}`
+  browser = await chromium.launch(process.env.BROWSER_CHANNEL ? { channel: process.env.BROWSER_CHANNEL } : {})
+})
+
+// Release the browser and listening socket even if an assertion fails.
+after(async () => {
+  await browser?.close()
+  await new Promise((resolve, reject) => server?.httpServer.close((error) => error ? reject(error) : resolve()))
+})
+
+// A fresh browser context keeps preferences and page state from leaking between tests.
+async function withPage(options, run) {
+  const context = await browser.newContext(options)
+  try {
+    await run(await context.newPage(), context)
+  } finally {
+    await context.close()
+  }
+}
+
+// Route guards must also run when only the project slug changes.
+test('unknown project after a valid project shows 404 without losing its URL', async () => {
+  await withPage({ reducedMotion: 'reduce' }, async (page) => {
+    await page.goto(`${base}/projects/voltvibe/`, { waitUntil: 'networkidle' })
+    await page.evaluate(() => document.querySelector('#app').__vue_app__.config.globalProperties.$router.push('/projects/does-not-exist?from=test#part'))
+    await page.getByRole('heading', { name: 'This page does not exist' }).waitFor()
+    assert.equal(new URL(page.url()).pathname, '/projects/does-not-exist')
+    assert.equal(new URL(page.url()).search, '?from=test')
+    assert.equal(new URL(page.url()).hash, '#part')
+  })
+})
+
+// A manual choice still wins over later device changes when browser storage is blocked.
+test('manual motion choice survives system changes without storage', async () => {
+  await withPage({ reducedMotion: 'no-preference' }, async (page) => {
+    await page.addInitScript(() => {
+      Storage.prototype.getItem = () => { throw new Error('storage blocked') }
+      Storage.prototype.setItem = () => { throw new Error('storage blocked') }
+    })
+    await page.goto(`${base}/`, { waitUntil: 'networkidle' })
+    await page.getByRole('button', { name: 'Turn animations off' }).click()
+    await page.emulateMedia({ reducedMotion: 'reduce' })
+    await page.waitForTimeout(150)
+    await page.emulateMedia({ reducedMotion: 'no-preference' })
+    await page.waitForTimeout(150)
+    assert.equal(await page.locator('html').getAttribute('data-motion'), 'reduced')
+  })
+})
+
+// Older browsers without IntersectionObserver must still show usable static content.
+test('missing IntersectionObserver leaves a still mascot and finished film without errors', async () => {
+  await withPage({}, async (page) => {
+    const errors = []
+    page.on('pageerror', (error) => errors.push(error.message))
+    page.on('console', (message) => { if (message.type() === 'error') errors.push(message.text()) })
+    await page.addInitScript(() => { delete window.IntersectionObserver })
+    await page.goto(`${base}/`, { waitUntil: 'networkidle' })
+    assert.equal(await page.locator('.ohm img').count(), 1)
+    await page.goto(`${base}/electrical-work/`, { waitUntil: 'networkidle' })
+    assert.equal(await page.locator('.film').getAttribute('data-state'), 'end')
+    await page.getByRole('button', { name: 'Turn animations off' }).click()
+    await page.getByRole('button', { name: 'Turn animations on' }).click()
+    assert.equal(await page.locator('.film').getAttribute('data-state'), 'end')
+    assert.deepEqual(errors, [])
+  })
+})
+
+// The video follows viewport changes in both directions without requiring a reload.
+test('backdrop video follows the screen width', async () => {
+  await withPage({ viewport: { width: 800, height: 900 }, reducedMotion: 'no-preference' }, async (page) => {
+    await page.goto(`${base}/`, { waitUntil: 'networkidle' })
+    assert.equal(await page.locator('.backdrop video').count(), 0)
+    await page.setViewportSize({ width: 1280, height: 900 })
+    await page.locator('.backdrop video').first().waitFor({ state: 'attached' })
+    await page.setViewportSize({ width: 800, height: 900 })
+    await page.waitForFunction(() => document.querySelectorAll('.backdrop video').length === 0)
+  })
+})
+
+// Autoplay begins only when half the recording is visible, and pauses below that threshold.
+test('recording waits until half is visible', async () => {
+  await withPage({ viewport: { width: 1280, height: 720 }, reducedMotion: 'no-preference' }, async (page) => {
+    await page.addInitScript(() => {
+      const NativeObserver = window.IntersectionObserver
+      window.IntersectionObserver = class extends NativeObserver {
+        constructor(callback, options) {
+          super(callback, options)
+          this.callback = callback
+        }
+        observe(element) {
+          if (element.matches('video[controls]')) {
+            window.sendVideoVisibility = (ratio) => this.callback([{ target: element, isIntersecting: ratio > 0, intersectionRatio: ratio }], this)
+          } else super.observe(element)
+        }
+      }
+    })
+    await page.goto(`${base}/software/`, { waitUntil: 'networkidle' })
+    await page.waitForFunction(() => typeof window.sendVideoVisibility === 'function')
+    const video = page.locator('video[controls]')
+    await page.evaluate(() => window.sendVideoVisibility(0.04))
+    await page.waitForTimeout(500)
+    assert.equal(await video.evaluate((el) => el.paused), true)
+    await page.evaluate(() => window.sendVideoVisibility(0.5))
+    await page.waitForFunction(() => !document.querySelector('video[controls]').paused)
+    await page.evaluate(() => window.sendVideoVisibility(0.49))
+    await page.waitForFunction(() => document.querySelector('video[controls]').paused)
+  })
+})

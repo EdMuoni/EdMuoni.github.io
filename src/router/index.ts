@@ -7,7 +7,7 @@ import {
   type Router,
 } from 'vue-router'
 
-import { findProject } from '@/data/projects'
+import { findProject } from '@/application/projects'
 import HomeView from '@/views/HomeView.vue'
 import { movedToSoftware, pages, type PageInfo } from './pages'
 
@@ -57,19 +57,23 @@ export function createAppRouter(): Router {
       {
         path: pages.software.path,
         name: 'software',
+        // Fetch this page's code when someone visits, instead of loading it with the home page.
         component: () => import('@/views/SoftwareView.vue'),
         meta: meta(pages.software),
       },
+      // Turn each old address into a redirect to the software page.
       ...movedToSoftware.map((path) => ({ path, redirect: pages.software.path })),
       {
         path: pages.school.path,
         name: 'school',
+        // Load the school view when the visitor needs it.
         component: () => import('@/views/SchoolView.vue'),
         meta: meta(pages.school),
       },
       {
         path: pages.electrical.path,
         name: 'electrical-work',
+        // Load the electrical view only when its address is visited.
         component: () => import('@/views/ElectricalView.vue'),
         meta: meta(pages.electrical),
       },
@@ -77,23 +81,15 @@ export function createAppRouter(): Router {
         // One page per project, e.g. /projects/voltvibe.
         path: '/projects/:slug',
         name: 'project',
+        // All project addresses share this view, loaded on demand.
         component: () => import('@/views/ProjectView.vue'),
         // Title and description come from the project (see titleAndDescription).
         meta: notFound,
-        // Unknown slug: show the 404 view but keep the typed address.
-        beforeEnter: (to) =>
-          findProject(String(to.params.slug))
-            ? true
-            : {
-                name: 'not-found',
-                params: { pathMatch: to.path.substring(1).split('/') },
-                query: to.query,
-                hash: to.hash,
-              },
       },
       {
         path: '/:pathMatch(.*)*',
         name: 'not-found',
+        // Load the not-found page only for an address the router cannot match.
         component: () => import('@/views/NotFoundView.vue'),
         meta: notFound,
       },
@@ -105,6 +101,12 @@ export function createAppRouter(): Router {
       while (document.querySelector('.page-leave-active')) await new Promise(requestAnimationFrame)
       return savedPosition ?? { el: to.hash, top: 96 }
     },
+  })
+
+  // Check every project navigation, including changes between slugs on the same route.
+  router.beforeEach((to) => {
+    if (to.name !== 'project' || findProject(String(to.params.slug))) return true
+    return { name: 'not-found', params: { pathMatch: to.path.substring(1).split('/') }, query: to.query, hash: to.hash }
   })
 
   // Update the tab title and the page's address in the browser. Pre-rendering writes them into the HTML instead.

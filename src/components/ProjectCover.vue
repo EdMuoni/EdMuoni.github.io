@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { Project } from '@/data/projects'
+import type { Project } from '@/domain/projects'
 import ThemedImage from './ThemedImage.vue'
 
 // Top of a project card: the first screenshot, or a stock photo if there is none. Decoration only.

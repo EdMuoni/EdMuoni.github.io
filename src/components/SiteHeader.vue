@@ -17,9 +17,11 @@ const pages = [
 // The phone menu closes when the page changes.
 const menu = ref<HTMLDetailsElement>()
 const route = useRoute()
+// Close the details element if it exists; this is also used when the route changes.
 const closeMenu = () => {
   if (menu.value) menu.value.open = false
 }
+// Watch the route's path and close the menu whenever navigation changes it.
 watch(() => route.path, closeMenu)
 
 // Closing hides the link that was used, so the focus goes on to the page instead of getting lost.

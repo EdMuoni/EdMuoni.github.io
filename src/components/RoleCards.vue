@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { RouterLink } from 'vue-router'
+import SiteIcon from './SiteIcon.vue'
 
 // The three roles from the title, each with an icon, one line and a project that shows it.
 const roles = [
@@ -24,31 +25,16 @@ const roles = [
     text: 'I blocked a race condition in a team’s app, then wrote a Playwright test that checks it.',
     to: '/projects/defence-forces-internship',
     link: 'See the internship',
-    icon: 'check',
+    icon: 'shield',
     hue: 'gold',
   },
-]
+] as const
 </script>
 
 <template>
   <ul class="roles">
     <li v-for="(role, i) in roles" :key="role.title" v-reveal="i" class="role lift" :class="`hue-${role.hue}`">
-      <svg class="icon" viewBox="0 0 48 48" aria-hidden="true">
-        <template v-if="role.icon === 'stack'">
-          <path pathLength="1" d="M24 6 42 15 24 24 6 15Z" />
-          <path pathLength="1" d="M6 24l18 9 18-9" />
-          <path pathLength="1" d="M6 33l18 9 18-9" />
-        </template>
-        <template v-else-if="role.icon === 'chip'">
-          <rect pathLength="1" x="13" y="13" width="22" height="22" rx="4" />
-          <path pathLength="1" d="M19 6v7M29 6v7M19 35v7M29 35v7M6 19h7M6 29h7M35 19h7M35 29h7" />
-          <path pathLength="1" d="M26 18l-5 7h6l-5 7" />
-        </template>
-        <template v-else>
-          <path pathLength="1" d="M24 5 40 11v12c0 10-7 17-16 20C15 40 8 33 8 23V11Z" />
-          <path pathLength="1" d="M16 24l6 6 11-12" />
-        </template>
-      </svg>
+      <SiteIcon :name="role.icon" class="icon" draw />
       <h3>{{ role.title }}</h3>
       <p>{{ role.text }}</p>
       <RouterLink :to="role.to" class="role-link">{{ role.link }}</RouterLink>
@@ -109,8 +95,8 @@ const roles = [
 }
 
 /* The icon draws itself again when the card is pointed at. */
-.role:hover .icon *,
-.role:focus-within .icon * {
+.role:hover .icon :deep(*),
+.role:focus-within .icon :deep(*) {
   stroke-dasharray: 1;
   animation: icon-draw 0.9s ease-out;
 }

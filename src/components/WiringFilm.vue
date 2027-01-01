@@ -33,7 +33,9 @@ const rooms = [
   [278, 145, 230],
 ]
 
+// Each x is a position on the same row y; return one SVG path containing all the lamp shapes.
 const lamps = (y: number, ...xs: number[]) => xs.map((x) => `M${x - 10} ${y}a10 10 0 0 1 20 0Z`).join('')
+// The socket positions work the same way, but each shape is a small square.
 const sockets = (y: number, ...xs: number[]) => xs.map((x) => `M${x - 5} ${y}h10v10h-10Z`).join('')
 
 // The house from VoltVibe's own example, circuit by circuit: its breaker, what hangs on it and the way
@@ -48,10 +50,14 @@ const circuits = [
   { breaker: 'B32', width: 5, cable: 'M304.5 224V358', fittings: '' },
 ]
 
+// Position a device in the diagram from its zero-based slot number.
 const slot = (i: number) => 77 + 35 * i
-const wired = (i: number) => WIRING + 0.55 * i // the cable starts; its breaker drops in 0.7 s later
-const live = (i: number) => POWER + 0.1 * (circuits.length - i) // the main switch on the right goes first
+// Start each cable slightly after the previous one; its breaker drops in 0.7 seconds later.
+const wired = (i: number) => WIRING + 0.55 * i
+// Switch the devices on from right to left, starting with the main switch.
+const live = (i: number) => POWER + 0.1 * (circuits.length - i)
 
+// Turn each circuit into a positioned, timed panel device; the RCD occupies two slots.
 const devices = [
   ...circuits.map(({ breaker }, i) => ({ label: breaker, x: slot(i), width: 35, screws: [17.5], from: wired(i) + 0.7, on: live(i) })),
   { label: 'RCD', x: slot(7), width: 70, screws: [17.5, 52.5], from: HOUSE + 1.3, on: POWER },
@@ -72,9 +78,11 @@ const state = ref<'wait' | 'play' | 'end'>('wait')
 const { motionOn } = useMotion()
 usePauseOffscreen(film)
 
+// Wait for the film images, but stop waiting after six seconds so a broken image cannot freeze it.
 async function start() {
-  // A photo that is slow or never comes must not hold the film up for good.
+  // Ask each image to decode; a failed image does not prevent the rest of the film from playing.
   const photos = [...film.value!.querySelectorAll('img')].map((img) => img.decode().catch(() => {}))
+  // Continue when all images finish or when the six-second backup timer runs out, whichever comes first.
   await Promise.race([Promise.all(photos), new Promise((resolve) => setTimeout(resolve, 6000))])
   // Left the page or switched animations off in the meantime: not seen yet.
   if (!film.value || !motionOn.value) return
@@ -83,20 +91,24 @@ async function start() {
 }
 
 let observer: IntersectionObserver | undefined
+// On return visits show the ending; otherwise start only after the captions reach the screen.
 onMounted(() => {
-  if (played) state.value = 'end'
-  // In view means the captions under it too.
+  if (played || !('IntersectionObserver' in window)) state.value = 'end'
+  if (!('IntersectionObserver' in window) || !words.value) return
+  // In view means the captions under it too; start only while the film is waiting.
   observer = new IntersectionObserver(([entry]) => {
     if (entry?.isIntersecting && state.value === 'wait') start()
   })
-  observer.observe(words.value!)
+  observer.observe(words.value)
 })
+// Stop watching after the film is removed.
 onBeforeUnmount(() => observer?.disconnect())
-watch(motionOn, () => (state.value = 'wait'))
+// Restart when motion is enabled, or keep the finished picture if the browser cannot observe it.
+watch(motionOn, () => (state.value = 'IntersectionObserver' in window ? 'wait' : 'end'))
 </script>
 
 <template>
-  <div ref="film" class="film" :data-state="state">
+  <div ref="film" class="film" :data-state="state" :style="{ '--prices-at': `${PRICES}s` }">
     <!-- The captions below tell the same story in words. -->
     <div class="stage" aria-hidden="true">
       <svg viewBox="0 0 560 660">
@@ -121,7 +133,7 @@ watch(motionOn, () => (state.value = 'wait'))
             <rect class="box" x="48" y="288" width="460" height="324" rx="10" />
             <path class="rail" d="M66 437H490" />
           </g>
-          <!-- What stays of the cables when the house goes away. -->
+          <!-- Make one short path at the centre of each device: these cable ends stay after the house fades. -->
           <path
             class="in phone-out stubs"
             :d="devices.map(({ x, width }) => `M${x + width / 2} 289V358`).join('')"
@@ -144,6 +156,7 @@ watch(motionOn, () => (state.value = 'wait'))
           <g class="power" :style="{ '--on': `${live(6)}s` }">
             <g class="in cooker" :style="time(HOUSE + 1.5)">
               <rect x="289" y="196" width="32" height="32" rx="3" />
+              <!-- Pair each of two x positions with two y positions to draw four cooker rings. -->
               <path class="rings" :d="[298, 312].flatMap((x) => [205, 219].map((y) => `M${x - 4.5} ${y}a4.5 4.5 0 1 0 9 0a4.5 4.5 0 1 0-9 0`)).join('')" :style="{ '--wired': `${wired(6)}s` }" />
             </g>
           </g>
@@ -161,6 +174,7 @@ watch(motionOn, () => (state.value = 'wait'))
             <text class="breaker" :x="x + width / 2" y="478">{{ label }}</text>
           </g>
           <g class="in phone-out" :style="time(POWER + 0.8, PRICES)">
+            <!-- Add a short connection from the horizontal busbar to the centre of each device. -->
             <path class="busbar" :d="`M92.5 527H359${devices.map(({ x, width }) => `M${x + width / 2} 516V527`).join('')}`" />
           </g>
           <g class="in phone-out" :style="time(WIRING, PRICES)">
@@ -459,14 +473,14 @@ text {
 
 /* The last 318 of the picture's 773 pixels: three rows and the total. */
 .list img {
-  animation: film-scroll 2.2s calc(17.4s - var(--skip)) ease-in-out forwards;
+  animation: film-scroll 2.2s calc(var(--prices-at) + 1.4s - var(--skip)) ease-in-out forwards;
 }
 
 /* At the end the price list takes the place of the house and the board makes room for it. On phones the
    list is taller, so only the breakers stay. */
 .panel {
   --down: 16px;
-  animation: film-down 0.5s calc(16s - var(--skip)) ease-in-out forwards;
+  animation: film-down 0.5s calc(var(--prices-at) - var(--skip)) ease-in-out forwards;
 }
 
 /* The same animation on every width: a new one would start from zero when the phone is turned. */

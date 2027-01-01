@@ -1,6 +1,9 @@
 // Header photos from Unsplash (Unsplash License). Each one is credited under the photo, on the page
 // that shows it. Each one is stored in three widths in public/img/headers/.
 
+import type { StockPhoto } from '../domain/photos.ts'
+export type { StockPhoto } from '../domain/photos.ts'
+
 export interface HeaderPhoto {
   /** The file name without its width, e.g. 'circuit-board' for circuit-board-1280.jpg. */
   name: string
@@ -80,22 +83,12 @@ export const headerPhotos = {
   },
 } satisfies Record<string, HeaderPhoto>
 
-/** A free stock photo (Unsplash or Pexels License), credited where it is shown. */
-export interface StockPhoto {
-  file: string
-  author: string
-  /** The photo's own page. */
-  url: string
-  site: 'Unsplash' | 'Pexels'
-}
-
 /** Stock photos of ships, buildings and factories: my own photos are only close-ups. */
 export const stripPhotos: (StockPhoto & { alt: string })[] = [
   { file: '/img/photos/strip-ship-switchboard.jpg', alt: 'The control room of a ship, with a long wall of switchboards.', author: 'Dmitrijs Safrans', url: 'https://unsplash.com/photos/a-control-room-filled-with-lots-of-electronic-equipment-2CakbXfm_gM', site: 'Unsplash' },
   { file: '/img/photos/strip-cable-trays.jpg', alt: 'A cable tray and red pipes under a concrete ceiling.', author: 'Valentin Lacoste', url: 'https://unsplash.com/photos/concrete-ceiling-with-red-pipes-and-cable-trays-KsLbHArxEuU', site: 'Unsplash' },
   { file: '/img/photos/strip-control-cabinet.jpg', alt: 'An open control cabinet with rows of modules and wires.', author: 'Raymond Sime', url: 'https://unsplash.com/photos/open-industrial-electrical-control-panel-with-wires-and-modules-NAchd3UmxXo', site: 'Unsplash' },
   { file: '/img/photos/strip-ship-dry-dock.jpg', alt: 'The red hull of a ship in dry dock.', author: 'Thomas Lohmann', url: 'https://unsplash.com/photos/a-large-red-and-black-boat-being-worked-on-h8m5XN7D_ac', site: 'Unsplash' },
-  { file: '/img/photos/strip-socket-wiring.jpg', alt: 'Hands with pliers wiring a row of wall sockets.', author: 'Ksenia Chernaya', url: 'https://www.pexels.com/photo/an-electrician-using-pliers-to-repair-the-ac-power-plugs-and-sockets-5691588/', site: 'Pexels' },
   { file: '/img/photos/strip-clamp-meter.jpg', alt: 'A clamp meter lying on cables, next to a junction box.', author: 'Hobi industri', url: 'https://unsplash.com/photos/black-and-yellow-clamp-meter-NLBJ2I0lNr4', site: 'Unsplash' },
 ]
 

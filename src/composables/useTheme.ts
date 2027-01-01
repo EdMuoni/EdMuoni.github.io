@@ -5,6 +5,7 @@ export type Theme = 'light' | 'dark'
 const STORAGE_KEY = 'theme' // index.html uses the same key
 const darkQuery = '(prefers-color-scheme: dark)'
 
+// A visitor's chosen theme wins; otherwise use the device's light or dark setting.
 function currentTheme(): Theme {
   const chosen = document.documentElement.dataset.theme
   if (chosen === 'light' || chosen === 'dark') return chosen
@@ -16,7 +17,9 @@ function currentTheme(): Theme {
 const theme = ref<Theme>('light')
 let followingSystem = false
 
+// Components share the same theme, and only one listener follows system changes.
 export function useTheme() {
+  // Once in the browser, update the shared value to match the theme already shown on screen.
   onMounted(() => {
     theme.value = currentTheme()
 
@@ -24,12 +27,14 @@ export function useTheme() {
     // visitor has used the button, currentTheme() returns their choice and nothing changes.
     if (!followingSystem) {
       followingSystem = true
+      // Re-read the active theme when the device changes between light and dark.
       window.matchMedia(darkQuery).addEventListener('change', () => {
         theme.value = currentTheme()
       })
     }
   })
 
+  // Switch colours now and try to save the choice for the next visit.
   function toggle() {
     theme.value = theme.value === 'dark' ? 'light' : 'dark'
     document.documentElement.dataset.theme = theme.value
