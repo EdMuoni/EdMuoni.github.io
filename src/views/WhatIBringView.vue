@@ -49,10 +49,14 @@ const hobbies = [
 
 <template>
   <PageIntro
-    title="What I bring"
+    title="Experience and skills"
     :photo="headerPhotos.whatIBring"
   >
-    <p class="btn-row"><a :href="cvFile" class="btn btn-primary" download>Download my CV</a></p>
+    <p class="btn-row">
+      <a :href="cvFile" class="btn btn-primary" download>Download my CV</a>
+      <a href="#skills" class="btn">Skills</a>
+      <a href="#experience" class="btn">Work history</a>
+    </p>
   </PageIntro>
 
   <section class="section">
@@ -93,7 +97,7 @@ const hobbies = [
     </div>
   </section>
 
-  <section class="section">
+  <section id="skills" class="section">
     <div class="container">
       <h2>Skills</h2>
       <p class="muted intro">
@@ -114,7 +118,7 @@ const hobbies = [
     </div>
   </section>
 
-  <section class="section">
+  <section id="experience" class="section">
     <div class="container columns">
       <div>
         <h2>Work history</h2>
@@ -145,6 +149,11 @@ const hobbies = [
 </template>
 
 <style scoped>
+#skills,
+#experience {
+  scroll-margin-top: 96px;
+}
+
 .strengths {
   list-style: none;
   padding: 0;

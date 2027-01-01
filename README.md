@@ -2,8 +2,8 @@
 
 My portfolio site: **https://edmuoni.github.io/**
 
-It has five main pages (about me, software, what I bring, school projects and electrical work), and
-every project has its own page too. The Software page has a working calculator you can try.
+It has five main pages (home, projects, experience and skills, school projects and electrical work),
+and every project has its own page too. The projects page has a working calculator you can try.
 
 ## Stack
 
@@ -51,8 +51,9 @@ On Windows PowerShell use `npm.cmd` and `npx.cmd` if PowerShell blocks the scrip
   The electrician links are in `src/views/ElectricalView.vue`; check personal details before replacing a PDF.
 
 To add a project, add it to `src/data/projects.ts`. Its place on the Software or
-School projects page and its own page are created from that. A project can also provide an optional
-`architecture` section, displayed as an ordered explanation on its own page. The build rejects
+School projects page and its own page are created from that. An optional `overview` gives a concise,
+accurate status and role. A project can also provide an optional `architecture` section, displayed as
+an ordered explanation on its own page. The build rejects
 missing, malformed or duplicate project slugs, missing school courses, invalid highlights and missing pictures.
 GitHub Actions runs tests, type checking, the pre-render build, generated-page checks and browser tests
 as separate steps before deployment.

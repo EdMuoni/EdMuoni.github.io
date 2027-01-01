@@ -1,25 +1,20 @@
 <script setup lang="ts">
 import { RouterLink } from 'vue-router'
 import { findProject, hueOf, projectPath } from '@/application/projects'
-import ThemedImage from './ThemedImage.vue'
+import ProjectCover from './ProjectCover.vue'
 
-// Four screenshots of my own work on a deep green panel. Each opens its project.
-// Only projects whose first picture is a screen: a diagram's text is too small to read here.
-// `label` is a short name when the title would not fit a tile.
+// Keep the most relevant work first; each tile links to its full project story.
 const picks = [
-  { slug: 'voltvibe' },
-  { slug: 'panel-calculator-thesis', label: 'Thesis calculator' },
-  { slug: 'bicycle-website' },
-  { slug: 'space-invaders' },
-]
-  // Match each chosen slug to its full project so the tile can link to it.
-  .map((pick) => ({ ...pick, project: findProject(pick.slug)! }))
-  // The label on the picture names the link, so the picture itself stays silent.
-  .map(({ project, label = project.title }) => ({
-    project,
-    shot: { ...project.screenshots[0]!, alt: '' },
-    label,
-  }))
+  { slug: 'voltvibe', label: 'VoltVibe', status: 'Solo project · not online yet' },
+  { slug: 'defence-forces-internship', label: 'KOLT-chat', status: 'Internship · internal project' },
+  { slug: 'bill-watcher', label: 'Bill Watcher', status: 'Solo project · no customer screens yet' },
+  { slug: 'achiral-nurse-assistant', label: 'aChiral Nurse Assistant', status: 'Internship prototype · fictitious patients', pictureNote: 'Early plan' },
+].map((pick) => {
+  // Stop the build if a featured project is renamed or removed, rather than silently making a broken tile.
+  const project = findProject(pick.slug)
+  if (!project) throw new Error(`Featured project not found: ${pick.slug}`)
+  return { ...pick, project }
+})
 </script>
 
 <template>
@@ -30,11 +25,15 @@ const picks = [
           <h2>My work</h2>
           <RouterLink to="/software" class="btn">See my main projects</RouterLink>
         </div>
-        <ul class="collage">
-          <li v-for="({ project, shot, label }, i) in picks" :key="project.slug" v-reveal="i" :class="`hue-${hueOf(project)}`">
+        <ul class="featured" aria-label="Featured projects">
+          <li v-for="({ project, label, status, pictureNote }, i) in picks" :key="project.slug" v-reveal="i" :class="`hue-${hueOf(project)}`">
             <RouterLink :to="projectPath(project)" class="tile">
-              <ThemedImage :shot="shot" />
-              <span class="label">{{ label }}</span>
+              <ProjectCover :project="project" />
+              <span class="tile-text">
+                <strong>{{ label }}</strong>
+                <span>{{ status }}</span>
+                <small v-if="pictureNote || (!project.screenshots.length && project.photo)">{{ pictureNote || 'Illustrative photo' }}</small>
+              </span>
             </RouterLink>
           </li>
         </ul>
@@ -60,12 +59,12 @@ const picks = [
   align-self: center;
 }
 
-.collage {
+.featured {
   list-style: none;
   padding: 0;
   margin: 0;
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: minmax(0, 1fr);
   gap: 14px;
 }
 
@@ -73,9 +72,12 @@ const picks = [
 .tile {
   position: relative;
   display: block;
+  height: 100%;
   overflow: hidden;
   border: 1px solid rgb(227 194 120 / 0.35);
   border-radius: 10px;
+  color: #fff;
+  text-decoration: none;
   box-shadow: 0 10px 26px rgb(4 20 15 / 0.45);
   transition:
     transform 0.25s ease-out,
@@ -88,37 +90,31 @@ const picks = [
   border-color: var(--gold-bright);
 }
 
-.tile :deep(img) {
-  width: 100%;
-  aspect-ratio: 16 / 10;
-  object-fit: cover;
-  object-position: top;
-  background: #fff;
+.tile :deep(.cover) {
+  aspect-ratio: 16 / 9;
+  border: 0;
+  border-radius: 0;
 }
 
-.label {
-  position: absolute;
-  left: 8px;
-  bottom: 8px;
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  max-width: calc(100% - 16px);
-  padding: 3px 10px 3px 8px;
-  border-radius: 999px;
-  background: rgb(4 20 15 / 0.88);
-  color: #fff;
-  font-size: 0.72rem;
-  font-weight: 600;
-  white-space: nowrap;
+.tile-text {
+  display: grid;
+  gap: 4px;
+  padding: 12px 14px 14px;
 }
 
-.label::before {
-  content: '';
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: var(--hue-bright);
+.tile-text strong {
+  font-size: 1rem;
+}
+
+.tile-text span,
+.tile-text small {
+  font-size: 0.85rem;
+}
+
+@media (min-width: 600px) {
+  .featured {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
 @media (min-width: 860px) {
@@ -128,12 +124,8 @@ const picks = [
     padding: 44px 40px 48px;
   }
 
-  .collage {
+  .featured {
     gap: 18px;
-  }
-
-  .label {
-    font-size: 0.85rem;
   }
 }
 </style>

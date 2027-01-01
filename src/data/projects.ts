@@ -16,6 +16,7 @@ export const projects: Project[] = [
     summary:
       'A web shop for electrical parts, with a calculator that turns a building’s details into a priced parts list.',
     context: 'My diploma thesis, grown into a product · not online yet · solo developer',
+    overview: { status: 'Local only; not online yet', role: 'Solo developer' },
     problemMark: 'works it out for you',
     problem:
       'An electrician can’t quote a job until someone works out the breakers, how much cable, the ' +
@@ -82,6 +83,7 @@ export const projects: Project[] = [
     summary:
       'Full-stack work in a team building a messaging app for military personnel, with a Vue 3 front end and a Rust back end.',
     context: 'Software Development Intern, full-stack · Estonian Defence Forces · June–September 2026',
+    overview: { status: 'Internal project', role: 'Full-stack intern in a team' },
     problemMark: 'could run twice at the same time',
     problem:
       'The team’s messaging app had a race condition: the same action could run twice at the same time.',
@@ -95,6 +97,16 @@ export const projects: Project[] = [
       'Daily grooming at 8:50. Every ticket went through its own branch, a pull request and a review before it reached main.',
       'I reviewed other people’s pull requests, and they reviewed mine.',
     ],
+    architecture: {
+      title: 'Stopping the action from running twice',
+      intro: 'A simplified explanation of the problem and how I checked the fix.',
+      steps: [
+        { title: 'Problem', description: 'The same action could run twice at the same time.' },
+        { title: 'Guard', description: 'A guard stops the second run.' },
+        { title: 'Check', description: 'A Playwright test checks the race condition.' },
+      ],
+      notes: ['This is a generic explanation, not a diagram of the internal application.'],
+    },
     stack: ['Vue 3', 'TypeScript', 'Pinia', 'Quasar', 'Rust', 'Actix-web', 'SQLite', 'Playwright', 'Azure DevOps'],
     codeNote: 'Internal project: no code, screenshots or internal details are published.',
     photo: { file: '/img/projects/photo-defence-forces-internship.jpg', author: 'Ries Bosch', url: 'https://unsplash.com/photos/a-couple-of-military-radio-equipment-sitting-on-top-of-a-wooden-table-1aVtUe5E5aw', site: 'Unsplash' },
@@ -108,6 +120,7 @@ export const projects: Project[] = [
     summary:
       'A service I’m building that reads household and small-business bills and will warn you when they change.',
     context: 'My next product · no customer screens yet · solo developer',
+    overview: { status: 'In development; no customer screens yet', role: 'Solo developer' },
     problemMark: 'easy to miss',
     problem: 'Bills change quietly. A new fee or a higher price is easy to miss when nobody reads the small print.',
     built: [
@@ -136,6 +149,7 @@ export const projects: Project[] = [
       'An AI chat assistant that gives nurses a patient’s data and the right help guide for the hospital’s software, in English, French and Italian.',
     context:
       'Erasmus+ internship · Techdgiteasy, San Cataldo, Italy · April–May 2026 · working language English',
+    overview: { status: 'Prototype; fictitious patient records', role: 'Intern; built the prototype' },
     problemMark: 'the right help guide, fast',
     problem:
       'A nurse needs a patient’s vital signs and the right help guide, fast. The company wondered if ' +

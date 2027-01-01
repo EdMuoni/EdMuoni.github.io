@@ -13,11 +13,12 @@ const TURN = 5500 // milliseconds a move lasts at least; it always finishes its 
 const index = ref(0)
 // Look up Ohm's current message again whenever the script position changes.
 const line = computed(() => script[index.value]!.line)
-// What screen readers get: only the lines the visitor asked for with a click.
-const spoken = ref(line.value)
+// Announce only lines the visitor asks for; the visible line is already readable on its own.
+const spoken = ref('')
 const bubbleHidden = ref(false)
 
 const stage = ref<HTMLElement | null>(null)
+const ohmButton = ref<HTMLButtonElement | null>(null)
 const playing = ref(false)
 const onScreen = ref(false)
 const { motionOn } = useMotion()
@@ -93,6 +94,12 @@ function click() {
   setTimeout(() => (spoken.value = line.value), 100)
 }
 
+// Move focus to Ohm before hiding the button that the visitor just used.
+function hideBubble() {
+  bubbleHidden.value = true
+  ohmButton.value?.focus()
+}
+
 // When visibility, motion or the line changes, play the current move or stop it.
 // If loading fails, keep the still image and continue showing messages instead.
 watch([active, index], () => (active.value ? play().catch(() => {}) : stop()))
@@ -120,20 +127,21 @@ onBeforeUnmount(() => {
       <!-- Every line sits invisibly in the same spot, so the bubble fits the longest one. CSS draws
            them from data-line, so they take space but aren't part of the page's text. -->
       <span v-for="(ghost, i) in script" :key="i" class="ghost" :data-line="ghost.line" aria-hidden="true"></span>
-      <p class="said" aria-hidden="true">{{ line }}</p>
+      <p class="said">{{ line }}</p>
       <p class="sr-only" aria-live="polite">{{ spoken }}</p>
       <button
         type="button"
         class="bubble-hide needs-js"
         aria-label="Hide Ohm’s message"
         title="Hide"
-        @click="bubbleHidden = true"
+        @click="hideBubble"
       >
         <span aria-hidden="true">×</span>
       </button>
     </div>
 
     <button
+      ref="ohmButton"
       type="button"
       class="ohm-button"
       :aria-label="bubbleHidden ? 'Show Ohm’s message' : 'Ohm: say something else'"

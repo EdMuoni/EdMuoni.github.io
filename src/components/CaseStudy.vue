@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed } from 'vue'
+import { RouterLink } from 'vue-router'
 import { useTheme } from '@/composables/useTheme'
 import { creditUrl } from '@/data/photos'
 import type { Project, Screenshot } from '@/domain/projects'
@@ -61,7 +62,10 @@ const iconFor = (item: string) => icons.find(([match]) => match.test(item))?.[1]
           <li v-for="tech in project.stack" :key="tech">{{ tech }}</li>
         </ul>
 
-        <div v-if="project.links?.length || project.codeNote" class="cs-links">
+        <div v-if="project.links?.length || project.codeNote || project.slug === 'voltvibe'" class="cs-links">
+          <RouterLink v-if="project.slug === 'voltvibe'" to="/projects/panel-calculator-thesis" class="btn">
+            See the thesis that started VoltVibe
+          </RouterLink>
           <a v-for="link in project.links" :key="link.href" :href="link.href" class="btn">
             {{ link.label }} <span aria-hidden="true">↗</span>
           </a>

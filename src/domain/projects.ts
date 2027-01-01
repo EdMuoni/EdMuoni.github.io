@@ -34,6 +34,8 @@ export interface Screenshot {
 }
 
 export interface ProjectArchitecture {
+  /** Optional heading for explanations that are not a request path. */
+  title?: string
   intro: string
   steps: { title: string; description: string }[]
   notes: string[]
@@ -49,6 +51,8 @@ export interface Project {
   hue?: Hue
   summary: string
   context?: string
+  /** A short, verified status and contribution for selected case studies. */
+  overview?: { status: string; role: string }
   problem?: string
   /** A substring of problem to highlight on the page. */
   problemMark?: string

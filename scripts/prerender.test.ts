@@ -41,6 +41,50 @@ test('shared decorative icons render on every affected page without JavaScript',
   assert.ok(icons(page('voltvibe'), 'tile-icon').length > 0)
 })
 
+// The featured order and the full engineering stories must exist in the static HTML too.
+test('featured projects and expandable engineering stories render without JavaScript', () => {
+  const dist = join(import.meta.dirname, '..', 'dist')
+  const home = readFileSync(join(dist, 'index.html'), 'utf8')
+  const featured = home.match(/<ul class="featured"[\s\S]*?<\/ul>/)?.[0]
+  assert.ok(featured)
+  const paths = [...featured.matchAll(/href="([^"]+)"/g)].map((match) => match[1])
+  assert.deepEqual(paths, ['/projects/voltvibe', '/projects/defence-forces-internship', '/projects/bill-watcher', '/projects/achiral-nurse-assistant'])
+  assert.match(featured, /not online yet/)
+  assert.match(featured, /no customer screens yet/)
+  assert.match(featured, /fictitious patients/)
+  assert.equal((featured.match(/Illustrative photo/g) ?? []).length, 2)
+  assert.match(featured, /Early plan/)
+  assert.match(page('voltvibe'), /href="\/projects\/panel-calculator-thesis"/)
+  assert.equal((home.match(/Hi, I’m Ohm\. Named after the unit/g) ?? []).length, 2) // One sizing attribute and one visible greeting.
+  const software = readFileSync(join(dist, 'software', 'index.html'), 'utf8')
+  assert.match(software, /Read the story/)
+  assert.match(software, /What went wrong/)
+  assert.match(software, /This is an estimate, not an electrical design/)
+})
+
+// The project overviews state what is known, without implying completed work or real patient records.
+test('featured case studies render role and status without JavaScript', () => {
+  const expected = [
+    ['voltvibe', 'Local only; not online yet', 'Solo developer'],
+    ['defence-forces-internship', 'Internal project', 'Full-stack intern in a team'],
+    ['bill-watcher', 'In development; no customer screens yet', 'Solo developer'],
+    ['achiral-nurse-assistant', 'Prototype; fictitious patient records', 'Intern; built the prototype'],
+  ]
+  for (const [slug, status, role] of expected) {
+    const html = page(slug!)
+    assert.ok(html.includes(status!), `${slug}: missing status`)
+    assert.ok(html.includes(role!), `${slug}: missing role`)
+    assert.match(html, /<dt\b[^>]*>Status<\/dt>/)
+    assert.match(html, /<dt\b[^>]*>My role<\/dt>/)
+  }
+  assert.match(page('bill-watcher'), /sign-in page and the e-mail/)
+  assert.match(page('achiral-nurse-assistant'), /permission check, the messages to staff and the audit log in it were not built/)
+  const kolt = page('defence-forces-internship')
+  assert.match(kolt, /Stopping the action from running twice/)
+  assert.match(kolt, /generic explanation, not a diagram of the internal application/)
+  assert.match(kolt, /A Playwright test checks the race condition/)
+})
+
 // Check both language labels, the IT link and the PDF signatures in the generated site.
 test('electrical page offers separate labelled electrician CVs and retains the IT CV', () => {
   const dist = join(import.meta.dirname, '..', 'dist')

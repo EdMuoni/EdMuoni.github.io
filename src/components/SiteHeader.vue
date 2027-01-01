@@ -7,9 +7,9 @@ import { profile } from '@/data/profile'
 
 // Menu order.
 const pages = [
-  { to: '/', label: 'About Me' },
-  { to: '/software', label: 'Software' },
-  { to: '/what-i-bring', label: 'What I bring' },
+  { to: '/', label: 'Home' },
+  { to: '/software', label: 'Projects' },
+  { to: '/what-i-bring', label: 'Experience & skills' },
   { to: '/school', label: 'School projects' },
   { to: '/electrical-work', label: 'Electrical' },
 ]
@@ -23,6 +23,13 @@ const closeMenu = () => {
 }
 // Watch the route's path and close the menu whenever navigation changes it.
 watch(() => route.path, closeMenu)
+
+// Escape closes the phone menu and returns keyboard focus to its button.
+const onEscape = (event: KeyboardEvent) => {
+  if (event.key !== 'Escape' || !menu.value?.open) return
+  closeMenu()
+  menu.value.querySelector('summary')?.focus()
+}
 
 // Closing hides the link that was used, so the focus goes on to the page instead of getting lost.
 const onLink = () => {
@@ -41,7 +48,7 @@ const onLink = () => {
       <a :href="`mailto:${profile.email}`" class="info-wide info-mail">{{ profile.email }}</a>
     </p>
   </div>
-  <header class="site-header">
+  <header class="site-header" @keydown="onEscape">
     <div class="container bar">
       <RouterLink to="/" class="brand">{{ profile.name }}</RouterLink>
       <div class="tools">
@@ -50,13 +57,14 @@ const onLink = () => {
       </div>
       <!-- Phones: opens the links below. <details> also works before the app starts and with JS off. -->
       <details ref="menu" class="menu">
-        <summary>Menu</summary>
+        <summary aria-controls="main-navigation">Menu</summary>
       </details>
       <!-- RouterLink adds aria-current="page" to the link of the page you are on. -->
-      <nav class="nav" aria-label="Pages" @click="onLink">
+      <nav id="main-navigation" class="nav" aria-label="Pages" @click="onLink">
         <RouterLink v-for="page in pages" :key="page.to" :to="page.to" class="nav-link">
           {{ page.label }}
         </RouterLink>
+        <a :href="route.name === 'not-found' ? '/#contact' : '#contact'" class="nav-link">Contact</a>
       </nav>
     </div>
   </header>
@@ -205,6 +213,7 @@ const onLink = () => {
 
   .nav {
     display: flex;
+    flex-wrap: wrap;
   }
 }
 
@@ -229,7 +238,7 @@ const onLink = () => {
 }
 
 /* Wide screens: everything on one row, links before the buttons. */
-@media (min-width: 1024px) {
+@media (min-width: 1200px) {
   .bar {
     grid-template-columns: auto 1fr auto;
     padding-top: 12px;

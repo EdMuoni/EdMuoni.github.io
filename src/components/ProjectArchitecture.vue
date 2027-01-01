@@ -6,7 +6,7 @@ defineProps<{ architecture: ProjectArchitecture }>()
 
 <template>
   <section class="architecture" aria-labelledby="architecture-title">
-    <h2 id="architecture-title">How a request moves through the app</h2>
+    <h2 id="architecture-title">{{ architecture.title || 'How a request moves through the app' }}</h2>
     <p>{{ architecture.intro }}</p>
     <ol class="steps">
       <li v-for="step in architecture.steps" :key="step.title">
