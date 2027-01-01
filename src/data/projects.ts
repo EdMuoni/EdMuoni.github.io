@@ -1,6 +1,7 @@
 // All projects on the site. Each one shows up on its overview page, in this order, and gets its own
 // page at /projects/<slug>.
 
+import { validateProjects } from '../domain/project-validation.ts'
 import type { StockPhoto } from './photos'
 
 export interface Link {
@@ -19,6 +20,12 @@ export interface Screenshot {
   /** Describes what the picture shows, for screen readers and if the image fails to load. */
   alt: string
   caption?: string
+}
+
+export interface ProjectArchitecture {
+  intro: string
+  steps: { title: string; description: string }[]
+  notes: string[]
 }
 
 /** Which overview page a project appears on. */
@@ -53,6 +60,7 @@ export interface Project {
   built?: string[]
   proof?: string[]
   next?: string[]
+  architecture?: ProjectArchitecture
 
   stack: string[]
   /** A page you can open in the browser right now (game or website). */
@@ -355,6 +363,20 @@ export const projects: Project[] = [
       'The same layers my thesis uses: Core, Data, ApplicationServices and the web project, joined by dependency injection.',
       'xUnit tests check the services against an in-memory database.',
     ],
+    architecture: {
+      intro: 'For example, saving a kindergarten goes through these parts:',
+      steps: [
+        { title: 'Browser', description: 'A form sends the kindergarten details to the web app.' },
+        { title: 'Web controller', description: 'KindergartensController turns the form into a data transfer object and calls the service.' },
+        { title: 'Application service', description: 'KindergartenServices makes the record and handles its files.' },
+        { title: 'Data', description: 'The EF Core context saves the record to SQL Server. The controller then redirects to the list.' },
+      ],
+      notes: [
+        'Core holds the shared data types and service interfaces. Program.cs connects the interfaces to their implementations.',
+        'The list is read directly from the database context by the controller, rather than through the service.',
+        'The service tests use an in-memory database.',
+      ],
+    },
     stack: ['C#', 'ASP.NET Core 9 MVC', 'EF Core 9', 'SQL Server', 'xUnit'],
     code: 'https://github.com/EdMuoni/ShopTARge24/tree/Kindergarten',
     photo: { file: '/img/projects/photo-shop-targe24.jpg', author: 'Jason Leung', url: 'https://unsplash.com/photos/a-basket-filled-with-colorful-wooden-building-blocks-DJSJVSTOHp0', site: 'Unsplash' },
@@ -598,12 +620,8 @@ export const projects: Project[] = [
   },
 ]
 
-// A typo in a highlight would silently drop it and a missing picture would leave a hole in the card,
-// so stop the build instead.
-for (const p of projects) {
-  if (p.problemMark && !p.problem?.includes(p.problemMark)) throw new Error(`problemMark not in problem: ${p.slug}`)
-  if (!p.screenshots[0] && !p.photo) throw new Error(`no screenshot or photo: ${p.slug}`)
-}
+// Stop the build if a project has missing or inconsistent information.
+validateProjects(projects)
 
 /** The School projects page lists its projects under these headings, in this order. */
 export const courses = [

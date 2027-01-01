@@ -5,6 +5,7 @@ import { createHash } from 'node:crypto'
 import { mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { dirname, join, resolve } from 'node:path'
 import { pathToFileURL } from 'node:url'
+import { checkLinks } from './check-links.ts'
 
 const SITE_URL = 'https://edmuoni.github.io'
 
@@ -106,3 +107,4 @@ for (const address of server.addresses) {
 write(join(dist, '404.html'), fillTemplate(await server.render('/404'), `${SITE_URL}/404`))
 
 console.log(`prerender: wrote ${server.addresses.length} pages and 404.html`)
+checkLinks(dist, SITE_URL)

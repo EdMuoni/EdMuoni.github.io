@@ -3,6 +3,7 @@ import { computed } from 'vue'
 import { useTheme } from '@/composables/useTheme'
 import { creditUrl } from '@/data/photos'
 import type { Project, Screenshot } from '@/data/projects'
+import ProjectArchitecture from './ProjectArchitecture.vue'
 import ProjectCover from './ProjectCover.vue'
 import ThemedImage from './ThemedImage.vue'
 
@@ -104,6 +105,8 @@ const iconFor = (item: string) => icons.find(([match]) => match.test(item))?.[1]
         </li>
       </ul>
     </section>
+
+    <ProjectArchitecture v-if="project.architecture" :architecture="project.architecture" />
 
     <div v-if="rest.length" class="shots">
       <figure v-for="(shot, i) in rest" :key="shot.src" v-reveal="i">

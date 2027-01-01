@@ -96,7 +96,7 @@ watch(motionOn, () => (state.value = 'wait'))
 </script>
 
 <template>
-  <div ref="film" class="film" :data-state="state">
+  <div ref="film" class="film" :data-state="state" :style="{ '--prices-at': `${PRICES}s` }">
     <!-- The captions below tell the same story in words. -->
     <div class="stage" aria-hidden="true">
       <svg viewBox="0 0 560 660">
@@ -459,14 +459,14 @@ text {
 
 /* The last 318 of the picture's 773 pixels: three rows and the total. */
 .list img {
-  animation: film-scroll 2.2s calc(17.4s - var(--skip)) ease-in-out forwards;
+  animation: film-scroll 2.2s calc(var(--prices-at) + 1.4s - var(--skip)) ease-in-out forwards;
 }
 
 /* At the end the price list takes the place of the house and the board makes room for it. On phones the
    list is taller, so only the breakers stay. */
 .panel {
   --down: 16px;
-  animation: film-down 0.5s calc(16s - var(--skip)) ease-in-out forwards;
+  animation: film-down 0.5s calc(var(--prices-at) - var(--skip)) ease-in-out forwards;
 }
 
 /* The same animation on every width: a new one would start from zero when the phone is turned. */
