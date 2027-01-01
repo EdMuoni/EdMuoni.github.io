@@ -10,13 +10,13 @@ export interface PageInfo {
 export const pages = {
   home: {
     path: '/',
-    title: 'Edgar Muoni · Full-Stack Developer · AI Integrator · QA Tester',
+    title: 'Edgar Muoni · Full-Stack Developer',
     description:
-      'Edgar Muoni, full-stack developer, AI integrator and QA tester in Tallinn, and a former electrician. Vue 3, TypeScript, C# / .NET and Rust.',
+      'Edgar Muoni, full-stack developer in Tallinn, building web apps with Vue, TypeScript, C# / .NET and Rust, with AI integration and testing.',
   },
   whatIBring: {
     path: '/what-i-bring',
-    title: 'What I bring · Edgar Muoni',
+    title: 'Experience and skills · Edgar Muoni',
     description: 'My strengths, skills, work history and education.',
   },
   software: {

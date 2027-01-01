@@ -62,6 +62,25 @@ test('featured projects and expandable engineering stories render without JavaSc
   assert.match(software, /This is an estimate, not an electrical design/)
 })
 
+// The project overviews state what is known, without implying completed work or real patient records.
+test('featured case studies render role and status without JavaScript', () => {
+  const expected = [
+    ['voltvibe', 'Local only; not online yet', 'Solo developer'],
+    ['defence-forces-internship', 'Internal project', 'Full-stack intern in a team'],
+    ['bill-watcher', 'In development; no customer screens yet', 'Solo developer'],
+    ['achiral-nurse-assistant', 'Prototype; fictitious patient records', 'Intern; built the prototype'],
+  ]
+  for (const [slug, status, role] of expected) {
+    const html = page(slug!)
+    assert.ok(html.includes(status!), `${slug}: missing status`)
+    assert.ok(html.includes(role!), `${slug}: missing role`)
+    assert.match(html, /<dt\b[^>]*>Status<\/dt>/)
+    assert.match(html, /<dt\b[^>]*>My role<\/dt>/)
+  }
+  assert.match(page('bill-watcher'), /sign-in page and the e-mail/)
+  assert.match(page('achiral-nurse-assistant'), /permission check, the messages to staff and the audit log in it were not built/)
+})
+
 // Check both language labels, the IT link and the PDF signatures in the generated site.
 test('electrical page offers separate labelled electrician CVs and retains the IT CV', () => {
   const dist = join(import.meta.dirname, '..', 'dist')

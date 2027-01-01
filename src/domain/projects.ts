@@ -49,6 +49,8 @@ export interface Project {
   hue?: Hue
   summary: string
   context?: string
+  /** A short, verified status and contribution for selected case studies. */
+  overview?: { status: string; role: string }
   problem?: string
   /** A substring of problem to highlight on the page. */
   problemMark?: string

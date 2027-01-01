@@ -8,7 +8,7 @@ withDefaults(defineProps<{ cvLabel?: string }>(), {
 </script>
 
 <template>
-  <section class="section contact-cta on-photo">
+  <section id="contact" class="section contact-cta on-photo" tabindex="-1">
     <span class="ohm" aria-hidden="true">Ω</span>
     <div class="container">
       <h2>Let’s talk</h2>
@@ -33,6 +33,7 @@ withDefaults(defineProps<{ cvLabel?: string }>(), {
   position: relative;
   overflow: hidden;
   border-top: 0;
+  scroll-margin-top: 96px;
 }
 
 .ohm {

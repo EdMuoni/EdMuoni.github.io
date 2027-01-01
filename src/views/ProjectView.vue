@@ -36,6 +36,10 @@ const problemParts = computed(() => {
     :style="project.problem ? { '--page-bg': 'var(--deep)' } : undefined"
   >
     <p v-if="project.context" class="context">{{ project.context }}</p>
+    <dl v-if="project.overview" class="project-overview">
+      <div><dt>Status</dt><dd>{{ project.overview.status }}</dd></div>
+      <div><dt>My role</dt><dd>{{ project.overview.role }}</dd></div>
+    </dl>
     <div v-if="project.live || project.code" class="btn-row">
       <a v-if="project.live" :href="project.live" class="btn btn-primary">
         Open it <span aria-hidden="true">↗</span>
@@ -90,6 +94,23 @@ const problemParts = computed(() => {
   font-size: 0.92rem;
   color: var(--muted);
   max-width: var(--reading);
+}
+
+.project-overview {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 32px;
+  margin: 16px 0;
+}
+
+.project-overview dt {
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.project-overview dd {
+  margin: 0;
+  font-weight: 600;
 }
 
 .more {

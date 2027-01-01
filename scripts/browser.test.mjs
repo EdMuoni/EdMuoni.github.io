@@ -120,6 +120,30 @@ test('featured work, mascot and disclosures remain usable without JavaScript', a
   })
 })
 
+// Menu labels, keyboard escape and the contact link work without losing focus or changing routes.
+test('navigation is usable by keyboard on the phone and contact stays on the current page', async () => {
+  await withPage({ viewport: { width: 390, height: 844 }, reducedMotion: 'reduce' }, async (page) => {
+    await page.goto(`${base}/projects/voltvibe/`, { waitUntil: 'networkidle' })
+    const menu = page.locator('.menu summary')
+    await menu.focus()
+    await page.keyboard.press('Enter')
+    const nav = page.getByRole('navigation', { name: 'Pages' })
+    assert.deepEqual(await nav.locator('a').allTextContents(), ['Home', 'Projects', 'Experience & skills', 'School projects', 'Electrical', 'Contact'])
+    await page.keyboard.press('Escape')
+    assert.equal(await page.locator('.menu').evaluate((element) => element.open), false)
+    assert.equal(await menu.evaluate((element) => document.activeElement === element), true)
+    await menu.click()
+    await nav.getByRole('link', { name: 'Contact' }).click()
+    await page.waitForURL(/\/projects\/voltvibe\/#contact$/)
+    assert.equal(await page.locator('#contact').count(), 1)
+    assert.equal(await page.locator('#contact').evaluate((element) => document.activeElement === element), true)
+    assert.equal(await page.locator('.menu').evaluate((element) => element.open), false)
+    await page.goto(`${base}/404.html`, { waitUntil: 'networkidle' })
+    await menu.click()
+    assert.equal(await nav.getByRole('link', { name: 'Contact' }).getAttribute('href'), '/#contact')
+  })
+})
+
 // Check card layout, loaded pictures and keyboard navigation at each requested screen width.
 test('featured cards fit, load and link correctly across screen sizes', async () => {
   await withPage({ reducedMotion: 'reduce', colorScheme: 'dark' }, async (page) => {
@@ -156,6 +180,11 @@ test('mascot exposes its greeting and announces a requested message', async () =
     await page.waitForFunction(() => document.querySelector('.bubble [aria-live]').textContent.length > 0)
     assert.notEqual(await bubble.locator('.said').textContent(), before)
     assert.equal(await bubble.locator('[aria-live]').textContent(), await bubble.locator('.said').textContent())
+    await page.getByRole('button', { name: 'Hide Ohm’s message' }).click()
+    const show = page.getByRole('button', { name: 'Show Ohm’s message' })
+    assert.equal(await show.evaluate((element) => document.activeElement === element), true)
+    await page.keyboard.press('Enter')
+    assert.equal(await bubble.locator('.said').isVisible(), true)
   })
 })
 

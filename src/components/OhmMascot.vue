@@ -18,6 +18,7 @@ const spoken = ref('')
 const bubbleHidden = ref(false)
 
 const stage = ref<HTMLElement | null>(null)
+const ohmButton = ref<HTMLButtonElement | null>(null)
 const playing = ref(false)
 const onScreen = ref(false)
 const { motionOn } = useMotion()
@@ -93,6 +94,12 @@ function click() {
   setTimeout(() => (spoken.value = line.value), 100)
 }
 
+// Move focus to Ohm before hiding the button that the visitor just used.
+function hideBubble() {
+  bubbleHidden.value = true
+  ohmButton.value?.focus()
+}
+
 // When visibility, motion or the line changes, play the current move or stop it.
 // If loading fails, keep the still image and continue showing messages instead.
 watch([active, index], () => (active.value ? play().catch(() => {}) : stop()))
@@ -127,13 +134,14 @@ onBeforeUnmount(() => {
         class="bubble-hide needs-js"
         aria-label="Hide Ohm’s message"
         title="Hide"
-        @click="bubbleHidden = true"
+        @click="hideBubble"
       >
         <span aria-hidden="true">×</span>
       </button>
     </div>
 
     <button
+      ref="ohmButton"
       type="button"
       class="ohm-button"
       :aria-label="bubbleHidden ? 'Show Ohm’s message' : 'Ohm: say something else'"
